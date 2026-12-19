@@ -51,3 +51,9 @@
     @apply bg-canvas text-ink antialiased;
   }
 }
+
+/*
+ * engaged: 가장 가까운 .group 에 마우스를 올렸거나(hover), 누르고 있거나(active), 키보드 포커스가 왔을 때.
+ * 터치 기기에는 hover 가 없어서, 캐릭터 카드의 반응처럼 누를 때도 보여야 하는 움직임에 쓴다(engaged:scale-105).
+ */
+@custom-variant engaged (&:is(:where(.group):is(:hover, :active, :focus-visible) *));

@@ -2,6 +2,8 @@ export type Character = {
   readonly id: string
   readonly name: string
   readonly tagline: string
+  /** 캐릭터 사진 주소. 아직 없는 캐릭터는 화면이 이니셜로 대신한다. */
+  readonly imageUrl?: string
 }
 
 /** 상세 화면에 필요한 정보. Character 와 같은 id 로 가리킨다. */
