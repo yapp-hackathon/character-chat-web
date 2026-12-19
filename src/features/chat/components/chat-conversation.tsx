@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Archive, ArrowLeft, Heart, RotateCcw } from 'lucide-react'
 import { Link } from 'react-router'
 
+import appIcon from '@/assets/app-icon.webp'
 import { Screen } from '@/components/ui'
 import { chatArchivePath } from '@/constants/routes'
 import type { Character } from '@/types/character'
@@ -72,7 +73,7 @@ export function ChatConversation({ room, character, scenario }: ChatConversation
       )}
       <ChatWorldIntro scenario={scenario} />
       <ChatMessageList
-        listRef={listRef} messages={messages} characterName={character.name} characterImageUrl={character.imageUrl}
+        listRef={listRef} messages={messages} characterName={character.name} characterImageUrl={character.id === 'luna' ? appIcon : character.imageUrl}
         waiting={waiting} failure={failure} onRetry={() => session.pendingText && send(session.pendingText)}
       />
       <div role="status" className="sr-only">{streaming ? '답변을 작성하고 있어요.' : finished ? '이 장면이 끝났어요.' : '메시지를 보낼 수 있어요.'}</div>

@@ -1,6 +1,7 @@
 export type User = {
   readonly id: string
   readonly nickname: string
+  readonly imageUrl?: string
   readonly handle: string
   readonly bio: string
   readonly joinedAt: string

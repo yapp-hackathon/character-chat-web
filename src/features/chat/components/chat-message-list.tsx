@@ -40,7 +40,7 @@ export function ChatMessageList({ messages, characterName, characterImageUrl, li
                   {message.role === 'user' ? <ChatMessageContent content={message.content} /> : message.content || '…'}
                 </p>
               </div>
-              {message.role === 'user' && <Avatar name={me.nickname} />}
+              {message.role === 'user' && <Avatar name={me.nickname} imageUrl={me.imageUrl} />}
             </>
           )}
         </li>
