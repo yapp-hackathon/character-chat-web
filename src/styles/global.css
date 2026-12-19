@@ -1,6 +1,24 @@
 @import "tailwindcss";
 
+/*
+ * 색 토큰. 화면에서는 이 이름만 쓴다(bg-surface · text-ink · bg-accent …).
+ * 순검정(#000)·순백(#fff) 대비는 번져 보여서 피한다: 바탕은 #121212 근처의 짙은 회색, 글자는 살짝 낮춘 흰색.
+ * 괄호 안은 대비비(WCAG). 값을 바꾸면 4.5:1(글자) · 3:1(컴포넌트 경계)을 다시 확인한다.
+ */
+@theme {
+  --color-canvas: #0a0b0b; /* 웹뷰 프레임 바깥 */
+  --color-surface: #121413; /* 화면 바탕 */
+  --color-raised: #1c1f1e; /* 바탕 위로 올라온 면: 탭 바, 아바타 */
+  --color-line: #2b302e; /* 구분선 · 테두리 */
+  --color-ink: #e4e7e5; /* 본문 (surface 위 14.9:1) */
+  --color-ink-muted: #9ca3a0; /* 보조 글자 (surface 위 7.2:1) */
+  --color-accent: #047857; /* 채움: 버튼 · 배지 · 선택 표시 (surface 대비 3.4:1) */
+  --color-on-accent: #ffffff; /* accent 채움 위 글자 (5.5:1) */
+  --color-accent-ink: #34d399; /* 어두운 바탕 위 강조 글자 · 아이콘 (9.6:1) */
+}
+
 :root {
+  color-scheme: dark;
   /* 플로팅 탭 바(GNB)에 가려지지 않도록 스크롤 영역 하단에 주는 여백 */
   --tab-bar-inset: calc(env(safe-area-inset-bottom) + 88px);
 }
@@ -13,6 +31,6 @@
   }
 
   body {
-    @apply bg-neutral-100 text-neutral-900 antialiased;
+    @apply bg-canvas text-ink antialiased;
   }
 }

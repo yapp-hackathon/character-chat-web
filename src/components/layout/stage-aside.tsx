@@ -2,7 +2,7 @@
 export function StageAside() {
   return (
     <aside className="hidden w-80 items-center justify-center lg:flex">
-      <div className="flex size-56 items-center justify-center rounded-3xl border border-dashed border-neutral-300 text-sm font-semibold tracking-widest text-neutral-400">
+      <div className="flex size-56 items-center justify-center rounded-3xl border border-dashed border-line text-sm font-semibold tracking-widest text-ink-muted">
         LOGO · CHARACTER
       </div>
     </aside>

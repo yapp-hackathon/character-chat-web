@@ -13,7 +13,7 @@ export function Avatar({ name, size = 'md' }: AvatarProps) {
   return (
     <span
       aria-hidden
-      className={`flex shrink-0 items-center justify-center rounded-full bg-neutral-900 font-bold text-white ${sizes[size]}`}
+      className={`flex shrink-0 items-center justify-center rounded-full bg-raised font-bold text-accent-ink ${sizes[size]}`}
     >
       {name.slice(0, 1)}
     </span>

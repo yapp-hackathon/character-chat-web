@@ -12,14 +12,14 @@ export function MyScreen() {
         <Avatar name={me.nickname} size="lg" />
         <div>
           <p className="text-lg font-bold">{me.nickname}</p>
-          <p className="mt-1 text-sm text-neutral-500">{me.bio}</p>
+          <p className="mt-1 text-sm text-ink-muted">{me.bio}</p>
         </div>
       </section>
-      <ul className="divide-y divide-neutral-100 border-t border-neutral-100">
+      <ul className="divide-y divide-line border-t border-line">
         {myMenus.map(menu => (
           <li key={menu} className="flex items-center justify-between py-4">
             <span>{menu}</span>
-            <ChevronRight aria-hidden className="size-4 text-neutral-400" />
+            <ChevronRight aria-hidden className="size-4 text-ink-muted" />
           </li>
         ))}
       </ul>

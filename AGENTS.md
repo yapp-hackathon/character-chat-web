@@ -96,7 +96,18 @@ src/
 - 화면 파일은 `*-screen.tsx`, 컴포넌트 이름은 `XxxScreen`. 화면은 `<Screen title="…">` 으로 시작한다.
 - props 타입은 `readonly`. import 는 `@/` 절대 경로, 같은 폴더 안에서만 상대 경로.
 - 스타일은 Tailwind 클래스만. CSS 파일·CSS-in-JS·인라인 `style` 을 추가하지 않는다.
-- **흑백만 쓴다.** 디자인이 들어오기 전까지 색은 `neutral-*` · `white` · `black` 뿐이다.
+- **색은 `styles/global.css` 의 토큰만 쓴다.** 다크 톤 고정이다(라이트 모드 · `dark:` 변형 없음).
+  Tailwind 기본 팔레트(`neutral-*` · `emerald-*` · `white` · `black`)와 임의 값(`bg-[#…]`)을 화면에 직접 쓰지 않는다.
+  | 쓰임 | 클래스 |
+  | --- | --- |
+  | 화면 바탕 / 올라온 면 / 프레임 바깥 | `bg-surface` / `bg-raised` / `bg-canvas` |
+  | 본문 / 보조 글자 | `text-ink` / `text-ink-muted` |
+  | 구분선 · 테두리 | `border-line` · `divide-line` |
+  | 채움 강조(버튼 · 배지 · 선택 표시)와 그 위 글자 | `bg-accent` + `text-on-accent` |
+  | 어두운 바탕 위 강조 글자 · 아이콘 | `text-accent-ink` |
+  에메랄드는 **채움은 어두운 톤(`accent`), 글자는 밝은 톤(`accent-ink`)** 으로 나눠 쓴다. `text-accent` 는 대비가 모자라 쓰지 않는다.
+  강조색은 화면에서 눈이 가야 하는 곳에만 쓴다. 넓은 면을 에메랄드로 칠하지 않는다.
+  새 색이 필요하면 토큰을 추가하고(대비비를 주석에 적는다) 이 표에 한 줄 넣는다.
 - 아이콘은 `lucide-react` 만 쓴다. 장식 아이콘에는 `aria-hidden`.
 - 서식: 세미콜론 없음 · 작은따옴표 · 2칸 들여쓰기(Vite 템플릿과 벤더 코드에 맞춘 것).
 - 화면이 80줄을 넘기 시작하면 `features/<domain>/components/` 로 쪼갠다. 한 번만 쓰는 것을 공용으로 올리지 않는다.

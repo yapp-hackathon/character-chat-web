@@ -28,7 +28,7 @@ export function TabBar() {
     >
       <div
         role="tablist"
-        className="pointer-events-auto relative isolate flex w-full max-w-80 gap-1 rounded-full bg-neutral-200/60 p-1 shadow-lg ring-1 shadow-black/10 ring-black/5 backdrop-blur-xl backdrop-saturate-150"
+        className="pointer-events-auto relative isolate flex w-full max-w-80 gap-1 rounded-full bg-raised/70 p-1 shadow-lg ring-1 shadow-canvas/60 ring-ink/10 backdrop-blur-xl backdrop-saturate-150"
       >
         <GlassLens value={active} />
         {tabRoutes.map(tab => (
