@@ -1,28 +1,42 @@
-import { ChevronRight } from 'lucide-react'
-
-import { Avatar, Screen } from '@/components/ui'
+import { Screen } from '@/components/ui'
 import { me } from '@/data/me'
+import { personas } from '@/data/personas'
+import { setLoggedIn, useIsLoggedIn } from '@/stores/auth'
 
-import { myMenus } from './my-menu-data'
+import { CloseCharacterList } from './components/close-character-list'
+import { CreditBadge } from './components/credit-badge'
+import { LoginPrompt } from './components/login-prompt'
+import { PersonaList } from './components/persona-list'
+import { ProfileSummary } from './components/profile-summary'
 
 export function MyScreen() {
+  const isLoggedIn = useIsLoggedIn()
+
+  if (!isLoggedIn) {
+    return (
+      <Screen title="내정보">
+        <LoginPrompt />
+      </Screen>
+    )
+  }
+
   return (
-    <Screen title="내정보">
-      <section className="flex items-center gap-4 py-4">
-        <Avatar name={me.nickname} size="lg" />
-        <div>
-          <p className="text-lg font-bold">{me.nickname}</p>
-          <p className="mt-1 text-sm text-ink-muted">{me.bio}</p>
-        </div>
-      </section>
-      <ul className="divide-y divide-line border-t border-line">
-        {myMenus.map(menu => (
-          <li key={menu} className="flex items-center justify-between py-4">
-            <span>{menu}</span>
-            <ChevronRight aria-hidden className="size-4 text-ink-muted" />
-          </li>
-        ))}
-      </ul>
+    <Screen title="내정보" action={<CreditBadge credits={me.credits} />}>
+      {/* 구분선은 화면 좌우 여백을 넘겨 끝까지 긋는다 */}
+      <div className="-mx-5 divide-y divide-line *:px-5">
+        <ProfileSummary user={me} />
+        <CloseCharacterList />
+        <PersonaList personas={personas} />
+        <section className="py-6">
+          <button
+            type="button"
+            onClick={() => setLoggedIn(false)}
+            className="text-ink-muted outline-none focus-visible:text-accent-ink active:opacity-70"
+          >
+            로그아웃
+          </button>
+        </section>
+      </div>
     </Screen>
   )
 }

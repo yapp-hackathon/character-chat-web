@@ -76,10 +76,11 @@ src/
   components/
     ui/           도메인을 모르는 공용 UI(Screen · Avatar …). index.ts 배럴로 내보낸다
     navigation/   GNB(tab-bar · tab-button)
-    layout/       웹뷰 프레임 · 프레임 옆 여백(StageAside)
+    layout/       웹뷰 프레임 · 프레임 옆 칸(StageBrand · StageCharacter)
     liquid-glass/ 벤더 코드. 수정 금지
   constants/      런타임 상수(tab-routes.ts). 컴포넌트를 import 하지 않는다
   data/           둘 이상의 도메인이 쓰는 정적 데이터 + 조회 함수
+  stores/         전역 상태. 라이브러리 없이 useSyncExternalStore 로 쓴다(auth.ts — 가짜 로그인 상태)
   types/          도메인 타입
   styles/         global.css (Tailwind 진입점 · CSS 변수)
 ```
@@ -88,7 +89,7 @@ src/
 
 - `features/a` 가 `features/b` 를 import 하지 않는다. 둘이 같이 쓰게 되면 `components/ui` 나 `data` 로 올린다.
 - `components/ui` 는 `features` · `data` 를 import 하지 않는다. 필요한 값은 props 로 받는다.
-- 폴더는 필요해질 때 만든다. 빈 폴더·빈 파일을 미리 깔지 않는다(`hooks/` · `lib/` · `stores/` · `utils/` 는 아직 없다).
+- 폴더는 필요해질 때 만든다. 빈 폴더·빈 파일을 미리 깔지 않는다(`hooks/` · `lib/` · `utils/` 는 아직 없다).
 
 ## 코드 규칙
 
@@ -114,12 +115,13 @@ src/
 
 ## 웹뷰 프레임
 
-전체 화면 웹은 없다. 모든 화면은 `WebviewFrame`(최대 430px) 안에서만 그린다.
+전체 화면 웹은 없다. 모든 화면은 `WebviewFrame`(최대 460px) 안에서만 그린다.
 
 - **`position: fixed` 를 쓰지 않는다.** 데스크톱에서 프레임 밖으로 나간다. 프레임 기준 `absolute` 를 쓴다.
 - 스크롤은 `Screen` 이 프레임 안에서 처리한다. `body` 를 스크롤시키지 않는다.
 - 탭 바에 가려지는 하단 여백은 `--tab-bar-inset`(global.css) 하나로 관리한다. 화면마다 숫자를 새로 정하지 않는다.
-- 프레임 옆 여백(로고·캐릭터 자리)은 `components/layout/stage-aside.tsx` 에서만 다룬다.
+- 1280px 이상에서는 로고 | 앱 | 캐릭터 3칸이다(옆 칸 비율 4:6). 왼쪽은 `components/layout/stage-brand.tsx`,
+  오른쪽은 `stage-character.tsx` 에서만 다루고, 칸 비율과 앱 폭은 `webview-frame.tsx` 한 곳에서만 바꾼다.
 
 ## 정적 데이터
 

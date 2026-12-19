@@ -15,6 +15,23 @@
   --color-accent: #047857; /* 채움: 버튼 · 배지 · 선택 표시 (surface 대비 3.4:1) */
   --color-on-accent: #ffffff; /* accent 채움 위 글자 (5.5:1) */
   --color-accent-ink: #34d399; /* 어두운 바탕 위 강조 글자 · 아이콘 (9.6:1) */
+
+  /* 서 있는 캐릭터의 숨쉬기: 바닥을 축으로 아주 조금 부풀었다 돌아온다 */
+  --animate-breathe: breathe 3.6s ease-in-out infinite alternate;
+  @keyframes breathe {
+    from {
+      scale: 1 1;
+    }
+    to {
+      scale: 1.008 1.016;
+    }
+  }
+
+  /*
+   * 움직임 토큰(ease-spring). GNB 렌즈가 옮겨 갈 때의 스프링(liquid-glass SPRINGS.slide: omega 14 · zeta 0.75)을
+   * 0.05초 간격으로 옮긴 곡선이다. 빠르게 출발해 목표를 3% 쯤 지나쳤다가 자리 잡는다. duration-600 과 같이 쓴다.
+   */
+  --ease-spring: linear(0, 0.171, 0.473, 0.732, 0.901, 0.989, 1.023, 1.028, 1.022, 1.013, 1.006, 1.002, 1);
 }
 
 :root {
