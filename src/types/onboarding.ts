@@ -1,15 +1,9 @@
+import type { KeywordGroup } from './keyword'
+
 export type OnboardingOption = {
   readonly id: string
   readonly label: string
   readonly description?: string
-}
-
-/** 키워드 단계 안의 묶음 하나(장르 · 성격). max 개까지 고를 수 있다. */
-export type OnboardingKeywordGroup = {
-  readonly id: string
-  readonly label: string
-  readonly max: number
-  readonly options: readonly OnboardingOption[]
 }
 
 type OnboardingStepBase = {
@@ -24,7 +18,7 @@ export type OnboardingStep =
   /** 하나만 고른다. 답은 answers[step.id] 에 option id 로 들어간다. */
   | (OnboardingStepBase & { readonly kind: 'single'; readonly options: readonly OnboardingOption[] })
   /** 묶음마다 여러 개 고른다. 답은 answers[group.id] 에 option id 배열로 들어간다. */
-  | (OnboardingStepBase & { readonly kind: 'keywords'; readonly groups: readonly OnboardingKeywordGroup[] })
+  | (OnboardingStepBase & { readonly kind: 'keywords'; readonly groups: readonly KeywordGroup[] })
 
 /** 온보딩 화면이 진행 중에 들고 있는 답. single 은 문자열, 키워드 묶음은 배열이다. */
 export type OnboardingAnswers = Readonly<Record<string, string | readonly string[]>>

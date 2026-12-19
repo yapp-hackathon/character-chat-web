@@ -1,8 +1,8 @@
+import { ChipGroup } from '@/components/ui'
 import type { OnboardingAnswers, OnboardingStep } from '@/types/onboarding'
 
 import { toSelectedIds } from '../onboarding-answers'
 import { OnboardingChoiceList } from './onboarding-choice-list'
-import { OnboardingKeywordGroup } from './onboarding-keyword-group'
 
 type OnboardingStepBodyProps = {
   readonly step: OnboardingStep
@@ -41,9 +41,11 @@ export function OnboardingStepBody({ step, answers, onAnswer, enterFrom }: Onboa
           {step.kind === 'keywords' && (
             <div className="flex flex-col gap-8">
               {step.groups.map(group => (
-                <OnboardingKeywordGroup
+                <ChipGroup
                   key={group.id}
-                  group={group}
+                  label={group.label}
+                  options={group.options}
+                  max={group.max}
                   selectedIds={toSelectedIds(answers[group.id])}
                   onChange={selectedIds => onAnswer(group.id, selectedIds)}
                 />
