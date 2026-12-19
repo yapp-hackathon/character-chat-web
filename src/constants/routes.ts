@@ -7,3 +7,6 @@ export function characterDetailPath(characterId: string) {
 export function chatRoomPath(characterId: string) {
   return `/chat/${characterId}`
 }
+
+/** 크레딧 충전 화면. */
+export const chargePath = '/my/charge'
