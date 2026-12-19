@@ -8,13 +8,14 @@ type ChatMessageListProps = {
   readonly messages: readonly ChatMessage[]
   readonly characterName: string
   readonly characterImageUrl?: string
+  readonly listRef?: Ref<HTMLOListElement>
 }
 
-export function ChatMessageList({ messages, characterName, characterImageUrl }: ChatMessageListProps) {
+export function ChatMessageList({ messages, characterName, characterImageUrl, listRef }: ChatMessageListProps) {
   return (
-    <ol aria-label="대화 내역" className="flex flex-col gap-5">
+    <ol ref={listRef} aria-label="대화 내역" className="flex flex-col gap-5">
       {messages.map(message => (
-        <li key={message.id} className={message.role === 'user' ? 'flex justify-end gap-3' : 'flex gap-3'}>
+        <li key={message.id} data-character-message-id={message.role === 'character' ? message.id : undefined} className={message.role === 'user' ? 'flex justify-end gap-3' : 'flex gap-3'}>
           {message.role === 'narration' ? (
             <p className="w-full px-4 py-3 text-center text-xs leading-6 text-ink-muted"><span className="sr-only">상황 해설: </span>{message.content}</p>
           ) : (
@@ -34,3 +35,5 @@ export function ChatMessageList({ messages, characterName, characterImageUrl }: 
     </ol>
   )
 }
+import type { Ref } from 'react'
+
