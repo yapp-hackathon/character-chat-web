@@ -8,6 +8,7 @@ import { ChatRoomScreen } from '@/features/chat/chat-room-screen'
 import { HomeScreen } from '@/features/home/home-screen'
 import { MyScreen } from '@/features/my/my-screen'
 import { OnboardingScreen } from '@/features/onboarding/onboarding-screen'
+import { PhotoBoothScreen } from '@/features/photo-booth/photo-booth-screen'
 
 import { requireOnboarding } from './onboarding-guard'
 import { RootLayout } from './root-layout'
@@ -31,6 +32,7 @@ export const router = createBrowserRouter([
       { path: '/character/:characterId', element: <CharacterDetailScreen /> },
       // 탭 바가 없는 화면(채팅방 등)은 TabsLayout 밖, 이 자리에 추가한다.
       { path: '/chat/:roomId', element: <ChatRoomScreen /> },
+      { path: '/chat/:roomId/photo-booth', element: <PhotoBoothScreen /> },
       { path: '/onboarding', element: <OnboardingScreen /> },
       { path: '*', element: <Navigate to="/" replace /> },
     ],
