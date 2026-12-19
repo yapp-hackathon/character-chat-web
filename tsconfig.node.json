@@ -8,6 +8,7 @@
 
     /* Bundler mode */
     "module": "nodenext",
+    "paths": { "@/*": ["./src/*.ts"] },
     "allowImportingTsExtensions": true,
     "verbatimModuleSyntax": true,
     "moduleDetection": "force",

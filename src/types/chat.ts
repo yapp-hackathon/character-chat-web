@@ -39,4 +39,8 @@ export type ChatSession = {
   readonly messages: readonly ChatMessage[]
   readonly turn: number
   readonly queue: readonly ChatMessage[]
+  readonly pendingText?: string
+  readonly strikeCount?: number
+  readonly affinity?: number
+  readonly updatedAt?: number
 }

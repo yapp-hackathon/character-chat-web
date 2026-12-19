@@ -45,6 +45,10 @@ export function readChatSession(room: ChatRoom, scenario: ChatScenario): ChatSes
     const stored = JSON.parse(localStorage.getItem(chatStorageKey(room.id, scenario.storageVersion)) ?? 'null')
     if (stored && Number.isInteger(stored.turn) && stored.turn >= 0 && stored.turn <= scenario.replies.length
       && Array.isArray(stored.messages) && stored.messages.length >= 2 && stored.messages.every(isMessage)
+      && (stored.pendingText === undefined || typeof stored.pendingText === 'string')
+      && (stored.strikeCount === undefined || Number.isSafeInteger(stored.strikeCount) && stored.strikeCount >= 0)
+      && (stored.affinity === undefined || Number.isInteger(stored.affinity) && stored.affinity >= 0 && stored.affinity <= 100)
+      && (stored.updatedAt === undefined || Number.isSafeInteger(stored.updatedAt))
       && Array.isArray(stored.queue) && stored.queue.every(isMessage)) return {
         ...stored,
         messages: stored.messages.map((message: ChatMessage) => applyScenarioExpression(message, scenario)),

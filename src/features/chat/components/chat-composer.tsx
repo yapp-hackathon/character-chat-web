@@ -1,6 +1,8 @@
 import { useRef, useState, type ReactNode, type SubmitEvent } from 'react'
 import { Asterisk, Send } from 'lucide-react'
 
+import { maxMessageLength } from '@/types/chat-api'
+
 import { ChatPlugins } from './chat-plugins'
 
 type ChatComposerProps = {
@@ -17,7 +19,7 @@ export function ChatComposer({ onSend, streaming, finished, plugins, placeholder
 
   function insertAction() {
     const input = inputRef.current
-    if (!input || finished) return
+    if (!input || finished || draft.length + 2 > maxMessageLength) return
     const start = input.selectionStart ?? draft.length
     const end = input.selectionEnd ?? start
     setDraft(`${draft.slice(0, start)}*${draft.slice(start, end)}*${draft.slice(end)}`)
@@ -45,6 +47,7 @@ export function ChatComposer({ onSend, streaming, finished, plugins, placeholder
           onChange={event => setDraft(event.target.value)}
           placeholder={placeholder}
           disabled={finished}
+          maxLength={maxMessageLength}
           rows={2}
           onKeyDown={event => {
             if (event.key !== 'Enter' || event.nativeEvent.isComposing || event.nativeEvent.keyCode === 229) return
