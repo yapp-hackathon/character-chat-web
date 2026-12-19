@@ -15,8 +15,12 @@ export function createChatSession(room: ChatRoom, scenario: ChatScenario): ChatS
     messages: [
       { id: 'opening', role: 'narration', content: personalizeChatText(scenario.opening) },
       { id: 'greeting', role: 'character', content: personalizeChatText(scenario.greeting ?? room.lastMessage), expression: scenario.greetingExpression ?? 'smile' },
+      ...(scenario.prefilled ? scenario.replies.flatMap((reply, turn): ChatMessage[] => [
+        { id: `user-${turn}`, role: 'user', content: personalizeChatText(scenario.suggestedReplies?.[turn] ?? '') },
+        ...reply.map((line, index) => ({ ...line, id: `reply-${turn}-${index}`, content: personalizeChatText(line.content) })),
+      ]) : []),
     ],
-    turn: 0,
+    turn: scenario.prefilled ? scenario.replies.length : 0,
     queue: [],
   }
 }

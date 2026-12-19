@@ -32,6 +32,7 @@ export type ChatScenario = {
   readonly greetingExpression?: CharacterExpression
   readonly suggestedReplies?: readonly string[]
   readonly storageVersion?: string
+  readonly prefilled?: boolean
 }
 
 export type ChatSession = {
