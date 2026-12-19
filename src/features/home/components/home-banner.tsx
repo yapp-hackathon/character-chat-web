@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { memo, useCallback, useEffect, useRef, useState } from 'react'
 
 import type { Banner } from '@/types/banner'
 
@@ -11,7 +11,7 @@ const autoSlideMs = 4000
  * 홈의 소식 배너(이벤트 · 핫한 캐릭터 · 굿즈 …). 손으로 넘기면 한 장씩 멈추고(scroll-snap), 가만히 두면 autoSlideMs 마다 다음 장으로 간다.
  * 마지막 장 다음은 첫 장이다. 넘길 때마다 타이머를 다시 세고, "동작 줄이기"가 켜져 있으면 저절로 넘기지 않는다.
  */
-export function HomeBanner({ banners }: { readonly banners: readonly Banner[] }) {
+export const HomeBanner = memo(function HomeBanner({ banners }: { readonly banners: readonly Banner[] }) {
   const trackRef = useRef<HTMLUListElement>(null)
   const [index, setIndex] = useState(0)
   const [focused, setFocused] = useState(false)
@@ -42,8 +42,8 @@ export function HomeBanner({ banners }: { readonly banners: readonly Banner[] })
         onScroll={event => setIndex(Math.round(event.currentTarget.scrollLeft / event.currentTarget.clientWidth))}
         className="-mx-5 flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain motion-safe:scroll-smooth [scrollbar-width:none]"
       >
-        {banners.map(banner => (
-          <BannerSlide key={banner.id} banner={banner} />
+        {banners.map((banner, bannerIndex) => (
+          <BannerSlide key={banner.id} banner={banner} first={bannerIndex === 0} />
         ))}
       </ul>
       <div className="flex justify-center">
@@ -66,4 +66,4 @@ export function HomeBanner({ banners }: { readonly banners: readonly Banner[] })
       </div>
     </section>
   )
-}
+})

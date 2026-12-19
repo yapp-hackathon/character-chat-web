@@ -29,7 +29,7 @@ export function BannerArt({ kind, character, dimmed, imageUrl }: BannerArtProps)
         }`}
       >
         {character.imageUrl ? (
-          <img src={character.imageUrl} alt="" className="size-full object-cover object-top" />
+          <img src={character.imageUrl} loading="lazy" alt="" className="size-full object-cover object-top" />
         ) : (
           character.name.slice(0, 1)
         )}
@@ -41,6 +41,8 @@ export function BannerArt({ kind, character, dimmed, imageUrl }: BannerArtProps)
     return (
       <img
         src={imageUrl}
+        loading="lazy"
+        fetchPriority="low"
         alt=""
         aria-hidden
         className="h-full max-h-52 w-auto shrink-0 origin-top-right animate-sway drop-shadow-lg motion-reduce:animate-none"
