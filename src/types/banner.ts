@@ -19,4 +19,6 @@ export type Banner = {
   readonly imageUrl?: string
   /** 누를 수 있는 배너 아래쪽에 붙는 짧은 안내(예: '무료 크레딧 받기'). */
   readonly cta?: string
+  /** 카드 전체에 까는 바탕 그림(카드와 같은 420×378 비율) 파일 주소. 있으면 종류별 색 · 꾸밈 · 가운데 그림 대신 이 그림을 깔고 글자를 아래에 얹는다. */
+  readonly coverUrl?: string
 }
