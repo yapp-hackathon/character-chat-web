@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+:root {
+  /* 플로팅 탭 바(GNB)에 가려지지 않도록 스크롤 영역 하단에 주는 여백 */
+  --tab-bar-inset: calc(env(safe-area-inset-bottom) + 88px);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-neutral-100 text-neutral-900 antialiased;
+  }
+}

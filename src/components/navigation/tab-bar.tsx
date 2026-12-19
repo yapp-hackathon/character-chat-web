@@ -1,0 +1,40 @@
+import { House, MessageCircle, UserRound, type LucideIcon } from 'lucide-react'
+import { useLocation } from 'react-router'
+
+import { GlassLens } from '@/components/liquid-glass/glass-lens'
+import { getActiveTab, tabRoutes, type TabName } from '@/constants/tab-routes'
+
+import { TabButton } from './tab-button'
+
+const tabIcons: Record<TabName, LucideIcon> = {
+  home: House,
+  chat: MessageCircle,
+  my: UserRound,
+}
+
+/**
+ * 플로팅 리퀴드 글래스 GNB.
+ * 바 자체의 프로스트는 CSS backdrop-filter, 선택 표시가 이동할 때의 굴절 렌즈는 GlassLens(WebGL2)가 그린다.
+ * GlassLens 계약: 컨테이너는 `relative isolate`(border 금지 — 렌즈 좌표가 1px 어긋난다), 렌즈가 첫 자식,
+ * 옵션은 `role="tab"`, 선택된 옵션 안에 `data-glass-highlight`.
+ */
+export function TabBar() {
+  const active = getActiveTab(useLocation().pathname)
+
+  return (
+    <nav
+      aria-label="주요 메뉴"
+      className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex justify-center px-6 pb-[calc(env(safe-area-inset-bottom)+12px)]"
+    >
+      <div
+        role="tablist"
+        className="pointer-events-auto relative isolate flex w-full max-w-80 gap-1 rounded-full bg-neutral-200/60 p-1 shadow-lg ring-1 shadow-black/10 ring-black/5 backdrop-blur-xl backdrop-saturate-150"
+      >
+        <GlassLens value={active} />
+        {tabRoutes.map(tab => (
+          <TabButton key={tab.name} href={tab.href} label={tab.label} icon={tabIcons[tab.name]} selected={tab.name === active} />
+        ))}
+      </div>
+    </nav>
+  )
+}
