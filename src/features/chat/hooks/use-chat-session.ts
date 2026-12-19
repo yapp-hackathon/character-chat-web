@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 
-import type { CharacterExpression, ChatMessage, ChatRoom, ChatScenario } from '@/types/chat'
+import type { CharacterExpression, ChatMessage, ChatRoom, ChatScenario, ChatSession } from '@/types/chat'
 import { isChatTurn, recentMessageCount, type ChatFailure, type ChatTurn, type LiveMessage } from '@/types/chat-api'
 
 import { advanceChatSession, createChatSession, personalizeChatText, readChatSession, saveChatSession } from '@/features/chat/chat-session'
@@ -16,7 +16,7 @@ function recentHistory(messages: readonly ChatMessage[]): LiveMessage[] {
 }
 
 export function useChatSession(room: ChatRoom, scenario: ChatScenario) {
-  const [session, setSession] = useState(() => readChatSession(room, scenario))
+  const [session, updateSession] = useState(() => readChatSession(room, scenario))
   const [saveFailed, setSaveFailed] = useState(false)
   const [waiting, setWaiting] = useState(false)
   const [failure, setFailure] = useState<ChatFailure>('unavailable')
@@ -26,15 +26,16 @@ export function useChatSession(room: ChatRoom, scenario: ChatScenario) {
 
   useEffect(() => () => request.current?.abort(), [])
 
-  useEffect(() => {
-    setSaveFailed(!saveChatSession(room.id, session, scenario.storageVersion))
-  }, [room.id, session, scenario.storageVersion])
+  const setSession = useCallback((next: ChatSession) => {
+    updateSession(next)
+    setSaveFailed(!saveChatSession(room.id, next, scenario.storageVersion))
+  }, [room.id, scenario.storageVersion])
 
   useEffect(() => {
     if (!typing) return
-    const timer = window.setInterval(() => setSession(advanceChatSession), 55)
-    return () => window.clearInterval(timer)
-  }, [typing])
+    const timer = window.setTimeout(() => setSession(advanceChatSession(session)), 55)
+    return () => window.clearTimeout(timer)
+  }, [session, setSession, typing])
 
   async function send(content: string) {
     const text = content.trim()
