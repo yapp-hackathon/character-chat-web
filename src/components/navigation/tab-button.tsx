@@ -6,10 +6,12 @@ type TabButtonProps = {
   /** 화면에 글자를 그리지 않으므로 스크린리더용 이름으로만 쓴다. */
   readonly label: string
   readonly selected: boolean
+  /** 강조색 음영을 켤지. 보통은 선택된 탭이고, 누른 채 끄는 동안에는 렌즈가 올라가 있는 탭이다. */
+  readonly lit: boolean
   readonly children: ReactNode
 }
 
-export function TabButton({ href, label, selected, children }: TabButtonProps) {
+export function TabButton({ href, label, selected, lit, children }: TabButtonProps) {
   return (
     <Link
       to={href}
@@ -26,12 +28,12 @@ export function TabButton({ href, label, selected, children }: TabButtonProps) {
         />
       )}
       {/*
-        선택된 아이콘 뒤로 강조색이 비스듬히 비치는 음영. 렌즈는 CSS filter 를 그리지 못하므로, 선택된 아이콘을
+        선택된(끄는 동안에는 렌즈가 올라간) 아이콘 뒤로 강조색이 비스듬히 비치는 음영. 렌즈는 CSS filter 를 그리지 못하므로, 그 아이콘을
         렌즈 캔버스(z-30) 위로 올려 유리가 도착하는 동안에도 보이게 하고, 누른 순간부터 서서히 자라나게 한다.
       */}
       <span
         className={`relative flex transition-[filter] delay-100 duration-300 ease-out motion-reduce:transition-none ${
-          selected ? 'z-40 drop-shadow-[2.5px_2.5px_0_var(--color-accent)]' : 'z-20 drop-shadow-[0_0_0_transparent]'
+          lit ? 'z-40 drop-shadow-[2.5px_2.5px_0_var(--color-accent)]' : 'z-20 drop-shadow-[0_0_0_transparent]'
         }`}
       >
         {children}
