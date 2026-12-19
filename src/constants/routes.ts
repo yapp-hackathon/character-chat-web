@@ -18,3 +18,6 @@ export function webtoonPath(webtoonId: string) {
 
 /** 크레딧 충전 화면. */
 export const chargePath = '/my/charge'
+
+/** 충전 화면의 "무료로 받기" 탭(크리스마스 선물). 홈의 이벤트 배너가 여기로 보낸다. */
+export const freeGiftPath = `${chargePath}?tab=free`

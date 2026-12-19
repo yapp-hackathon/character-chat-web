@@ -1,7 +1,9 @@
+import { isCharacterOpen } from '@/data/character-availability'
 import type { Character } from '@/types/character'
 
 import { CharacterCard } from './character-card'
 import { CharacterCardSkeleton } from './character-card-skeleton'
+import { ComingSoonCard } from './coming-soon-card'
 
 type CharacterListProps = {
   readonly characters: readonly Character[]
@@ -12,7 +14,7 @@ type CharacterListProps = {
 /** 불러오는 동안 보여 줄 빈 카드 수. 몇 개가 올지 모르는 상태를 흉내 내므로 결과 수와 맞추지 않는다. */
 const skeletonCount = 6
 
-/** 홈의 캐릭터 목록. 불러오는 중 → 스켈레톤, 끝나면 카드(없으면 안내)가 서서히 나타난다. */
+/** 홈의 캐릭터 목록. 불러오는 중 → 스켈레톤, 끝나면 카드(없으면 안내)가 서서히 나타난다. 아직 열리지 않은 캐릭터는 COMING SOON 카드로 보여 준다. */
 export function CharacterList({ characters, loading }: CharacterListProps) {
   if (loading) {
     return (
@@ -35,9 +37,13 @@ export function CharacterList({ characters, loading }: CharacterListProps) {
 
   return (
     <ul className="grid grid-cols-2 gap-3 transition-opacity duration-300 motion-reduce:transition-none starting:opacity-0">
-      {characters.map(character => (
-        <CharacterCard key={character.id} character={character} />
-      ))}
+      {characters.map(character =>
+        isCharacterOpen(character.id) ? (
+          <CharacterCard key={character.id} character={character} />
+        ) : (
+          <ComingSoonCard key={character.id} character={character} />
+        ),
+      )}
     </ul>
   )
 }
