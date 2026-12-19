@@ -1,19 +1,24 @@
 import type { CharacterDetail } from '@/types/character'
 
-/** 소개글과 첫 인사. */
+import { DetailSection } from './detail-section'
+
+/** 소개글과 프로필 표(나이 · 직업 …). */
 export function CharacterAbout({ detail }: { readonly detail: CharacterDetail }) {
   return (
-    <div className="flex flex-col gap-6 border-t border-line pt-6">
-      <section>
-        <h3 className="text-sm font-semibold text-ink-muted">소개</h3>
-        <p className="mt-2 leading-relaxed">{detail.intro}</p>
-      </section>
-      <section>
-        <h3 className="text-sm font-semibold text-ink-muted">첫 인사</h3>
-        <p className="mt-2 w-fit max-w-full rounded-2xl rounded-tl-sm bg-raised px-4 py-3 leading-relaxed">
-          {detail.greeting}
-        </p>
-      </section>
-    </div>
+    <>
+      <DetailSection title="소개">
+        <p className="leading-relaxed">{detail.intro}</p>
+      </DetailSection>
+      <DetailSection title="프로필">
+        <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-3">
+          {detail.facts.map(fact => (
+            <div key={fact.label} className="contents">
+              <dt className="text-ink-muted">{fact.label}</dt>
+              <dd>{fact.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </DetailSection>
+    </>
   )
 }

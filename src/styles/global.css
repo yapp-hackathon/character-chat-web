@@ -57,3 +57,18 @@
  * 터치 기기에는 hover 가 없어서, 캐릭터 카드의 반응처럼 누를 때도 보여야 하는 움직임에 쓴다(engaged:scale-105).
  */
 @custom-variant engaged (&:is(:where(.group):is(:hover, :active, :focus-visible) *));
+
+/*
+ * 스크롤바는 기본으로 숨긴다(스크롤은 그대로 된다). 웹뷰 안에서 앱처럼 보이게 하려는 것이다.
+ * 스크롤 위치를 보여 줘야 하는 곳만 scrollbar-thin 으로 되살린다(지금은 채팅방 본문 한 곳).
+ */
+@layer base {
+  * {
+    scrollbar-width: none;
+  }
+}
+
+@utility scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line) transparent;
+}
