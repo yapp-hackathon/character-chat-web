@@ -1,12 +1,12 @@
 # 캐릭터 이미지 프롬프트
 
-루나를 뺀 일곱 캐릭터(카이 · 모모 · 세라 · 다인 · 리오 · 하루 · 준)의 프로필 이미지를 뽑을 때 쓰는 프롬프트다.
+캐릭터 여덟 명(카이 · 모모 · 세라 · 다인 · 리오 · 하루 · 준 · 루나)의 프로필 이미지를 뽑을 때 쓰는 프롬프트다.
 캐릭터 설정은 `src/data/characters.ts` · `src/features/character/character-detail-data.ts` 의 값을 따랐다.
 
 ## 쓰는 법
 
 1. 레퍼런스 이미지를 첨부하고, **공통 블록 + 캐릭터 블록 + 제외 블록**을 순서대로 붙여 한 번에 넣는다.
-2. 일곱 장을 **같은 대화(세션)에서 이어서** 뽑는다. 그림체가 덜 흔들린다.
+2. 여덟 장을 **같은 대화(세션)에서 이어서** 뽑는다. 그림체가 덜 흔들린다.
 3. 공통 블록과 제외 블록은 글자 하나도 바꾸지 않는다. 바꾸는 것은 캐릭터 블록뿐이다.
 4. 마음에 안 들면 캐릭터 블록의 한두 단어만 고쳐 다시 뽑는다(표정 · 소품 · 배경 중 하나씩).
 
@@ -136,10 +136,27 @@ Background: a club room at night lit by the glow of two monitors, snacks on the 
 a string of Christmas lights on the wall, blurred.
 ```
 
+### 루나 — 밤하늘만 보면 말이 많아지는 천문학자 (29세, 여)
+
+확정된 첫 대화 스토리(겨울밤의 천문대 옥상)에 맞춘 것이다. 파일 이름은 `luna.webp`.
+
+```text
+Character: an adult woman, 29, a researcher and stargazing guide at a mountain observatory.
+Long straight black hair coming out from under a beanie, gentle dark-brown eyes.
+Expression: a soft, glad smile, as if she has been waiting for you; the tips of her ears and
+her nose slightly red from the cold, a small puff of white breath.
+Outfit: a navy knee-length padded coat zipped up, a gray knit beanie pulled down, thick knit
+gloves, a small lantern hanging from her neck that glows red.
+Prop: holding a mug of hot cocoa with two marshmallows in both gloved hands, steam rising.
+Background: an observatory rooftop on a clear winter night, an old telescope and two folding
+chairs with folded blankets behind her, a sky full of stars with Orion visible, faint red
+guide lights along the floor, blurred. Lit softly by the red lantern from below and starlight.
+```
+
 ## 뽑은 뒤 확인할 것
 
 - 얼굴이 가운데 정사각형 안에 있는가. 벗어나면 카드와 상세에서 잘린다.
-- 일곱 장의 선 굵기와 채색이 서로 비슷한가. 한 장만 튀면 그 장만 다시 뽑는다.
+- 여덟 장의 선 굵기와 채색이 서로 비슷한가. 한 장만 튀면 그 장만 다시 뽑는다.
 - 그림 안에 글자나 워터마크가 없는가.
 - 손가락 수와 소품(머그 · 컨트롤러)이 어색하지 않은가.
 - 배경이 캐릭터보다 어두운가. 앱이 어두운 톤이라 밝은 배경은 카드에서 혼자 뜬다.
