@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router'
 
 import { Screen } from '@/components/ui'
 import { useFakeLoading } from '@/data/fake-loading'
+import { getKeywordLabels } from '@/data/keywords'
 import { me } from '@/data/me'
 import { getOnboardingProfile, saveOnboardingProfile } from '@/data/onboarding-profile'
 import type { OnboardingProfile } from '@/types/onboarding'
@@ -64,9 +65,14 @@ export function HomeScreen() {
           categories={homeCategories}
           selectedIds={filter.genreIds}
           onToggleCategory={toggleCategory}
+          onResetCategories={() => setFilter({ ...filter, genreIds: [] })}
         />
         {pageLoading ? <HomeBannerSkeleton /> : <HomeBanner banners={homeBanners} />}
-        <RecommendNote nickname={me.nickname} recommended={filter.recommended} loading={pageLoading} onEdit={() => setSheetOpen(true)} />
+        <RecommendNote
+          nickname={me.nickname} recommended={filter.recommended} loading={pageLoading}
+          categoryLabels={getKeywordLabels(homeCategories, filter.genreIds)} count={listLoading ? null : characters.length}
+          onEdit={() => setSheetOpen(true)}
+        />
         <CharacterList characters={characters} loading={listLoading} />
       </Screen>
       {sheetOpen && <PreferenceSheet profile={profile} onApply={applyPreference} onClose={closeSheet} />}
