@@ -1,5 +1,6 @@
 import { useId } from 'react'
 
+import appIconUrl from '@/assets/app-icon.webp'
 import appStoreBadgeUrl from '@/assets/app-store-badge.svg'
 import googlePlayBadgeUrl from '@/assets/google-play-badge.png'
 import installQrUrl from '@/assets/install-qr.svg'
@@ -27,32 +28,35 @@ const strokes = [
   ['M175 106 H243 V122', '[animation-delay:2.57s]'],
 ] as const
 
-/** 프레임 왼쪽 칸. 로고와 앱 설치 안내(QR · 스토어 배지)가 있다. */
+/** 프레임 왼쪽 칸. 로고(앱 아이콘 + 워드마크)와 앱 설치 안내(QR · 스토어 배지)가 있다. 앱 아이콘은 파비콘과 같은 그림이다. */
 export function StageBrand() {
   const id = useId()
 
   return (
     <aside className="hidden flex-col items-center justify-center gap-10 px-10 xl:flex">
-      <svg role="img" aria-label="스르륵" viewBox="-16 32 269 90" className="w-full max-w-52">
-        <defs>
-          <clipPath id={`${id}-shape`}>
-            <path d={shape} />
-          </clipPath>
-          <filter id={`${id}-soft`} x="-20%" y="-20%" width="140%" height="140%">
-            <feGaussianBlur stdDeviation="1.2" />
-          </filter>
-        </defs>
-        <g transform="skewX(-8)">
-          <path d={shape} className="fill-ink" />
-          <g clipPath={`url(#${id}-shape)`} className="motion-reduce:hidden">
-            <g filter={`url(#${id}-soft)`} fill="none" strokeWidth={10} strokeLinecap="round" strokeLinejoin="round" strokeDasharray="60 1000">
-              {strokes.map(([d, delay]) => (
-                <path key={d} d={d} className={`animate-glide stroke-accent-ink ${delay}`} />
-              ))}
+      <div className="flex w-full flex-col items-center gap-5">
+        <img src={appIconUrl} alt="" className="size-18 rounded-2xl" />
+        <svg role="img" aria-label="스르륵" viewBox="-16 32 269 90" className="w-full max-w-52">
+          <defs>
+            <clipPath id={`${id}-shape`}>
+              <path d={shape} />
+            </clipPath>
+            <filter id={`${id}-soft`} x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="1.2" />
+            </filter>
+          </defs>
+          <g transform="skewX(-8)">
+            <path d={shape} className="fill-ink" />
+            <g clipPath={`url(#${id}-shape)`} className="motion-reduce:hidden">
+              <g filter={`url(#${id}-soft)`} fill="none" strokeWidth={10} strokeLinecap="round" strokeLinejoin="round" strokeDasharray="60 1000">
+                {strokes.map(([d, delay]) => (
+                  <path key={d} d={d} className={`animate-glide stroke-accent-ink ${delay}`} />
+                ))}
+              </g>
             </g>
           </g>
-        </g>
-      </svg>
+        </svg>
+      </div>
       {/*
         자리표시: QR 은 https://example.com 을 담고 있고 배지는 눌리지 않는다. 주소가 정해지면 QR 을 다시 만들고 배지를 a 로 감싼다.
         배지는 Apple · Google 이 배포한 공식 그림이다. 색 · 비율 · 글자를 고치지 않고, 둘의 높이를 같게 둔다(각 사 배지 가이드).
