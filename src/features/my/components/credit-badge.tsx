@@ -1,9 +1,8 @@
 import { Plus } from 'lucide-react'
 import { Link } from 'react-router'
 
+import { CreditIcon } from '@/components/ui'
 import { chargePath } from '@/constants/routes'
-
-import { CreditIcon } from './credit-icon'
 
 /** 보유 크레딧. 누르면 충전 화면으로 간다. */
 export function CreditBadge({ credits }: { readonly credits: number }) {

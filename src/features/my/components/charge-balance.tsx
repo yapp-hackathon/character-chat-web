@@ -1,9 +1,8 @@
 import type { RefObject } from 'react'
 
-import { Button } from '@/components/ui'
+import { Button, CreditIcon } from '@/components/ui'
 
 import { useCountUp } from '../use-count-up'
-import { CreditIcon } from './credit-icon'
 
 type ChargeBalanceProps = {
   readonly credits: number

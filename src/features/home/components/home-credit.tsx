@@ -1,6 +1,7 @@
-import { Gem, Plus } from 'lucide-react'
+import { Plus } from 'lucide-react'
 import { Link } from 'react-router'
 
+import { CreditIcon } from '@/components/ui'
 import { chargePath } from '@/constants/routes'
 import { useCredits } from '@/stores/credits'
 
@@ -25,9 +26,9 @@ export function HomeCredit({ loading }: HomeCreditProps) {
     <Link
       to={chargePath}
       aria-label={`크레딧 ${amount}, 충전하기`}
-      className="flex shrink-0 items-center gap-1.5 rounded-full bg-raised py-1.5 pr-2 pl-3 text-sm font-semibold outline-none focus-visible:ring-2 focus-visible:ring-accent-ink active:opacity-80"
+      className="flex shrink-0 items-center gap-1.5 rounded-full bg-raised px-2 py-1.5 text-sm font-semibold outline-none focus-visible:ring-2 focus-visible:ring-accent-ink active:opacity-80"
     >
-      <Gem aria-hidden className="size-4 text-accent-ink" />
+      <CreditIcon />
       <span aria-hidden className="tabular-nums">
         {amount}
       </span>
