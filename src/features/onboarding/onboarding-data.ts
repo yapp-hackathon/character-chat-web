@@ -1,8 +1,10 @@
-import { genres, personalityTags } from '@/data/keywords'
+import { keywordGroups } from '@/data/keywords'
+import { preferenceOptions } from '@/data/preference-options'
 import type { OnboardingStep } from '@/types/onboarding'
 
 /**
  * 답이 저장되는 자리의 이름. 단계 id(single)와 묶음 id(keywords)가 이 값을 쓴다.
+ * genres · tags 는 data/keywords.ts 의 keywordGroups 의 id 와 같아야 한다.
  * onboarding-answers.ts 의 toOnboardingProfile 이 같은 이름으로 읽는다.
  */
 export const answerKeys = {
@@ -35,11 +37,7 @@ export const onboardingSteps: readonly OnboardingStep[] = [
     title: '어떤 상대와 대화하고 싶나요?',
     description: '고른 쪽의 캐릭터를 홈에서 추천해요.',
     skippable: true,
-    options: [
-      { id: 'male', label: '남자 캐릭터', description: '남자 캐릭터를 추천해요.' },
-      { id: 'female', label: '여자 캐릭터', description: '여자 캐릭터를 추천해요.' },
-      { id: 'any', label: '상관없어요', description: '모든 캐릭터를 추천해요.' },
-    ],
+    options: preferenceOptions,
   },
   {
     id: 'keywords',
@@ -47,9 +45,6 @@ export const onboardingSteps: readonly OnboardingStep[] = [
     title: '키워드를 선택해 주세요',
     description: '고른 키워드에 맞는 캐릭터를 홈에서 추천해요.',
     skippable: true,
-    groups: [
-      { id: answerKeys.genres, label: '장르', max: 5, options: genres },
-      { id: answerKeys.tags, label: '성격', max: 5, options: personalityTags },
-    ],
+    groups: keywordGroups,
   },
 ]
