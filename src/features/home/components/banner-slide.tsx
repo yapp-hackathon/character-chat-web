@@ -2,6 +2,7 @@ import { Flame, Gift, KeyRound } from 'lucide-react'
 import { Link } from 'react-router'
 
 import { characterDetailPath } from '@/constants/routes'
+import { isCharacterOpen } from '@/data/character-availability'
 import { getCharacter } from '@/data/characters'
 import type { Banner, BannerKind } from '@/types/banner'
 
@@ -11,11 +12,12 @@ const card = 'flex h-40 items-center gap-4 rounded-3xl bg-raised p-5'
 
 /**
  * 배너의 한 장: 말머리 · 제목 · 설명, 오른쪽에 그림 자리.
- * 캐릭터 배너는 누르면 상세로 간다. 그 밖의 배너는 아직 갈 화면이 없어 누를 수 없다.
+ * 갈 곳(to)이 적힌 배너는 그곳으로, 열려 있는 캐릭터의 배너는 상세로 간다. 그 밖의 배너(오픈 예정 캐릭터 · 갈 화면이 없는 소식)는 누를 수 없다.
  */
 export function BannerSlide({ banner }: { readonly banner: Banner }) {
   const Icon = kindIcons[banner.kind]
   const character = banner.characterId ? getCharacter(banner.characterId) : undefined
+  const to = banner.to ?? (character && isCharacterOpen(character.id) ? characterDetailPath(character.id) : undefined)
 
   const content = (
     <>
@@ -41,9 +43,9 @@ export function BannerSlide({ banner }: { readonly banner: Banner }) {
 
   return (
     <li className="w-full shrink-0 snap-center px-5">
-      {character ? (
+      {to ? (
         <Link
-          to={characterDetailPath(character.id)}
+          to={to}
           className={`${card} outline-none focus-visible:ring-2 focus-visible:ring-accent-ink focus-visible:ring-inset`}
         >
           {content}

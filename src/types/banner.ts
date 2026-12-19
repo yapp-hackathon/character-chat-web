@@ -9,6 +9,8 @@ export type Banner = {
   readonly label: string
   readonly title: string
   readonly description: string
-  /** 캐릭터를 소개하는 배너면 그 캐릭터의 id. 누르면 상세로 간다. 없으면 아직 갈 곳이 없는 배너다. */
+  /** 캐릭터를 소개하는 배너면 그 캐릭터의 id. 열려 있는 캐릭터면 누를 때 상세로 간다. */
   readonly characterId?: string
+  /** 누르면 갈 경로(이벤트 화면 등). characterId 보다 먼저 쓴다. 둘 다 없으면 아직 갈 곳이 없는 배너다. */
+  readonly to?: string
 }

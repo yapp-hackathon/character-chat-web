@@ -1,3 +1,4 @@
+import { freeGiftPath } from '@/constants/routes'
 import type { Banner } from '@/types/banner'
 
 /**
@@ -10,15 +11,16 @@ export const homeBanners: readonly Banner[] = [
     kind: 'event',
     label: '크리스마스 이벤트',
     title: '솔로 크리스마스, 혼자 보내지 마세요',
-    description: '12월 25일까지 매일 첫 대화가 무료예요.',
+    description: '크리스마스 선물로 무료 크레딧을 받아 가세요.',
+    to: freeGiftPath,
   },
   {
-    id: 'hot-kai',
+    id: 'hot-luna',
     kind: 'character',
     label: '지금 핫한 캐릭터',
-    title: '말은 없는데 내 주문은 다 외우고 있어요',
-    description: '카이 · 무뚝뚝한 바리스타',
-    characterId: 'kai',
+    title: '오늘 밤 별자리 얘기, 끝까지 들어 줄래요?',
+    description: '루나 · 밤하늘을 보는 천문학자',
+    characterId: 'luna',
   },
   {
     id: 'keyring',
@@ -28,11 +30,11 @@ export const homeBanners: readonly Banner[] = [
     description: '가장 많이 대화한 캐릭터가 키링이 돼요.',
   },
   {
-    id: 'hot-luna',
+    id: 'soon-kai',
     kind: 'character',
-    label: '지금 핫한 캐릭터',
-    title: '오늘 밤 별자리 얘기, 끝까지 들어 줄래요?',
-    description: '루나 · 밤하늘을 보는 천문학자',
-    characterId: 'luna',
+    label: 'COMING SOON',
+    title: '말은 없는데 내 주문은 다 외우고 있어요',
+    description: '카이 · 곧 만나요',
+    characterId: 'kai',
   },
 ]

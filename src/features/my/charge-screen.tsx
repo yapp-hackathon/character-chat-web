@@ -1,6 +1,6 @@
 import { ArrowLeft, ChevronRight } from 'lucide-react'
 import { useRef, useState } from 'react'
-import { Link, Navigate } from 'react-router'
+import { Link, Navigate, useSearchParams } from 'react-router'
 
 import { Screen } from '@/components/ui'
 import { useIsLoggedIn } from '@/stores/auth'
@@ -24,7 +24,9 @@ export function ChargeScreen() {
   const payFlyersRef = useRef<HTMLSpanElement>(null)
   const [confirming, setConfirming] = useState(false)
   const [paying, setPaying] = useState(false)
-  const [tab, setTab] = useState<ChargeTab>('일반 구매')
+  // 주소가 ?tab=free 면(홈의 이벤트 배너) 무료로 받기 탭부터 연다
+  const [searchParams] = useSearchParams()
+  const [tab, setTab] = useState<ChargeTab>(searchParams.get('tab') === 'free' ? '무료로 받기' : '일반 구매')
   const [pack, setPack] = useState(defaultCreditPack)
   const [charged, setCharged] = useState(0)
 
