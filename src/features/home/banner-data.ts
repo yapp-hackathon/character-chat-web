@@ -1,3 +1,7 @@
+import coverEventUrl from '@/assets/banners/cover-event.webp'
+import coverKeyringUrl from '@/assets/banners/cover-keyring.webp'
+import coverLunaUrl from '@/assets/banners/cover-luna.webp'
+import coverPhotoBoothUrl from '@/assets/banners/cover-photo-booth.webp'
 import keyringUrl from '@/assets/banners/keyring.webp'
 import { freeGiftPath, photoBoothPath } from '@/constants/routes'
 import { chatRooms } from '@/data/chat-rooms'
@@ -19,6 +23,7 @@ export const homeBanners: readonly Banner[] = [
     description: '크리스마스 선물로 무료 크레딧을 받아 가세요.',
     to: freeGiftPath,
     cta: '무료 크레딧 받기',
+    coverUrl: coverEventUrl,
   },
   {
     id: 'hot-luna',
@@ -29,6 +34,7 @@ export const homeBanners: readonly Banner[] = [
     characterId: 'luna',
     cta: '대화하러 가기',
     theme: 'night',
+    coverUrl: coverLunaUrl,
   },
   {
     id: 'photo-booth',
@@ -38,6 +44,7 @@ export const homeBanners: readonly Banner[] = [
     description: '루나와 나란히 네 컷을 남겨 보세요.',
     to: lunaRoom && photoBoothPath(lunaRoom.id),
     cta: '네컷 찍으러 가기',
+    coverUrl: coverPhotoBoothUrl,
   },
   {
     id: 'keyring',
@@ -47,5 +54,6 @@ export const homeBanners: readonly Banner[] = [
     description: '가장 많이 대화한 캐릭터가 키링이 돼요.',
     imageUrl: keyringUrl,
     theme: 'holiday',
+    coverUrl: coverKeyringUrl,
   },
 ]
