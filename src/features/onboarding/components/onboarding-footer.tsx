@@ -8,7 +8,7 @@ type OnboardingFooterProps = {
 }
 
 const subButtonClass =
-  'h-13 rounded-2xl border border-line px-4 font-semibold text-ink outline-none focus-visible:ring-2 focus-visible:ring-accent-ink'
+  'h-13 rounded-xl border border-line px-4 font-bold text-ink outline-none focus-visible:ring-2 focus-visible:ring-accent-ink'
 
 /**
  * 프레임 하단에 붙는 이전 · 건너뛰기 · 다음 버튼. 다음 버튼은 submit 이라 감싸는 form 의 onSubmit 이 처리한다.
@@ -30,7 +30,7 @@ export function OnboardingFooter({ canGoBack, canGoNext, nextLabel, onBack, onSk
       <button
         type="submit"
         disabled={!canGoNext}
-        className="h-13 flex-1 rounded-2xl bg-accent font-semibold text-on-accent outline-none focus-visible:ring-2 focus-visible:ring-accent-ink disabled:bg-raised disabled:text-ink-muted"
+        className="h-13 flex-1 rounded-xl bg-accent font-bold text-on-accent outline-none focus-visible:ring-2 focus-visible:ring-accent-ink disabled:bg-raised disabled:text-ink-muted"
       >
         {nextLabel}
       </button>
