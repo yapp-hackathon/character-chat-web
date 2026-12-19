@@ -58,7 +58,7 @@ export function HomeScreen() {
 
   return (
     <>
-      <Screen title="홈" action={<HomeCredit credits={me.credits} loading={pageLoading} />}>
+      <Screen title="홈" action={<HomeCredit loading={pageLoading} />}>
         <HomeFilterBar
           recommended={filter.recommended}
           onToggleRecommended={() => setFilter({ ...filter, recommended: !filter.recommended })}
