@@ -19,7 +19,7 @@ export function WebtoonViewer({ webtoon }: { readonly webtoon: Webtoon }) {
         <p className="mt-3 text-sm text-ink-muted">{name} 그리고 {me.nickname}</p>
       </section>
       {images.length > 0 ? (
-        <ol aria-label="웹툰 장면">
+        <ol aria-label="웹툰 장면" className="border-b-4 border-on-accent">
           {images.map((image, index) => (
             <li key={`${image.src}-${index}`}>
               <img src={image.src} alt={image.alt} loading={index === 0 ? 'eager' : 'lazy'} className="block h-auto w-full" />
