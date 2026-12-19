@@ -1,5 +1,5 @@
 /** 배너가 알리는 것의 종류. 말머리 아이콘과 오른쪽 그림이 종류에 따라 달라진다. */
-export type BannerKind = 'event' | 'character' | 'goods'
+export type BannerKind = 'event' | 'character' | 'goods' | 'feature'
 
 /** 홈 위쪽에서 넘겨 보는 소식 한 장(이벤트 · 핫한 캐릭터 · 굿즈 …). */
 export type Banner = {

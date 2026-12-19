@@ -4,6 +4,8 @@ import { CreditIcon, GiftIcon } from '@/components/ui'
 import type { BannerKind } from '@/types/banner'
 import type { Character } from '@/types/character'
 
+import { BannerPhotoStrip } from './banner-photo-strip'
+
 type BannerArtProps = {
   readonly kind: BannerKind
   /** 캐릭터 배너면 그 캐릭터. */
@@ -14,8 +16,10 @@ type BannerArtProps = {
   readonly imageUrl?: string
 }
 
-/** 배너 오른쪽 그림. 캐릭터는 기울인 사진 카드(사진이 없으면 이름 첫 글자), 그림 파일이 딸린 배너는 그 그림, 이벤트는 선물과 양말, 그 밖의 굿즈는 열쇠고리다. */
+/** 배너 오른쪽 그림. 기능 소개(네컷)는 네컷 사진 줄, 캐릭터는 기울인 사진 카드(사진이 없으면 이름 첫 글자), 그림 파일이 딸린 배너는 그 그림, 이벤트는 선물과 양말, 그 밖의 굿즈는 열쇠고리다. */
 export function BannerArt({ kind, character, dimmed, imageUrl }: BannerArtProps) {
+  if (kind === 'feature') return <BannerPhotoStrip />
+
   if (character) {
     return (
       <span
