@@ -15,6 +15,7 @@
   --color-accent: #047857; /* 채움: 버튼 · 배지 · 선택 표시 (surface 대비 3.4:1) */
   --color-on-accent: #ffffff; /* accent 채움 위 글자 (5.5:1) */
   --color-accent-ink: #34d399; /* 어두운 바탕 위 강조 글자 · 아이콘 (9.6:1) */
+  --color-festive: #e5484d; /* 시즌 장식(크리스마스 빨강). 크레딧 아이콘에만 쓴다 (surface 대비 4.7:1) */
 
   /* 서 있는 캐릭터의 숨쉬기: 바닥을 축으로 아주 조금 부풀었다 돌아온다 */
   --animate-breathe: breathe 3.6s ease-in-out infinite alternate;
@@ -27,10 +28,25 @@
     }
   }
 
+  /* 로고(스르륵)의 빛: 획 위를 한 번 미끄러져 지나가고 쉰다. 획마다 animation-delay 로 이어 붙인다(stage-brand.tsx) */
+  --animate-glide: glide 6s linear infinite backwards;
+  @keyframes glide {
+    from {
+      stroke-dashoffset: 80;
+    }
+    18%,
+    to {
+      stroke-dashoffset: -260;
+    }
+  }
+
   /*
    * 움직임 토큰(ease-spring). GNB 렌즈가 옮겨 갈 때의 스프링(liquid-glass SPRINGS.slide: omega 14 · zeta 0.75)을
    * 0.05초 간격으로 옮긴 곡선이다. 빠르게 출발해 목표를 3% 쯤 지나쳤다가 자리 잡는다. duration-600 과 같이 쓴다.
    */
+  /* 화면 안 움직임용 센 곡선(내장 ease-out · ease-in-out 은 약하다). 들어오고 나갈 때는 out, 자리를 옮길 때는 in-out */
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
   --ease-spring: linear(0, 0.171, 0.473, 0.732, 0.901, 0.989, 1.023, 1.028, 1.022, 1.013, 1.006, 1.002, 1);
 }
 
