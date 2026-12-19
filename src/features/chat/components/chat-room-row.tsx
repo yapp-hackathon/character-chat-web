@@ -11,12 +11,12 @@ export function ChatRoomRow({ room }: { readonly room: ChatRoom }) {
       <Avatar name={character.name} />
       <div className="min-w-0 flex-1">
         <p className="font-semibold">{character.name}</p>
-        <p className="truncate text-sm text-neutral-500">{room.lastMessage}</p>
+        <p className="truncate text-sm text-ink-muted">{room.lastMessage}</p>
       </div>
       <div className="flex shrink-0 flex-col items-end gap-1">
-        <span className="text-xs text-neutral-400">{room.updatedAt}</span>
+        <span className="text-xs text-ink-muted">{room.updatedAt}</span>
         {room.unreadCount > 0 && (
-          <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-neutral-900 px-1.5 text-[11px] font-semibold text-white">
+          <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-accent px-1.5 text-[11px] font-semibold text-on-accent">
             <span className="sr-only">안 읽은 메시지 </span>
             {room.unreadCount}
           </span>

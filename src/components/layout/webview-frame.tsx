@@ -7,7 +7,7 @@ export function WebviewFrame({ children }: { readonly children: ReactNode }) {
   return (
     <div className="flex h-dvh justify-center lg:gap-16">
       <StageAside />
-      <div className="relative isolate h-full w-full max-w-[430px] overflow-hidden bg-white">{children}</div>
+      <div className="relative isolate h-full w-full max-w-[430px] overflow-hidden bg-surface">{children}</div>
     </div>
   )
 }
