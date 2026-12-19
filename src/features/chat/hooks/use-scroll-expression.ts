@@ -1,65 +1,80 @@
-import { useEffect, useRef, useState } from 'react'
+import { useLayoutEffect, useRef } from 'react'
 
+import { normalizeCharacterExpression } from '@/data/character-expressions'
+import { setStageExpression } from '@/stores/stage-expression'
 import type { ChatMessage } from '@/types/chat'
 
-export function useScrollExpression(messages: readonly ChatMessage[]) {
+export function useScrollExpression(messages: readonly ChatMessage[], waiting: boolean) {
   const listRef = useRef<HTMLOListElement>(null)
-  const endRef = useRef<HTMLDivElement>(null)
-  const [activeId, setActiveId] = useState<string | null>(null)
-  const initialUserCount = messages.filter(message => message.role === 'user').length
-  const userCountRef = useRef(initialUserCount)
-  const followRef = useRef(initialUserCount > 0)
-  const scheduleRef = useRef<() => void>(() => {})
+  const bubbles = useRef<NodeListOf<HTMLElement> | null>(null)
+  const follow = useRef(messages.some(message => message.role === 'user'))
+  const schedule = useRef(() => {})
+  const last = messages.at(-1)
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const list = listRef.current
     const viewport = list?.closest('main')
     if (!list || !viewport) return
     let frame = 0
+    const distanceToEnd = () => viewport.scrollHeight - viewport.scrollTop - viewport.clientHeight
     function update() {
       frame = 0
       if (!list || !viewport) return
-      const bounds = viewport.getBoundingClientRect()
-      const center = bounds.top + bounds.height / 2
-      const elements = [...list.querySelectorAll<HTMLElement>('[data-character-message-id]')]
-      let closest: HTMLElement | undefined
-      let distance = Infinity
-      for (const element of elements) {
-        const rect = element.getBoundingClientRect()
-        const next = center < rect.top ? rect.top - center : center > rect.bottom ? center - rect.bottom : 0
-        if (next < distance) { closest = element; distance = next }
+      const elements = bubbles.current
+      if (!elements?.length) return
+      if (distanceToEnd() < 24) {
+        setStageExpression(normalizeCharacterExpression(elements[elements.length - 1].dataset.expression) ?? 'smile')
+        return
       }
-      setActiveId(closest?.dataset.characterMessageId ?? null)
+      // 중앙선에 걸친 대사나 바로 위아래 대사만 측정한다.
+      const center = viewport.getBoundingClientRect().top + viewport.clientHeight / 2
+      let low = 0
+      let high = elements.length - 1
+      while (low < high) {
+        const mid = Math.floor((low + high) / 2)
+        if (elements[mid].getBoundingClientRect().bottom < center) low = mid + 1
+        else high = mid
+      }
+      const previous = elements[low - 1]
+      const next = elements[low]
+      const closer = previous && center - previous.getBoundingClientRect().bottom < next.getBoundingClientRect().top - center
+        ? previous : next
+      setStageExpression(normalizeCharacterExpression(closer.dataset.expression) ?? 'smile')
     }
-    function schedule() { if (!frame) frame = requestAnimationFrame(update) }
+    function requestUpdate() { if (!frame) frame = requestAnimationFrame(update) }
     function onScroll() {
-      if (!viewport) return
-      followRef.current = viewport.scrollHeight - viewport.scrollTop - viewport.clientHeight < 64
-      schedule()
+      follow.current = distanceToEnd() < 24
+      requestUpdate()
     }
-    scheduleRef.current = schedule
+    schedule.current = requestUpdate
     viewport.addEventListener('scroll', onScroll, { passive: true })
-    const observer = new ResizeObserver(schedule)
+    let height = viewport.clientHeight
+    const observer = new ResizeObserver(() => {
+      // 입력창이 여러 줄로 늘거나 키보드가 열릴 때에도 마지막 대사가 가려지지 않게 한다.
+      if (height !== viewport.clientHeight && follow.current) viewport.scrollTop = viewport.scrollHeight
+      height = viewport.clientHeight
+      requestUpdate()
+    })
     observer.observe(list)
     observer.observe(viewport)
-    schedule()
     return () => {
       cancelAnimationFrame(frame)
       viewport.removeEventListener('scroll', onScroll)
       observer.disconnect()
-      scheduleRef.current = () => {}
+      setStageExpression(null)
     }
   }, [])
 
-  useEffect(() => {
-    const userCount = messages.filter(message => message.role === 'user').length
-    if (userCount !== userCountRef.current) followRef.current = userCount > userCountRef.current
-    userCountRef.current = userCount
-    if (followRef.current) endRef.current?.scrollIntoView({ block: 'end' })
-    scheduleRef.current()
-  }, [messages])
+  useLayoutEffect(() => {
+    const list = listRef.current
+    const viewport = list?.closest('main')
+    if (!list || !viewport) return
+    bubbles.current = list.querySelectorAll<HTMLElement>('[data-expression]')
+    if (waiting && last?.role === 'user') follow.current = true
+    // 새 말풍선에만 맞춘다. 앞 대화를 읽는 중에는 스크롤 위치를 건드리지 않는다.
+    if (follow.current) viewport.scrollTop = viewport.scrollHeight
+    schedule.current()
+  }, [last?.id, last?.role, waiting])
 
-  const activeMessage = messages.find(message => message.id === activeId && message.role === 'character')
-    ?? messages.find(message => message.role === 'character')
-  return { listRef, endRef, activeMessage }
+  return listRef
 }

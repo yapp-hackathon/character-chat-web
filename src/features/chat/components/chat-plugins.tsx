@@ -19,7 +19,7 @@ export function ChatPlugins({ children }: { readonly children: ReactNode }) {
   return (
     <div
       ref={containerRef}
-      className="relative shrink-0"
+      className="relative mb-0.5 shrink-0"
       onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false) }}
       onKeyDown={event => {
         if (event.key === 'Escape' && open) {
@@ -29,10 +29,10 @@ export function ChatPlugins({ children }: { readonly children: ReactNode }) {
         }
       }}
     >
-      <button ref={buttonRef} type="button" aria-label={open ? '추가 기능 닫기' : '추가 기능 열기'} title="추가 기능" aria-expanded={open} aria-controls={open ? panelId : undefined} onClick={() => setOpen(current => !current)} className={`flex size-10 items-center justify-center rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-accent-ink motion-reduce:transition-none ${open ? 'bg-surface text-ink' : 'text-ink-muted hover:bg-surface hover:text-ink'}`}>
-        <Plus aria-hidden className={`size-5 transition-transform duration-200 motion-reduce:transition-none ${open ? 'rotate-45' : ''}`} />
+      <button ref={buttonRef} type="button" aria-label={open ? '추가 기능 닫기' : '추가 기능 열기'} title="추가 기능" aria-expanded={open} aria-controls={open ? panelId : undefined} onClick={() => setOpen(current => !current)} className={`flex size-11 items-center justify-center rounded-full bg-raised transition-colors focus-visible:outline-2 focus-visible:outline-accent-ink motion-reduce:transition-none ${open ? 'text-accent-ink' : 'text-ink-muted hover:bg-ink/10 hover:text-ink'}`}>
+        <Plus aria-hidden className={`size-6 transition-transform duration-200 motion-reduce:transition-none ${open ? 'rotate-45' : ''}`} />
       </button>
-      {open && <div id={panelId} role="group" aria-label="추가 기능" className="absolute bottom-full left-0 z-30 mb-4 w-56 rounded-2xl border border-line bg-raised p-3 shadow-lg">{children}</div>}
+      {open && <div id={panelId} role="group" aria-label="추가 기능" className="absolute bottom-full left-0 z-30 mb-3 w-52 rounded-2xl border border-line bg-raised p-3 shadow-lg">{children}</div>}
     </div>
   )
 }

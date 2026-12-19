@@ -2,7 +2,8 @@ import type { ChatScenario } from '@/types/chat'
 
 export const lunaChatScenario: ChatScenario = {
   roomId: 'room-1',
-  storageVersion: 'christmas-rooftop-v1',
+  storageVersion: 'christmas-rooftop-history-v1',
+  prefilled: true,
   worldTitle: '크리스마스, 별을 잇는 천문대',
   worldDescription: '2주 내내 흐리던 하늘이 크리스마스 밤에 갰다. 빨간 유도등만 켜진 천문대 옥상에는 오래된 망원경과 담요를 얹은 의자 두 개, 따뜻한 코코아와 작은 선물이 기다린다.',
   playerRole: '겨울 하늘을 보여 주겠다는 루나의 약속을 받으러 천문대를 찾아온 사람',
