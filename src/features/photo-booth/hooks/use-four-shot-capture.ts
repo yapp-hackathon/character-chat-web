@@ -5,6 +5,7 @@ import { capturePhoto } from '@/features/photo-booth/capture-photo'
 export function useFourShotCapture(videoRef: RefObject<HTMLVideoElement | null>, previewRef: RefObject<HTMLDivElement | null>, mirrored: boolean, onComplete: (photos: readonly string[]) => void) {
   const [photos, setPhotos] = useState<readonly string[]>([])
   const [countdown, setCountdown] = useState<number | null>(null)
+  const [preparing, setPreparing] = useState(false)
   const [error, setError] = useState('')
   const [flash, setFlash] = useState(false)
   const [frameIndex, setFrameIndex] = useState(0)
@@ -17,6 +18,7 @@ export function useFourShotCapture(videoRef: RefObject<HTMLVideoElement | null>,
     timerRef.current = null
     flashTimerRef.current = null
     setCountdown(null)
+    setPreparing(false)
     setFlash(false)
   }
 
@@ -33,12 +35,22 @@ export function useFourShotCapture(videoRef: RefObject<HTMLVideoElement | null>,
     setPhotos([])
     setFrameIndex(0)
     let remaining = 3
+    let preparation = true
+    setPreparing(true)
     let taken = 0
     const completed: string[] = []
     setCountdown(remaining)
     const tick = () => {
       remaining -= 1
       if (remaining > 0) {
+        setCountdown(remaining)
+        timerRef.current = window.setTimeout(tick, 1000)
+        return
+      }
+      if (preparation) {
+        preparation = false
+        setPreparing(false)
+        remaining = 3
         setCountdown(remaining)
         timerRef.current = window.setTimeout(tick, 1000)
         return
@@ -76,5 +88,5 @@ export function useFourShotCapture(videoRef: RefObject<HTMLVideoElement | null>,
     }
   }, [])
 
-  return { photos, countdown, flash, frameIndex, error, start, cancel, capturing: countdown !== null }
+  return { photos, countdown, preparing, flash, frameIndex, error, start, cancel, capturing: countdown !== null }
 }
