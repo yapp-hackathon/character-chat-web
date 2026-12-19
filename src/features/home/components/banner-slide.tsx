@@ -45,7 +45,7 @@ export function BannerSlide({ banner }: { readonly banner: Banner }) {
   const content = (
     <>
       {theme && <theme.Backdrop />}
-      <p className="flex w-fit shrink-0 items-center gap-1 rounded-full bg-surface/60 px-2 py-0.5 text-xs font-semibold text-accent-ink">
+      <p className="flex w-fit shrink-0 items-center gap-1 rounded-full bg-surface/60 px-2 py-0.5 text-[13px] font-semibold text-accent-ink">
         {banner.kind === 'event' ? <GiftIcon className="size-3.5" /> : <LabelIcon aria-hidden className="size-3.5" />}
         {banner.label}
       </p>
@@ -53,10 +53,10 @@ export function BannerSlide({ banner }: { readonly banner: Banner }) {
         <BannerArt kind={banner.kind} character={character} dimmed={closed} imageUrl={banner.imageUrl} />
       </div>
       <div className="shrink-0">
-        <p className="line-clamp-2 text-xl leading-snug font-bold">{banner.title}</p>
-        <p className="mt-1.5 truncate text-sm text-ink-muted">{banner.description}</p>
+        <p className="line-clamp-2 text-2xl leading-snug font-bold">{banner.title}</p>
+        <p className="mt-1.5 truncate text-[15px] text-ink-muted">{banner.description}</p>
         {to && banner.cta && (
-          <p className="mt-3 flex items-center gap-0.5 text-sm font-bold text-accent-ink">
+          <p className="mt-3 flex items-center gap-0.5 text-[15px] font-bold text-accent-ink">
             {banner.cta}
             <ChevronRight aria-hidden className="size-4" />
           </p>
