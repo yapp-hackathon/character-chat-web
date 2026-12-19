@@ -13,13 +13,14 @@ type CharacterHeroProps = {
 
 /**
  * 상세 맨 위의 큰 사진. 화면 좌우 여백 없이 꽉 채우고, 아래쪽은 바탕색으로 풀려서 이름이 겹쳐 올라온다.
+ * 정사각형으로 둔다. 더 길면 첫 화면에서 이름과 태그가 "대화 시작" 버튼 뒤로 밀린다.
  * 사진(imageUrl)이 아직 없는 캐릭터는 같은 자리에 이니셜을 둔다. 좋아요는 저장하지 않고 화면에서만 켜고 끈다.
  */
 export function CharacterHero({ character, likeCount }: CharacterHeroProps) {
   const [liked, setLiked] = useState(false)
 
   return (
-    <div className="relative -mx-5 aspect-4/5 overflow-hidden bg-raised">
+    <div className="relative -mx-5 aspect-square overflow-hidden bg-raised">
       {character.imageUrl ? (
         <img src={character.imageUrl} alt="" className="size-full object-cover" />
       ) : (

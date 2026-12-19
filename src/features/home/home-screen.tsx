@@ -9,8 +9,8 @@ import type { OnboardingProfile } from '@/types/onboarding'
 import { homeBanners } from './banner-data'
 import { CharacterList } from './components/character-list'
 import { HomeBanner } from './components/home-banner'
+import { HomeCredit } from './components/home-credit'
 import { HomeFilterBar } from './components/home-filter-bar'
-import { HomeSummary } from './components/home-summary'
 import { PreferenceSheet } from './components/preference-sheet'
 import { RecommendNote } from './components/recommend-note'
 import { getHomeCharacters, homeCategories, homeLoadingMs, parseHomeFilter, toHomeSearchParams, type HomeFilter } from './home-data'
@@ -58,8 +58,7 @@ export function HomeScreen() {
 
   return (
     <>
-      <Screen title="홈">
-        <HomeSummary nickname={me.nickname} credits={me.credits} />
+      <Screen title="홈" action={<HomeCredit credits={me.credits} />}>
         <HomeFilterBar
           recommended={filter.recommended}
           onToggleRecommended={() => setFilter({ ...filter, recommended: !filter.recommended })}
@@ -68,7 +67,7 @@ export function HomeScreen() {
           onToggleCategory={toggleCategory}
         />
         <HomeBanner banners={homeBanners} />
-        <RecommendNote recommended={filter.recommended} onEdit={() => setSheetOpen(true)} />
+        <RecommendNote nickname={me.nickname} recommended={filter.recommended} onEdit={() => setSheetOpen(true)} />
         <CharacterList characters={characters} loading={loadedKey !== requestKey} />
       </Screen>
       {sheetOpen && <PreferenceSheet profile={profile} onApply={applyPreference} onClose={closeSheet} />}
