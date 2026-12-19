@@ -15,6 +15,17 @@
   --color-accent: #047857; /* 채움: 버튼 · 배지 · 선택 표시 (surface 대비 3.4:1) */
   --color-on-accent: #ffffff; /* accent 채움 위 글자 (5.5:1) */
   --color-accent-ink: #34d399; /* 어두운 바탕 위 강조 글자 · 아이콘 (9.6:1) */
+
+  /* 서 있는 캐릭터의 숨쉬기: 바닥을 축으로 아주 조금 부풀었다 돌아온다 */
+  --animate-breathe: breathe 3.6s ease-in-out infinite alternate;
+  @keyframes breathe {
+    from {
+      scale: 1 1;
+    }
+    to {
+      scale: 1.008 1.016;
+    }
+  }
 }
 
 :root {
