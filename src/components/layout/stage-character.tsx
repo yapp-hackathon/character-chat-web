@@ -5,22 +5,18 @@ import characterUrl from '@/assets/stage-character.webp'
 import expressionsUrl from '@/assets/stage-expressions.webp'
 import fullUrl from '@/assets/stage-full.webp'
 
+import { characterExpressions } from '@/data/character-expressions'
+import { useStageExpression } from '@/stores/stage-expression'
+
 import { StageEyes } from './stage-eyes'
 import { trackStageGaze } from './stage-gaze'
 
 // 표정과 확대 버튼은 개발 중에 직접 켰을 때만 표시한다.
 const showControls = import.meta.env.DEV && import.meta.env.VITE_STAGE_CONTROLS === 'true'
 
-// 표정 시트의 왼쪽부터 한 칸씩. 버튼을 다시 누르면 같은 표정으로 동작만 한 번 더 한다.
-const expressions = [
-  { label: '미소', eyes: 'smile', crop: 'object-left', blinkMs: 120 },
-  { label: '윙크', eyes: 'wink', crop: 'object-[25%_center]', blinkMs: 105 },
-  { label: '활짝', eyes: null, crop: 'object-center', blinkMs: 0 },
-  { label: '깜짝', eyes: 'surprised', crop: 'object-[75%_center]', blinkMs: 80 },
-  { label: '삐침', eyes: 'pout', crop: 'object-right', blinkMs: 160 },
-] as const
+const expressions = Object.values(characterExpressions)
 type Expression = (typeof expressions)[number]
-const [smile, , laugh] = expressions
+const { smile, beaming: laugh } = characterExpressions
 
 // 왼쪽은 기본 포즈, 오른쪽은 양손이 더 벌어지는 손하트의 소매 윤곽이다.
 const poseMask = 'mask-[url(/src/assets/stage-pose-mask.svg)] mask-size-[200%_100%] mask-no-repeat'
@@ -46,12 +42,14 @@ const bust = {
 const button =
   'flex w-14 cursor-pointer flex-col items-center gap-1.5 rounded-2xl py-2 text-xs font-semibold text-ink-muted transition-colors outline-none hover:bg-ink/10 hover:text-ink active:bg-ink/15 focus-visible:ring-2 focus-visible:ring-accent-ink aria-pressed:text-accent-ink'
 
-/** 오른쪽 칸 중앙에 전신을 보여 주고, 채팅방에서는 대화 상대에게 자리를 내준다. */
+/** 홈과 같은 전신을 유지하고 채팅 중에는 읽고 있는 대사의 표정을 따른다. */
 export function StageCharacter() {
   const lids = useRef<HTMLImageElement>(null)
   const heart = useRef<SVGSVGElement>(null)
   const reaction = useRef<Animation | undefined>(undefined)
-  const [selected, setSelected] = useState<Expression>(smile)
+  const [manual, setSelected] = useState<Expression>(smile)
+  const chatExpression = useStageExpression()
+  const selected = chatExpression ? characterExpressions[chatExpression] : manual
   const [expression, setExpression] = useState<Expression>(smile)
   const [closeUp, setCloseUp] = useState(false)
   const changing = selected !== expression
@@ -76,9 +74,9 @@ export function StageCharacter() {
     const timer = window.setTimeout(() => {
       setExpression(selected)
       playReaction(selected)
-    }, poseChange.swapMs)
+    }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : chatExpression ? 90 : poseChange.swapMs)
     return () => window.clearTimeout(timer)
-  }, [selected, expression])
+  }, [selected, expression, chatExpression])
 
   function selectExpression(next: Expression) {
     setSelected(next)
@@ -89,9 +87,8 @@ export function StageCharacter() {
   }
 
   return (
-    <aside className="group hidden items-center justify-center xl:flex">
-      <div id="chat-character-stage" className="empty:hidden" />
-      <div className="relative flex size-full flex-col items-center justify-center overflow-hidden group-has-[figure]:hidden">
+    <aside className="hidden items-center justify-center xl:flex">
+      <div className="relative flex size-full flex-col items-center justify-center overflow-hidden">
         <div
           ref={trackStageGaze}
           data-close-up={closeUp}
@@ -117,7 +114,7 @@ export function StageCharacter() {
             </div>
           </div>
         </div>
-        {showControls && (
+        {showControls && !chatExpression && (
           <div
             role="group"
             aria-label="캐릭터 표정과 크기"
