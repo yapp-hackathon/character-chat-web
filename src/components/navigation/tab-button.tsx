@@ -25,8 +25,17 @@ export function TabButton({ href, label, selected, children }: TabButtonProps) {
           className="absolute inset-0 rounded-full bg-surface [[data-glass-moving]_&]:opacity-0"
         />
       )}
-      {/* 선택된 아이콘 뒤로 강조색이 비스듬히 비치는 음영. 렌즈는 CSS filter 를 그리지 않으므로 이동 중에는 잠깐 빠진다 */}
-      <span className={`relative z-20 flex ${selected ? 'drop-shadow-[2.5px_2.5px_0_var(--color-accent)]' : ''}`}>{children}</span>
+      {/*
+        선택된 아이콘 뒤로 강조색이 비스듬히 비치는 음영. 렌즈는 CSS filter 를 그리지 못하므로, 선택된 아이콘을
+        렌즈 캔버스(z-30) 위로 올려 유리가 도착하는 동안에도 보이게 하고, 누른 순간부터 서서히 자라나게 한다.
+      */}
+      <span
+        className={`relative flex transition-[filter] delay-100 duration-300 ease-out motion-reduce:transition-none ${
+          selected ? 'z-40 drop-shadow-[2.5px_2.5px_0_var(--color-accent)]' : 'z-20 drop-shadow-[0_0_0_transparent]'
+        }`}
+      >
+        {children}
+      </span>
     </Link>
   )
 }
