@@ -30,9 +30,12 @@ export const personalityTags: readonly Keyword[] = [
   { id: 'comfort', label: '위로' },
 ]
 
-/** id 배열을 화면에 보여 줄 이름으로 바꾼다. 모르는 id 는 건너뛴다. */
+/**
+ * id 배열을 화면에 보여 줄 이름으로 바꾼다. 모르는 id 는 건너뛴다.
+ * 순서는 ids 를 따른다. 캐릭터 특성은 대표적인 것부터 적혀 있어서, 그 순서 그대로 보여 준다.
+ */
 export function getKeywordLabels(keywords: readonly Keyword[], ids: readonly string[]) {
-  return keywords.filter(keyword => ids.includes(keyword.id)).map(keyword => keyword.label)
+  return ids.flatMap(id => keywords.find(keyword => keyword.id === id)?.label ?? [])
 }
 
 /**

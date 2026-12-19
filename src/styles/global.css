@@ -72,3 +72,14 @@
   scrollbar-width: thin;
   scrollbar-color: var(--color-line) transparent;
 }
+
+/*
+ * 한글은 단어(띄어쓰기) 단위로 줄을 바꾼다. 기본값은 글자 단위라 "있어/요"처럼 단어 중간에서 끊긴다.
+ * 띄어쓰기 없이 긴 글(주소 등)은 칸을 넘치지 않게 그 자리에서 끊는다.
+ */
+@layer base {
+  body {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+}
