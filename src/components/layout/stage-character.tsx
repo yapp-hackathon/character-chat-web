@@ -29,8 +29,10 @@ export function StageCharacter() {
   }, [])
 
   return (
-    <aside ref={ref} className="hidden items-end justify-center px-8 xl:flex">
-      <div className="aspect-[9/20] h-[88%] max-w-full origin-bottom translate-x-[calc(var(--look-x,0)*14px)] translate-y-[calc(var(--look-y,0)*6px)] rotate-[calc(var(--look-x,0)*2deg)] transition-transform duration-500 ease-out">
+    <aside ref={ref} className="group hidden items-end justify-center px-8 xl:flex">
+      {/* 채팅방이 대화 중인 캐릭터를 여기로 보낸다(features/chat 의 ChatCharacter). 들어와 있는 동안 기본 그림은 숨긴다. */}
+      <div id="chat-character-stage" className="self-center empty:hidden" />
+      <div className="aspect-[9/20] h-[88%] max-w-full origin-bottom group-has-[figure]:hidden translate-x-[calc(var(--look-x,0)*14px)] translate-y-[calc(var(--look-y,0)*6px)] rotate-[calc(var(--look-x,0)*2deg)] transition-transform duration-500 ease-out">
         <img
           src={characterUrl}
           alt=""

@@ -4,6 +4,7 @@ import { createBrowserRouter, Navigate } from 'react-router'
 import { tabRoutes, type TabName } from '@/constants/tab-routes'
 import { CharacterDetailScreen } from '@/features/character/character-detail-screen'
 import { ChatListScreen } from '@/features/chat/chat-list-screen'
+import { ChatRoomScreen } from '@/features/chat/chat-room-screen'
 import { HomeScreen } from '@/features/home/home-screen'
 import { MyScreen } from '@/features/my/my-screen'
 import { OnboardingScreen } from '@/features/onboarding/onboarding-screen'
@@ -29,6 +30,7 @@ export const router = createBrowserRouter([
       },
       { path: '/character/:characterId', element: <CharacterDetailScreen /> },
       // 탭 바가 없는 화면(채팅방 등)은 TabsLayout 밖, 이 자리에 추가한다.
+      { path: '/chat/:roomId', element: <ChatRoomScreen /> },
       { path: '/onboarding', element: <OnboardingScreen /> },
       { path: '*', element: <Navigate to="/" replace /> },
     ],
