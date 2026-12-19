@@ -9,12 +9,15 @@ export type CharacterDetail = {
   readonly characterId: string
   readonly intro: string
   readonly greeting: string
-  readonly tags: readonly string[]
 }
 
-/** 캐릭터 묶음. 캐릭터는 객체를 복사하지 않고 id 로 가리킨다. */
-export type CharacterCategory = {
-  readonly id: string
-  readonly label: string
-  readonly characterIds: readonly string[]
+/** 'none' 은 성별이 없는 캐릭터(동물 등)다. 어떤 취향을 골라도 추천에 남는다. */
+export type CharacterGender = 'female' | 'male' | 'none'
+
+/** 추천 · 필터에 쓰는 특성. genreIds · tagIds 는 data/keywords.ts 의 id 를 가리킨다. */
+export type CharacterTraits = {
+  readonly characterId: string
+  readonly gender: CharacterGender
+  readonly genreIds: readonly string[]
+  readonly tagIds: readonly string[]
 }

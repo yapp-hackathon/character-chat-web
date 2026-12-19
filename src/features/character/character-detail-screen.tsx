@@ -1,7 +1,9 @@
 import { useParams } from 'react-router'
 
 import { Screen } from '@/components/ui'
+import { getCharacterTraits } from '@/data/character-traits'
 import { getCharacter } from '@/data/characters'
+import { genres, getKeywordLabels, personalityTags } from '@/data/keywords'
 
 import { getCharacterDetail } from './character-detail-data'
 import { BackButton } from './components/back-button'
@@ -13,6 +15,12 @@ export function CharacterDetailScreen() {
   const { characterId = '' } = useParams()
   const character = getCharacter(characterId)
   const detail = getCharacterDetail(characterId)
+  const traits = getCharacterTraits(characterId)
+  // 태그는 온보딩 · 홈과 같은 키워드(장르 · 성격)의 이름으로 보여 준다.
+  const tags = [
+    ...getKeywordLabels(genres, traits?.genreIds ?? []),
+    ...getKeywordLabels(personalityTags, traits?.tagIds ?? []),
+  ]
 
   if (!character) {
     return (
@@ -26,7 +34,7 @@ export function CharacterDetailScreen() {
   return (
     <Screen title="캐릭터 소개">
       <BackButton />
-      <CharacterProfile character={character} tags={detail?.tags ?? []} />
+      <CharacterProfile character={character} tags={tags} />
       {detail && <CharacterAbout detail={detail} />}
       <StartChatBar characterId={character.id} />
     </Screen>
