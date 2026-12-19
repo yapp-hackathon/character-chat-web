@@ -1,6 +1,6 @@
 import { getCharacterTraits } from '@/data/character-traits'
 import { characters } from '@/data/characters'
-import { genres } from '@/data/keywords'
+import { genres, getKeywordLabels } from '@/data/keywords'
 import type { Character } from '@/types/character'
 import type { OnboardingProfile } from '@/types/onboarding'
 
@@ -14,6 +14,14 @@ export type HomeFilter = {
 
 /** 필터 줄에 놓는 카테고리. 지금은 장르 목록 그대로다. */
 export const homeCategories = genres
+
+/** 카드에 붙이는 장르 태그 수. 카드 폭에 한 줄로 들어가는 만큼이다. */
+const cardTagCount = 2
+
+/** 카드에 붙일 장르 태그(이름). 캐릭터에 적힌 순서대로 앞의 몇 개만 쓴다. */
+export function getCardTags(characterId: string) {
+  return getKeywordLabels(genres, getCharacterTraits(characterId)?.genreIds ?? []).slice(0, cardTagCount)
+}
 
 /** 주소를 필터로 읽는다. 모르는 카테고리 id 는 버리고, 순서는 homeCategories 순서로 맞춘다. */
 export function parseHomeFilter(params: URLSearchParams): HomeFilter {
