@@ -21,7 +21,7 @@ export function CameraFrame({ frame, characterName }: CameraFrameProps) {
         alt={`${characterName}와 함께하는 ${frame.isPlaceholder ? '임시 ' : ''}촬영 프레임`}
         onError={() => setFailed(true)}
         draggable={false}
-        className={`pointer-events-none absolute select-none object-contain ${frame.layout === 'portrait' ? 'right-2 bottom-2 h-3/4 w-1/2 object-bottom' : 'inset-0 h-full w-full'}`}
+        className={`pointer-events-none absolute select-none object-contain ${frame.layout === 'portrait-left' ? 'bottom-0 left-0 h-full w-[65%] object-bottom' : frame.layout === 'portrait' ? 'right-2 bottom-2 h-3/4 w-1/2 object-bottom' : 'inset-0 h-full w-full'}`}
       />
     </>
   )

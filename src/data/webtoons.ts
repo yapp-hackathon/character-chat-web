@@ -2,9 +2,25 @@ import type { Webtoon } from '@/types/webtoon'
 import type { ChatMessage } from '@/types/chat'
 
 import { normalizeCharacterExpression } from './character-expressions'
+import { getWebtoonImages } from './webtoon-images'
 
 const storagePrefix = 'character-webtoon:v1:'
 const generationDuration = 1800
+
+export function getWebtoons(roomId?: string): readonly Webtoon[] {
+  try {
+    const items: Webtoon[] = []
+    for (let index = 0; index < localStorage.length; index += 1) {
+      const key = localStorage.key(index)
+      if (!key?.startsWith(storagePrefix)) continue
+      const webtoon = getWebtoon(key.slice(storagePrefix.length))
+      if (webtoon && (!roomId || webtoon.roomId === roomId) && getWebtoonImages(webtoon.roomId).length > 0 && webtoon.readyAt <= Date.now()) items.push(webtoon)
+    }
+    return items.sort((a, b) => b.createdAt - a.createdAt)
+  } catch {
+    return []
+  }
+}
 
 export function createWebtoon(input: Pick<Webtoon, 'roomId' | 'characterId' | 'title' | 'messages'>): Webtoon {
   const createdAt = Date.now()
@@ -36,4 +52,8 @@ export function getWebtoon(id: string): Webtoon | undefined {
   } catch {
     return undefined
   }
+}
+
+export function deleteWebtoon(id: string) {
+  localStorage.removeItem(`${storagePrefix}${id}`)
 }

@@ -8,9 +8,10 @@ import { PhotoStripResult } from './photo-strip-result'
 type PhotoBoothStepsProps = {
   readonly character: Character
   readonly footerTarget: HTMLElement | null
+  readonly roomId: string
 }
 
-export function PhotoBoothSteps({ character, footerTarget }: PhotoBoothStepsProps) {
+export function PhotoBoothSteps({ character, footerTarget, roomId }: PhotoBoothStepsProps) {
   const [photos, setPhotos] = useState<readonly string[] | null>(null)
   const headingRef = useRef<HTMLHeadingElement>(null)
 
@@ -25,7 +26,7 @@ export function PhotoBoothSteps({ character, footerTarget }: PhotoBoothStepsProp
       <h2 ref={headingRef} tabIndex={-1} className="mt-2 scroll-mt-20 text-lg font-bold outline-none">{photos ? '우리의 네컷이 완성됐어요' : `${character.name}와 함께하는 네컷`}</h2>
       {photos ? (
         <>
-          <PhotoStripResult photos={photos} characterName={character.name} footerTarget={footerTarget} onRetake={() => setPhotos(null)} />
+          <PhotoStripResult photos={photos} characterName={character.name} footerTarget={footerTarget} onRetake={() => setPhotos(null)} roomId={roomId} characterId={character.id} />
         </>
       ) : <CameraPreview character={character} onComplete={setPhotos} footerTarget={footerTarget} />}
     </section>

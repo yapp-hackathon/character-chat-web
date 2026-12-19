@@ -70,15 +70,9 @@ export function useCamera() {
 
   useEffect(() => {
     const initialRequest = requestRef.current
-    if (window.isSecureContext && typeof navigator.mediaDevices?.getUserMedia === 'function' && typeof navigator.permissions?.query === 'function') {
-      navigator.permissions.query({ name: 'camera' as PermissionName }).then(permission => {
-        if (permission.state === 'granted' && requestRef.current === initialRequest && !document.hidden) {
-          void start()
-        }
-      }).catch(() => {
-        // 카메라 권한 조회를 지원하지 않는 브라우저는 버튼으로 시작한다.
-      })
-    }
+    const startupTimer = window.setTimeout(() => {
+      if (requestRef.current === initialRequest && !document.hidden) void start()
+    }, 0)
     function suspend() {
       release()
       setStatus('idle')
@@ -89,6 +83,7 @@ export function useCamera() {
     document.addEventListener('visibilitychange', onVisibility)
     window.addEventListener('pagehide', suspend)
     return () => {
+      window.clearTimeout(startupTimer)
       document.removeEventListener('visibilitychange', onVisibility)
       window.removeEventListener('pagehide', suspend)
       release()

@@ -109,6 +109,7 @@ src/
   | 옅은 채움 강조(토스트 바탕)와 그 위 글자 | `bg-accent-soft` + `text-snow` |
   | 시즌 그림 전용 초록 · 흰색(양말 · 선물 · 트리 · 캐릭터 눈). 버튼 · 글자에 쓰지 않는다(예외: 홈 카드 사진 위 COMING SOON 딱지) | `fill-festive-pine` · `fill-festive-leaf` · `fill-snow` |
   | 시즌 장식(크리스마스 빨강). 크레딧 아이콘 · 충전 화면 장식 전용, 버튼 · 글자에 쓰지 않는다 | `fill-festive` · `bg-festive/15` |
+  | 네컷 출력물 배경 · 장식 전용. 일반 화면에는 쓰지 않는다 | `photo-red` · `photo-gold` |
   | 밤하늘 바탕(루나의 장면을 꾸미는 배너). 화면 바탕으로 쓰지 않는다 | `bg-night` |
   | 크리스마스 트리 초록 바탕(키링 배너). 화면 바탕으로 쓰지 않는다 | `bg-pine` |
   | 주황빛 별 · 랜턴 불빛 · 전구 · 반짝임 장식. 버튼 · 글자에 쓰지 않는다 | `fill-ember` · `bg-ember/25` |

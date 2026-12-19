@@ -1,8 +1,9 @@
 import { useState } from 'react'
-import { ArrowLeft, RotateCcw } from 'lucide-react'
+import { Archive, ArrowLeft, RotateCcw } from 'lucide-react'
 import { Link } from 'react-router'
 
 import { Screen } from '@/components/ui'
+import { chatArchivePath } from '@/constants/routes'
 import type { Character } from '@/types/character'
 import type { ChatRoom, ChatScenario } from '@/types/chat'
 
@@ -30,6 +31,7 @@ export function ChatConversation({ room, character, scenario }: ChatConversation
   return (
     <Screen
       title={character.name}
+      action={<Link to={chatArchivePath(room.id)} aria-label="대화방 보관함" className="flex items-center gap-1.5 rounded-full p-2 text-sm text-ink focus-visible:outline-2 focus-visible:outline-accent-ink"><Archive aria-hidden className="size-5" /><span>보관함</span></Link>}
       headerLeading={<Link to="/chat" aria-label="채팅 목록으로 돌아가기" className="rounded-full p-2 focus-visible:outline-2 focus-visible:outline-accent-ink"><ArrowLeft aria-hidden className="size-5" /></Link>}
       footer={<ChatComposer key={composerKey} onSend={send} streaming={streaming} finished={finished} plugins={<><CreateWebtoonButton roomId={room.id} characterId={character.id} title={scenario.worldTitle} messages={session.messages} streaming={streaming} /><PhotoBoothLink roomId={room.id} /></>} />}
     >
