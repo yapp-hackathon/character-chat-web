@@ -1,13 +1,16 @@
-import { useRef, useState, type SubmitEvent } from 'react'
+import { useRef, useState, type ReactNode, type SubmitEvent } from 'react'
 import { Asterisk, Send } from 'lucide-react'
+
+import { ChatPlugins } from './chat-plugins'
 
 type ChatComposerProps = {
   readonly onSend: (content: string) => void
   readonly streaming: boolean
   readonly finished: boolean
+  readonly plugins?: ReactNode
 }
 
-export function ChatComposer({ onSend, streaming, finished }: ChatComposerProps) {
+export function ChatComposer({ onSend, streaming, finished, plugins }: ChatComposerProps) {
   const [draft, setDraft] = useState('')
   const inputRef = useRef<HTMLTextAreaElement>(null)
 
@@ -33,6 +36,7 @@ export function ChatComposer({ onSend, streaming, finished }: ChatComposerProps)
   return (
     <form onSubmit={submit} className="shrink-0 border-t border-line bg-surface px-4 pt-3 pb-[calc(env(safe-area-inset-bottom)+12px)]">
       <div className="flex items-center gap-2 rounded-2xl border border-line bg-raised p-2">
+        {plugins && <ChatPlugins>{plugins}</ChatPlugins>}
         <textarea
           ref={inputRef}
           aria-label="메시지"
