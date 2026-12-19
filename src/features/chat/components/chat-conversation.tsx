@@ -5,6 +5,7 @@ import { Link } from 'react-router'
 import appIcon from '@/assets/app-icon.webp'
 import { Screen } from '@/components/ui'
 import { chatArchivePath } from '@/constants/routes'
+import { preloadWebtoon } from '@/data/webtoon-images'
 import type { Character } from '@/types/character'
 import type { ChatRoom, ChatScenario } from '@/types/chat'
 
@@ -28,6 +29,7 @@ export function ChatConversation({ room, character, scenario }: ChatConversation
   const [confirmRestart, setConfirmRestart] = useState(false)
   const [composerKey, setComposerKey] = useState(0)
   const listRef = useScrollExpression(messages, waiting)
+  preloadWebtoon(room.id)
 
   return (
     <Screen
@@ -52,7 +54,7 @@ export function ChatConversation({ room, character, scenario }: ChatConversation
         <ChatComposer key={composerKey} placeholder={`${character.name}에게 메시지 보내기`} onSend={send} streaming={streaming} finished={finished} plugins={
           <>
             <CreateWebtoonButton roomId={room.id} characterId={character.id} title={scenario.worldTitle} messages={session.messages} streaming={streaming} />
-            <PhotoBoothLink roomId={room.id} />
+            <PhotoBoothLink roomId={room.id} characterId={character.id} />
           </>
         } />
       }

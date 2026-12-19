@@ -26,7 +26,7 @@ export function WebtoonViewer({ webtoon, roomPath }: WebtoonViewerProps) {
         <ol aria-label="웹툰 장면" className="border-b-4 border-snow">
           {images.map((image, index) => (
             <li key={`${image.src}-${index}`}>
-              <img src={image.src} alt={image.alt} loading={index === 0 ? 'eager' : 'lazy'} className="block h-auto w-full" />
+              <img src={image.src} alt={image.alt} width={1512} height={2688} decoding="async" fetchPriority={index === 0 ? 'high' : 'auto'} className="block h-auto w-full" />
             </li>
           ))}
         </ol>

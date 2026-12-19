@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react'
+import { preload } from 'react-dom'
 import { useNavigate, useParams } from 'react-router'
 
+import appIcon from '@/assets/app-icon.webp'
+import expressionsUrl from '@/assets/stage-expressions.webp'
 import { Screen } from '@/components/ui'
 import { isCharacterOpen } from '@/data/character-availability'
 import { getCharacterTraits } from '@/data/character-traits'
@@ -37,6 +40,10 @@ export function CharacterDetailScreen() {
   const character = getCharacter(characterId)
   const detail = getCharacterDetail(characterId)
   const isOpen = isCharacterOpen(characterId)
+  if (isOpen) {
+    preload(appIcon, { as: 'image', fetchPriority: 'low' })
+    preload(expressionsUrl, { as: 'image', fetchPriority: 'low' })
+  }
   const traits = getCharacterTraits(characterId)
   // 태그는 온보딩 · 홈과 같은 키워드(장르 · 성격)의 이름으로 보여 준다.
   const tags = [

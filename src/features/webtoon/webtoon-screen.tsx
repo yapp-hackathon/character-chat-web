@@ -5,6 +5,7 @@ import { Link, useParams, useSearchParams } from 'react-router'
 import { Screen } from '@/components/ui'
 import { archivePath, chatArchivePath, chatRoomPath } from '@/constants/routes'
 import { chatRooms } from '@/data/chat-rooms'
+import { preloadWebtoon } from '@/data/webtoon-images'
 import { getWebtoon } from '@/data/webtoons'
 
 import { WebtoonGeneration } from './components/webtoon-generation'
@@ -17,6 +18,7 @@ export function WebtoonScreen() {
   const [now, setNow] = useState(Date.now)
   const webtoon = useMemo(() => getWebtoon(webtoonId), [webtoonId])
   const generating = !!webtoon && now < webtoon.readyAt
+  if (webtoon) preloadWebtoon(webtoon.roomId)
 
   useEffect(() => {
     if (!webtoon || !generating) return

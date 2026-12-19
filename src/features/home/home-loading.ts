@@ -1,6 +1,10 @@
 import { useEffect, useState } from 'react'
+import { preload } from 'react-dom'
 
+import { me } from '@/data/me'
 import type { Character } from '@/types/character'
+
+import { homeBanners } from './banner-data'
 
 // HTML → 앱 실행 → 사진 두 장 → 홈 렌더링. 내려받은 바이트 대신 준비가 끝난 단계를 센다.
 function setProgress(step: number) {
@@ -13,6 +17,15 @@ export function useHomeLoading(characters: readonly Character[]) {
   const [loading, setLoading] = useState(() => !!document.querySelector('#splash:not([data-exiting])'))
   const first = characters[0]?.imageUrl
   const second = characters[1]?.imageUrl
+
+  // 스플래시 뒤에 가려진 첫 배너는 즉시 요청한다. 나머지 이미지는 첫 줄을 기다리지 않게 한다.
+  homeBanners.forEach((banner, index) => {
+    if (banner.coverUrl) preload(banner.coverUrl, { as: 'image', fetchPriority: index === 0 ? 'high' : 'low' })
+  })
+  for (const character of characters.slice(2)) {
+    if (character.imageUrl) preload(character.imageUrl, { as: 'image', fetchPriority: 'low' })
+  }
+  if (me.imageUrl) preload(me.imageUrl, { as: 'image', fetchPriority: 'low' })
 
   useEffect(() => {
     if (!loading) return

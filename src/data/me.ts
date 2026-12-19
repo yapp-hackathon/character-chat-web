@@ -1,4 +1,4 @@
-import userProfile from '@/assets/user-profile.png'
+import userProfile from '@/assets/user-profile.webp'
 import type { User } from '@/types/user'
 
 export const me: User = {

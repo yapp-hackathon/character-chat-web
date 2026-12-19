@@ -6,7 +6,7 @@ import { Button } from '@/components/ui'
 import { useCamera } from '@/features/photo-booth/hooks/use-camera'
 import { useFourShotCapture } from '@/features/photo-booth/hooks/use-four-shot-capture'
 import { useFramePreload } from '@/features/photo-booth/hooks/use-frame-preload'
-import { getPhotoBoothFrame } from '@/features/photo-booth/photo-booth-data'
+import { getPhotoBoothFrame } from '@/data/photo-booth-frames'
 import type { Character } from '@/types/character'
 
 import { CameraFrame } from './camera-frame'
