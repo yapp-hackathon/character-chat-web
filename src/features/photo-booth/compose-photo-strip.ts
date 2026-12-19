@@ -45,4 +45,3 @@ export async function composePhotoStrip(photos: readonly string[], characterName
   })
 }
 import { drawChristmasFrame } from './draw-christmas-frame'
-
