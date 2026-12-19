@@ -16,7 +16,7 @@ type BannerArtProps = {
   readonly imageUrl?: string
 }
 
-/** 배너 가운데 그림. 기능 소개(네컷)는 네컷 사진 줄, 캐릭터는 기울인 사진 카드(사진이 없으면 이름 첫 글자), 그림 파일이 딸린 배너는 그 그림, 이벤트는 선물과 양말, 그 밖의 굿즈는 열쇠고리다. */
+/** 배너 가운데 그림. 기능 소개(네컷)는 둥근 창 안의 네컷 사진 줄, 캐릭터는 기울인 사진 카드(사진이 없으면 이름 첫 글자), 그림 파일이 딸린 배너는 그 그림, 이벤트는 선물과 양말, 그 밖의 굿즈는 열쇠고리다. */
 export function BannerArt({ kind, character, dimmed, imageUrl }: BannerArtProps) {
   if (kind === 'feature') return <BannerPhotoStrip />
 
