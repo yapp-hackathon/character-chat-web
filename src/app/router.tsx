@@ -3,6 +3,7 @@ import { createBrowserRouter, Navigate } from 'react-router'
 
 import { tabRoutes, type TabName } from '@/constants/tab-routes'
 import { ChatListScreen } from '@/features/chat/chat-list-screen'
+import { ChatRoomScreen } from '@/features/chat/chat-room-screen'
 import { HomeScreen } from '@/features/home/home-screen'
 import { MyScreen } from '@/features/my/my-screen'
 
@@ -24,6 +25,7 @@ export const router = createBrowserRouter([
         children: tabRoutes.map(tab => ({ path: tab.href, element: tabScreens[tab.name] })),
       },
       // 탭 바가 없는 화면(채팅방 등)은 TabsLayout 밖, 이 자리에 추가한다.
+      { path: '/chat/:roomId', element: <ChatRoomScreen /> },
       { path: '*', element: <Navigate to="/" replace /> },
     ],
   },
