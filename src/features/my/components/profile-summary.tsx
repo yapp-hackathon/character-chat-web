@@ -14,7 +14,7 @@ export function ProfileSummary({ user }: { readonly user: User }) {
   return (
     <section className="pt-2 pb-6">
       <div className="flex items-end justify-between">
-        <Avatar name={user.nickname} size="xl" />
+        <Avatar name={user.nickname} imageUrl={user.imageUrl} size="xl" />
         {/* shortcut: 편집 화면이 없어 알림만 띄운다, 화면이 생기면 Link 로 바꾼다 */}
         <Button onClick={() => toast.show('프로필 편집은 아직 준비 중이에요.')}>프로필 편집</Button>
       </div>

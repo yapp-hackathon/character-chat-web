@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router'
 
 import { Screen } from '@/components/ui'
+import { isCharacterOpen } from '@/data/character-availability'
 import { getCharacterTraits } from '@/data/character-traits'
 import { getCharacter } from '@/data/characters'
 import { useFakeLoading } from '@/data/fake-loading'
@@ -39,6 +40,7 @@ export function CharacterDetailScreen() {
   }, [enteringPath, navigate])
   const character = getCharacter(characterId)
   const detail = getCharacterDetail(characterId)
+  const isOpen = isCharacterOpen(characterId)
   const traits = getCharacterTraits(characterId)
   // 태그는 온보딩 · 홈과 같은 키워드(장르 · 성격)의 이름으로 보여 준다.
   const tags = [
@@ -65,8 +67,8 @@ export function CharacterDetailScreen() {
   return (
     <Screen title="캐릭터 소개" headerLeading={<BackButton />}>
       <div className="transition-opacity duration-300 motion-reduce:transition-none starting:opacity-0">
-        <CharacterHero character={character} likeCount={detail?.likeCount} zooming={enteringPath !== null} />
-        <CharacterHeadline character={character} tags={tags} chatCount={detail?.chatCount} />
+        <CharacterHero character={character} likeCount={isOpen ? detail?.likeCount : undefined} zooming={enteringPath !== null} />
+        <CharacterHeadline character={character} tags={tags} chatCount={isOpen ? detail?.chatCount : undefined} />
         {detail && <CharacterAbout detail={detail} />}
         {detail && <ScenePreview character={character} detail={detail} />}
       </div>
