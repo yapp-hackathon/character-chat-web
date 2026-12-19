@@ -1,3 +1,4 @@
+import keyringUrl from '@/assets/banners/keyring.webp'
 import { freeGiftPath } from '@/constants/routes'
 import type { Banner } from '@/types/banner'
 
@@ -23,6 +24,7 @@ export const homeBanners: readonly Banner[] = [
     description: '루나 · 밤하늘을 보는 천문학자',
     characterId: 'luna',
     cta: '대화하러 가기',
+    theme: 'night',
   },
   {
     id: 'keyring',
@@ -30,6 +32,8 @@ export const homeBanners: readonly Banner[] = [
     label: '키링 이벤트',
     title: '최애 캐릭터를 키링으로 받아 보세요',
     description: '가장 많이 대화한 캐릭터가 키링이 돼요.',
+    imageUrl: keyringUrl,
+    theme: 'holiday',
   },
   {
     id: 'soon-kai',

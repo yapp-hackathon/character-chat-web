@@ -8,6 +8,8 @@ import { getCharacter } from '@/data/characters'
 import type { Banner, BannerKind } from '@/types/banner'
 
 import { BannerArt } from './banner-art'
+import { BannerHoliday } from './banner-holiday'
+import { BannerNightSky } from './banner-night-sky'
 
 /** 종류마다 카드 왼쪽 위에서 번지는 색. 토큰 색만 쓰고, 오른쪽 아래로 갈수록 올라온 면(raised)으로 풀린다. */
 const tones = {
@@ -16,22 +18,32 @@ const tones = {
   goods: 'from-accent/40',
 } satisfies Record<BannerKind, string>
 
-const card = 'flex h-42 items-center gap-3 overflow-hidden rounded-3xl bg-raised bg-linear-to-br to-raised to-65% p-5'
+const card = 'relative isolate flex h-42 items-center gap-3 overflow-hidden rounded-3xl p-5'
+const tinted = 'bg-raised bg-linear-to-br to-raised to-65%'
+
+/** 바탕을 통째로 꾸미는 배너: 바탕색과, 글자 뒤에 까는 그림. */
+const themes = {
+  night: { bg: 'bg-night', Backdrop: BannerNightSky },
+  holiday: { bg: 'bg-pine', Backdrop: BannerHoliday },
+}
 
 /**
  * 배너의 한 장: 색이 깔린 카드에 말머리 칩 · 제목 · 설명, 오른쪽에 그림(BannerArt).
  * 갈 곳(to)이 적힌 배너는 그곳으로, 열려 있는 캐릭터의 배너는 상세로 가고 아래에 안내(cta)가 붙는다.
  * 그 밖의 배너(오픈 예정 캐릭터 · 갈 화면이 없는 소식)는 누를 수 없고, 오픈 예정 캐릭터는 색 없이 흐리게 둔다.
+ * theme 이 적힌 배너는 종류별 색 대신 그 꾸밈(밤하늘 · 크리스마스)을 깐다.
  */
 export function BannerSlide({ banner }: { readonly banner: Banner }) {
   const character = banner.characterId ? getCharacter(banner.characterId) : undefined
   const closed = !!character && !isCharacterOpen(character.id)
   const to = banner.to ?? (character && !closed ? characterDetailPath(character.id) : undefined)
   const LabelIcon = banner.kind === 'goods' ? KeyRound : closed ? Sparkles : Flame
-  const className = `${card} ${closed ? 'from-raised' : tones[banner.kind]}`
+  const theme = banner.theme && themes[banner.theme]
+  const className = `${card} ${theme ? theme.bg : `${tinted} ${closed ? 'from-raised' : tones[banner.kind]}`}`
 
   const content = (
     <>
+      {theme && <theme.Backdrop />}
       <div className="flex h-full min-w-0 flex-1 flex-col">
         <p className="flex w-fit items-center gap-1 rounded-full bg-surface/60 px-2 py-0.5 text-xs font-semibold text-accent-ink">
           {banner.kind === 'event' ? <GiftIcon className="size-3.5" /> : <LabelIcon aria-hidden className="size-3.5" />}
@@ -46,7 +58,7 @@ export function BannerSlide({ banner }: { readonly banner: Banner }) {
           </p>
         )}
       </div>
-      <BannerArt kind={banner.kind} character={character} dimmed={closed} />
+      <BannerArt kind={banner.kind} character={character} dimmed={closed} imageUrl={banner.imageUrl} />
     </>
   )
 

@@ -10,10 +10,12 @@ type BannerArtProps = {
   readonly character?: Character
   /** 아직 열리지 않은 캐릭터면 true. 그림을 흐리게 둔다. */
   readonly dimmed: boolean
+  /** 배너에 딸린 그림 파일. 있으면 고리에 매달린 것처럼 흔들리게 둔다. */
+  readonly imageUrl?: string
 }
 
-/** 배너 오른쪽 그림. 캐릭터는 기울인 사진 카드(사진이 없으면 이름 첫 글자), 이벤트는 선물과 양말, 굿즈는 열쇠고리다. */
-export function BannerArt({ kind, character, dimmed }: BannerArtProps) {
+/** 배너 오른쪽 그림. 캐릭터는 기울인 사진 카드(사진이 없으면 이름 첫 글자), 그림 파일이 딸린 배너는 그 그림, 이벤트는 선물과 양말, 그 밖의 굿즈는 열쇠고리다. */
+export function BannerArt({ kind, character, dimmed, imageUrl }: BannerArtProps) {
   if (character) {
     return (
       <span
@@ -28,6 +30,17 @@ export function BannerArt({ kind, character, dimmed }: BannerArtProps) {
           character.name.slice(0, 1)
         )}
       </span>
+    )
+  }
+
+  if (imageUrl) {
+    return (
+      <img
+        src={imageUrl}
+        alt=""
+        aria-hidden
+        className="h-36 w-auto shrink-0 origin-top-right animate-sway drop-shadow-lg motion-reduce:animate-none"
+      />
     )
   }
 
