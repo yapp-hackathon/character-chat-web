@@ -76,9 +76,3 @@ export function getHomeCharacters(filter: HomeFilter, profile: OnboardingProfile
     getCharacterTraits(character.id)?.genreIds.some(genreId => filter.genreIds.includes(genreId)),
   )
 }
-
-/**
- * 목록을 서버에서 불러오는 것처럼 보이게 하는 지연(ms). 지금은 API 가 없어 화면이 이 시간만큼 스켈레톤을 보여 준다.
- * API 가 생기면 이 값을 지우고 실제 요청의 대기 상태를 쓴다.
- */
-export const homeLoadingMs = 700
