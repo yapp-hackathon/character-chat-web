@@ -13,6 +13,10 @@ export type Banner = {
   readonly characterId?: string
   /** 누르면 갈 경로(이벤트 화면 등). characterId 보다 먼저 쓴다. 둘 다 없으면 아직 갈 곳이 없는 배너다. */
   readonly to?: string
+  /** 카드 바탕의 꾸밈. night 는 별이 뜬 겨울 밤하늘(루나), holiday 는 전구 줄과 눈이 있는 크리스마스(키링)다. 없으면 종류별 색을 쓴다. */
+  readonly theme?: 'night' | 'holiday'
+  /** 오른쪽 그림 자리에 쓸 그림 파일 주소(배경이 투명한 것). 캐릭터 배너가 아닐 때만 쓴다. */
+  readonly imageUrl?: string
   /** 누를 수 있는 배너 아래쪽에 붙는 짧은 안내(예: '무료 크레딧 받기'). */
   readonly cta?: string
 }
