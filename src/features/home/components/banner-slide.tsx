@@ -1,4 +1,4 @@
-import { ChevronRight, Flame, KeyRound, Sparkles } from 'lucide-react'
+import { Camera, ChevronRight, Flame, KeyRound, Sparkles } from 'lucide-react'
 import { Link } from 'react-router'
 
 import { GiftIcon } from '@/components/ui'
@@ -16,6 +16,7 @@ const tones = {
   event: 'from-accent/70',
   character: 'from-accent-ink/20',
   goods: 'from-accent/40',
+  feature: 'from-accent/60',
 } satisfies Record<BannerKind, string>
 
 const card = 'relative isolate flex h-42 items-center gap-3 overflow-hidden rounded-3xl p-5'
@@ -37,7 +38,7 @@ export function BannerSlide({ banner }: { readonly banner: Banner }) {
   const character = banner.characterId ? getCharacter(banner.characterId) : undefined
   const closed = !!character && !isCharacterOpen(character.id)
   const to = banner.to ?? (character && !closed ? characterDetailPath(character.id) : undefined)
-  const LabelIcon = banner.kind === 'goods' ? KeyRound : closed ? Sparkles : Flame
+  const LabelIcon = banner.kind === 'feature' ? Camera : banner.kind === 'goods' ? KeyRound : closed ? Sparkles : Flame
   const theme = banner.theme && themes[banner.theme]
   const className = `${card} ${theme ? theme.bg : `${tinted} ${closed ? 'from-raised' : tones[banner.kind]}`}`
 

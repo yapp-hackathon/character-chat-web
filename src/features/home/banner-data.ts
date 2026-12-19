@@ -1,6 +1,10 @@
 import keyringUrl from '@/assets/banners/keyring.webp'
-import { freeGiftPath } from '@/constants/routes'
+import { freeGiftPath, photoBoothPath } from '@/constants/routes'
+import { chatRooms } from '@/data/chat-rooms'
 import type { Banner } from '@/types/banner'
+
+/** 네컷 배너가 보낼 곳: 루나와의 대화방에 딸린 포토부스. */
+const lunaRoom = chatRooms.find(room => room.characterId === 'luna')
 
 /**
  * 홈 배너. 배열 순서대로 넘어간다.
@@ -27,6 +31,15 @@ export const homeBanners: readonly Banner[] = [
     theme: 'night',
   },
   {
+    id: 'photo-booth',
+    kind: 'feature',
+    label: '캐릭터 네컷',
+    title: '혼자여도 크리스마스 네컷은 같이 찍어요',
+    description: '루나와 나란히 네 컷을 남겨 보세요.',
+    to: lunaRoom && photoBoothPath(lunaRoom.id),
+    cta: '네컷 찍으러 가기',
+  },
+  {
     id: 'keyring',
     kind: 'goods',
     label: '키링 이벤트',
@@ -34,13 +47,5 @@ export const homeBanners: readonly Banner[] = [
     description: '가장 많이 대화한 캐릭터가 키링이 돼요.',
     imageUrl: keyringUrl,
     theme: 'holiday',
-  },
-  {
-    id: 'soon-kai',
-    kind: 'character',
-    label: 'COMING SOON',
-    title: '말은 없는데 내 주문은 다 외우고 있어요',
-    description: '카이 · 곧 만나요',
-    characterId: 'kai',
   },
 ]
