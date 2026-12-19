@@ -21,12 +21,13 @@ const enterMs = 450
 
 /**
  * 캐릭터 상세. 위에서부터 큰 사진 → 이름 · 대화 수 · 태그 → 소개 → 프로필 → 첫 장면 미리보기 순이고,
- * "대화 시작"은 프레임 아래에 붙어 있다. 불러오는 동안(가짜 로딩)에는 같은 자리에 스켈레톤을 보여 준다.
+ * "대화 시작"은 프레임 아래에 붙어 있다. 처음 불러오는 동안(가짜 로딩)에는 같은 자리에 스켈레톤을 보여 준다.
  * "대화 시작"을 누르면 사진으로 다가가며 어두워진 뒤 채팅방으로 넘어간다(채팅방은 첫 장면 타이틀 카드로 이어 받는다).
  */
 export function CharacterDetailScreen() {
   const { characterId = '' } = useParams()
-  const loading = useFakeLoading(characterId)
+  // 캐릭터마다가 아니라 상세 화면을 처음 열 때 한 번만 건다.
+  const loading = useFakeLoading('character-detail')
   const navigate = useNavigate()
   // 진입 연출 중이면 갈 채팅방 주소가 들어 있다.
   const [enteringPath, setEnteringPath] = useState<string | null>(null)

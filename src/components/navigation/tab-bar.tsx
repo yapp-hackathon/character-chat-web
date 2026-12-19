@@ -38,7 +38,7 @@ export function TabBar() {
   return (
     <nav
       aria-label="주요 메뉴"
-      className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex justify-center px-6 pb-[calc(env(safe-area-inset-bottom)+12px)]"
+      className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex justify-center px-8 pb-[calc(env(safe-area-inset-bottom)+12px)]"
     >
       <div
         role="tablist"
@@ -47,7 +47,7 @@ export function TabBar() {
         onPointerUp={release}
         onPointerCancel={release}
         onPointerLeave={release}
-        className="pointer-events-auto relative isolate flex w-full max-w-80 gap-1 rounded-full bg-ink/15 p-1.5 shadow-lg ring-1 shadow-canvas/60 ring-ink/10 backdrop-blur-xl backdrop-saturate-150"
+        className="pointer-events-auto relative isolate flex w-full max-w-74 gap-1 rounded-full bg-ink/15 p-1.5 shadow-lg ring-1 shadow-canvas/60 ring-ink/10 backdrop-blur-xl backdrop-saturate-150"
       >
         <GlassLens value={active} />
         {tabRoutes.map(tab => {

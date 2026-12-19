@@ -1,8 +1,8 @@
 // 좌표는 전부 420×168(배너 위쪽 띠) 기준이다. 배너 폭에 맞춰 위쪽에 붙여 그린다.
 // 위쪽에 늘어진 전구 줄의 전구: [x, 색]. 줄이 가장 처진 곳(y 11)에 하나씩 달린다.
 const bulbs = [
-  [35, 'fill-ember'], [105, 'fill-on-accent'], [175, 'fill-accent-ink'],
-  [245, 'fill-ember'], [315, 'fill-on-accent'], [385, 'fill-accent-ink'],
+  [35, 'fill-ember'], [105, 'fill-snow'], [175, 'fill-accent-ink'],
+  [245, 'fill-ember'], [315, 'fill-snow'], [385, 'fill-accent-ink'],
 ] as const
 // 눈송이: [x, y, 반지름, 불투명도]
 const snow = [
@@ -19,7 +19,7 @@ const sparkles = [[250, 78, 1], [276, 134, 0.7], [236, 142, 0.6]] as const
 export function BannerHoliday() {
   return (
     <>
-      <span aria-hidden className="absolute top-2/5 left-1/2 -z-10 size-56 -translate-x-1/2 -translate-y-1/2 rounded-full bg-on-accent/10 blur-2xl" />
+      <span aria-hidden className="absolute top-2/5 left-1/2 -z-10 size-56 -translate-x-1/2 -translate-y-1/2 rounded-full bg-snow/10 blur-2xl" />
       <svg
         aria-hidden
         viewBox="0 0 420 168"
@@ -30,13 +30,13 @@ export function BannerHoliday() {
           d="M0 2Q35 20 70 2Q105 20 140 2Q175 20 210 2Q245 20 280 2Q315 20 350 2Q385 20 420 2"
           fill="none"
           strokeWidth="0.8"
-          className="stroke-on-accent/30"
+          className="stroke-snow/30"
         />
         {bulbs.map(([x, color]) => (
           <circle key={x} cx={x} cy="12.5" r="3" className={color} />
         ))}
         {snow.map(([x, y, r, opacity]) => (
-          <circle key={`${x}-${y}`} cx={x} cy={y} r={r} opacity={opacity} className="fill-on-accent" />
+          <circle key={`${x}-${y}`} cx={x} cy={y} r={r} opacity={opacity} className="fill-snow" />
         ))}
         <g className="animate-pulse motion-reduce:animate-none">
           {sparkles.map(([x, y, scale]) => (

@@ -12,13 +12,19 @@
   --color-line: #2b302e; /* 구분선 · 테두리 */
   --color-ink: #e4e7e5; /* 본문 (surface 위 14.9:1) */
   --color-ink-muted: #9ca3a0; /* 보조 글자 (surface 위 7.2:1) */
-  --color-accent: #047857; /* 채움: 버튼 · 배지 · 선택 표시 (surface 대비 3.4:1) */
-  --color-on-accent: #ffffff; /* accent 채움 위 글자 (5.5:1) */
-  --color-accent-ink: #34d399; /* 어두운 바탕 위 강조 글자 · 아이콘 (9.6:1) */
+  --color-accent: #4dffcc; /* 키 컬러. 채움: 버튼 · 배지 · 선택 표시 (surface 대비 14.5:1) */
+  --color-on-accent: #0a0b0b; /* accent 채움 위 글자 (15.5:1). 흰 글자는 읽히지 않는다 */
+  --color-accent-ink: #4dffcc; /* 어두운 바탕 위 강조 글자 · 아이콘. accent 와 같은 값 (14.5:1) */
   --color-festive: #e5484d; /* 시즌 장식(크리스마스 빨강). 크레딧 아이콘에만 쓴다 (surface 대비 4.7:1) */
+  --color-festive-pine: #047857; /* 시즌 그림의 진한 초록(선물 상자 · 트리). 화면 강조에는 accent 를 쓴다 */
+  --color-festive-leaf: #34d399; /* 시즌 그림의 밝은 초록(양말 코 · 상자 뚜껑 · 트리 윗단) */
+  --color-snow: #ffffff; /* 그림 속 흰색(양말 목 · 캐릭터 눈)과 토스트 글자. accent 채움 위 글자에는 on-accent 를 쓴다 */
+  --color-accent-soft: #2d8469; /* 옅은 채움 강조(토스트 바탕). accent 보다 물 빠진 톤 (snow 대비 4.55:1 — 흰 글자로는 여기가 끝, 더 밝히면 4.5:1 아래) */
   --color-night: #111a33; /* 밤하늘 바탕(루나 배너). 화면 바탕으로 쓰지 않는다 (ink 13.8:1 · ink-muted 6.7:1 · accent-ink 9.0:1) */
   --color-pine: #0e2a21; /* 크리스마스 트리 초록 바탕(키링 배너). 화면 바탕으로 쓰지 않는다 (ink 12.3:1 · ink-muted 5.9:1 · accent-ink 8.0:1) */
   --color-ember: #f2a66d; /* 주황빛 별 · 랜턴 불빛 장식. 글자 · 버튼에 쓰지 않는다 (night 대비 8.6:1) */
+  --color-photo-red: #a72b2c; /* 네컷 출력물 배경 전용, ink 글자 대비 약 5.6:1 */
+  --color-photo-gold: #f2d18c; /* 네컷 출력물 장식 전용, 텍스트에 사용하지 않음 */
 
   /* 서 있는 캐릭터의 숨쉬기: 바닥을 축으로 아주 조금 부풀었다 돌아온다 */
   --animate-breathe: breathe 3.6s ease-in-out infinite alternate;
@@ -28,6 +34,16 @@
     }
     to {
       scale: 1.008 1.016;
+    }
+  }
+
+  --animate-blink: blink 5s step-end infinite;
+  @keyframes blink {
+    from, 74.5%, to {
+      opacity: 0;
+    }
+    72% {
+      opacity: 1;
     }
   }
 
@@ -51,6 +67,25 @@
     18%,
     to {
       stroke-dashoffset: -260;
+    }
+  }
+
+  /* 선물 배너의 매듭: 4초에 한 번 살짝 흔들려, 눌러 볼 수 있다는 것을 알린다 */
+  --animate-wiggle: wiggle 4s ease-in-out infinite;
+  @keyframes wiggle {
+    0%,
+    12%,
+    to {
+      rotate: 0deg;
+    }
+    3% {
+      rotate: -7deg;
+    }
+    6% {
+      rotate: 6deg;
+    }
+    9% {
+      rotate: -3deg;
     }
   }
 
@@ -111,5 +146,18 @@
   body {
     word-break: keep-all;
     overflow-wrap: break-word;
+  }
+}
+
+/* Tailwind v4 는 버튼 커서를 화살표로 둔다. 누를 수 있는 것은 모두 손가락 커서로 보여 준다 */
+@layer base {
+  button:not(:disabled),
+  a[href],
+  summary,
+  label[for],
+  [role='button'],
+  [role='tab'],
+  [role='radio'] {
+    cursor: pointer;
   }
 }

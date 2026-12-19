@@ -14,17 +14,17 @@ export function CreditIcon({ className = 'size-5' }: { readonly className?: stri
       <clipPath id={clip}>
         <path d="M6 7h8v5c0 .9.5 1.5 1.3 2l3 1.9c2.6 1.7 1.9 5.6-1.6 5.6h-6.2C7.9 21.5 6 19.5 6 16.9Z" />
       </clipPath>
-      <path d={cane} fill="none" strokeWidth="2" strokeLinecap="round" className="stroke-on-accent" />
+      <path d={cane} fill="none" strokeWidth="2" strokeLinecap="round" className="stroke-snow" />
       <path d={cane} fill="none" strokeWidth="2" strokeDasharray="1.3 1.7" strokeDashoffset="1" className="stroke-festive" />
       <g transform="translate(0 2.7) scale(.89)">
         <g clipPath={`url(#${clip})`}>
           <path d="M0 0h24v24H0z" className="fill-festive" />
-          <path d="M0 10.4h24v1.9H0z" className="fill-on-accent" />
-          <circle cx="6" cy="21.5" r="4.6" className="fill-accent-ink" />
-          <circle cx="20.2" cy="19.6" r="3.8" className="fill-accent-ink" />
+          <path d="M0 10.4h24v1.9H0z" className="fill-snow" />
+          <circle cx="6" cy="21.5" r="4.6" className="fill-festive-leaf" />
+          <circle cx="20.2" cy="19.6" r="3.8" className="fill-festive-leaf" />
           <path d="M0 7h24v1.3H0z" className="fill-canvas/20" />
         </g>
-        <rect x="4.5" y="2.5" width="11" height="5.5" rx="2" className="fill-on-accent" />
+        <rect x="4.5" y="2.5" width="11" height="5.5" rx="2" className="fill-snow" />
       </g>
     </svg>
   )

@@ -18,13 +18,14 @@ export function TabButton({ href, label, selected, lit, children }: TabButtonPro
       role="tab"
       aria-label={label}
       aria-selected={selected}
-      className="relative flex h-12 flex-1 items-center justify-center rounded-full text-ink outline-none select-none [-webkit-touch-callout:none] focus-visible:ring-2 focus-visible:ring-accent-ink [&_svg]:size-6 [&_svg]:shrink-0"
+      className="relative flex h-13 flex-1 items-center justify-center rounded-full text-ink outline-none select-none [-webkit-touch-callout:none] focus-visible:ring-2 focus-visible:ring-accent-ink [&_svg]:size-6 [&_svg]:shrink-0"
     >
+      {/* 알약은 반투명이다: 바가 이미 뒤를 흐리게 깔아 두므로(backdrop-blur) 투명도만 줘도 흐린 배경이 비친다. 농도는 /50 한 곳. */}
       {selected && (
         <span
           aria-hidden
           data-glass-highlight=""
-          className="absolute inset-0 rounded-full bg-surface [[data-glass-moving]_&]:opacity-0"
+          className="absolute inset-0 rounded-full bg-surface/50 [[data-glass-moving]_&]:opacity-0"
         />
       )}
       {/*

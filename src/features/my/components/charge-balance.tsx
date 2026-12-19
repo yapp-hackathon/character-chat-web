@@ -1,6 +1,8 @@
+import { ChevronRight } from 'lucide-react'
 import type { RefObject } from 'react'
 
-import { Button, CreditIcon } from '@/components/ui'
+import { CreditIcon } from '@/components/ui'
+import { toast } from '@/stores/toast'
 
 import { useCountUp } from '../use-count-up'
 
@@ -19,15 +21,22 @@ export function ChargeBalance({ credits, iconRef }: ChargeBalanceProps) {
     <section className="flex items-center justify-between rounded-xl bg-raised p-4">
       <div>
         <p className="text-sm text-ink-muted">나의 크레딧</p>
-        <p className="mt-1.5 flex items-center gap-1.5 text-2xl font-bold tracking-tight">
+        <p className="mt-1.5 flex items-center gap-1 text-2xl font-bold tracking-tight">
           <span ref={iconRef} className="flex">
             <CreditIcon className="size-6.5" />
           </span>
           {shown.toLocaleString('ko-KR')}개
         </p>
       </div>
-      {/* shortcut: 내역 화면이 없어 눌러도 아무 일이 없다, 화면이 생기면 Link 로 바꾼다 */}
-      <Button size="small">전체 내역</Button>
+      {/* shortcut: 내역 화면이 없어 알림만 띄운다, 화면이 생기면 Link 로 바꾼다 */}
+      <button
+        type="button"
+        onClick={() => toast.show('전체 내역은 아직 준비 중이에요.')}
+        className="-mr-1 flex items-center gap-0.5 rounded-lg p-1 text-sm text-ink-muted outline-none focus-visible:ring-2 focus-visible:ring-accent-ink active:opacity-70"
+      >
+        전체 내역
+        <ChevronRight aria-hidden className="size-4" />
+      </button>
     </section>
   )
 }

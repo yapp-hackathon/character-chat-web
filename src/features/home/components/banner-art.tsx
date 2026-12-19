@@ -16,7 +16,7 @@ type BannerArtProps = {
   readonly imageUrl?: string
 }
 
-/** 배너 가운데 그림. 기능 소개(네컷)는 네컷 사진 줄, 캐릭터는 기울인 사진 카드(사진이 없으면 이름 첫 글자), 그림 파일이 딸린 배너는 그 그림, 이벤트는 선물과 양말, 그 밖의 굿즈는 열쇠고리다. */
+/** 배너 가운데 그림. 기능 소개(네컷)는 둥근 창 안의 네컷 사진 줄, 캐릭터는 기울인 사진 카드(사진이 없으면 이름 첫 글자), 그림 파일이 딸린 배너는 그 그림, 이벤트는 선물과 양말, 그 밖의 굿즈는 열쇠고리다. */
 export function BannerArt({ kind, character, dimmed, imageUrl }: BannerArtProps) {
   if (kind === 'feature') return <BannerPhotoStrip />
 
@@ -24,7 +24,7 @@ export function BannerArt({ kind, character, dimmed, imageUrl }: BannerArtProps)
     return (
       <span
         aria-hidden
-        className={`flex h-48 w-38 shrink-0 rotate-3 items-center justify-center overflow-hidden rounded-3xl border border-line bg-surface text-6xl font-bold text-accent-ink ${
+        className={`flex aspect-[19/24] h-full max-h-48 shrink-0 rotate-3 items-center justify-center overflow-hidden rounded-3xl border border-line bg-surface text-6xl font-bold text-accent-ink ${
           dimmed ? 'opacity-50 grayscale' : ''
         }`}
       >
@@ -43,19 +43,19 @@ export function BannerArt({ kind, character, dimmed, imageUrl }: BannerArtProps)
         src={imageUrl}
         alt=""
         aria-hidden
-        className="h-52 w-auto shrink-0 origin-top-right animate-sway drop-shadow-lg motion-reduce:animate-none"
+        className="h-full max-h-52 w-auto shrink-0 origin-top-right animate-sway drop-shadow-lg motion-reduce:animate-none"
       />
     )
   }
 
   if (kind === 'event') {
     return (
-      <span aria-hidden className="relative h-44 w-56 shrink-0">
-        <span className="absolute top-2 left-4 size-2 rounded-full bg-on-accent/60" />
-        <span className="absolute top-12 right-0 size-1.5 rounded-full bg-on-accent/50" />
-        <span className="absolute top-0 right-16 size-1.5 rounded-full bg-on-accent/40" />
-        <GiftIcon className="absolute right-2 bottom-0 size-36 -rotate-6" />
-        <CreditIcon className="absolute bottom-0 left-1 size-16 rotate-12" />
+      <span aria-hidden className="relative aspect-[14/11] h-full max-h-44 shrink-0">
+        <span className="absolute top-2 left-4 size-2 rounded-full bg-snow/60" />
+        <span className="absolute top-12 right-0 size-1.5 rounded-full bg-snow/50" />
+        <span className="absolute top-0 right-16 size-1.5 rounded-full bg-snow/40" />
+        <GiftIcon className="absolute right-2 bottom-0 size-4/5 -rotate-6" />
+        <CreditIcon className="absolute bottom-0 left-1 size-[36%] rotate-12" />
       </span>
     )
   }

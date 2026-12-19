@@ -22,11 +22,11 @@ export function BannerNightSky() {
         className="absolute inset-0 -z-10 size-full"
       >
         {stars.map(([x, y, r, opacity]) => (
-          <circle key={`${x}-${y}`} cx={x} cy={y} r={r} opacity={opacity} className="fill-on-accent" />
+          <circle key={`${x}-${y}`} cx={x} cy={y} r={r} opacity={opacity} className="fill-snow" />
         ))}
         <g className="animate-pulse motion-reduce:animate-none">
           {twinkles.map(([x, y, r]) => (
-            <circle key={`${x}-${y}`} cx={x} cy={y} r={r} className="fill-on-accent" />
+            <circle key={`${x}-${y}`} cx={x} cy={y} r={r} className="fill-snow" />
           ))}
         </g>
         <g transform="translate(80 6)">
@@ -34,15 +34,15 @@ export function BannerNightSky() {
             d="M251 34 289 40M251 34 262 90 255 134M289 40 278 82 293 128M262 90 278 82"
             fill="none"
             strokeWidth="0.6"
-            className="stroke-on-accent/25"
+            className="stroke-snow/25"
           />
           <circle cx="251" cy="34" r="2.6" className="fill-ember" />
-          <circle cx="289" cy="40" r="1.5" className="fill-on-accent" />
-          <circle cx="262" cy="90" r="1.4" className="fill-on-accent" />
-          <circle cx="270" cy="86" r="1.4" className="fill-on-accent" />
-          <circle cx="278" cy="82" r="1.4" className="fill-on-accent" />
-          <circle cx="255" cy="134" r="1.5" className="fill-on-accent" />
-          <circle cx="293" cy="128" r="2.2" className="fill-on-accent" />
+          <circle cx="289" cy="40" r="1.5" className="fill-snow" />
+          <circle cx="262" cy="90" r="1.4" className="fill-snow" />
+          <circle cx="270" cy="86" r="1.4" className="fill-snow" />
+          <circle cx="278" cy="82" r="1.4" className="fill-snow" />
+          <circle cx="255" cy="134" r="1.5" className="fill-snow" />
+          <circle cx="293" cy="128" r="2.2" className="fill-snow" />
         </g>
       </svg>
     </>

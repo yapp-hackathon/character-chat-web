@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 
 import type { Banner } from '@/types/banner'
 
@@ -14,41 +14,54 @@ const autoSlideMs = 4000
 export function HomeBanner({ banners }: { readonly banners: readonly Banner[] }) {
   const trackRef = useRef<HTMLUListElement>(null)
   const [index, setIndex] = useState(0)
+  const [focused, setFocused] = useState(false)
+
+  const showSlide = useCallback((next: number) => {
+    const track = trackRef.current
+    track?.scrollTo({ left: next * track.clientWidth })
+  }, [])
 
   useEffect(() => {
-    if (banners.length < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const timer = window.setTimeout(() => {
-      const track = trackRef.current
-      track?.scrollTo({ left: ((index + 1) % banners.length) * track.clientWidth, behavior: 'smooth' })
-    }, autoSlideMs)
+    if (focused || banners.length < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const timer = window.setTimeout(() => showSlide((index + 1) % banners.length), autoSlideMs)
     return () => window.clearTimeout(timer)
-  }, [index, banners.length])
+  }, [focused, index, banners.length, showSlide])
 
   if (banners.length === 0) return null
 
   return (
     <section
-      aria-roledescription="carousel"
+      aria-roledescription="슬라이드"
       aria-label="소식"
-      className="pb-4 transition-opacity duration-300 motion-reduce:transition-none starting:opacity-0"
+      onFocus={() => setFocused(true)}
+      onBlur={() => setFocused(false)}
+      className="pt-1 transition-opacity duration-300 motion-reduce:transition-none starting:opacity-0"
     >
       <ul
         ref={trackRef}
         onScroll={event => setIndex(Math.round(event.currentTarget.scrollLeft / event.currentTarget.clientWidth))}
-        className="-mx-5 flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none]"
+        className="-mx-5 flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain motion-safe:scroll-smooth [scrollbar-width:none]"
       >
         {banners.map(banner => (
           <BannerSlide key={banner.id} banner={banner} />
         ))}
       </ul>
-      <div aria-hidden className="mt-3 flex justify-center gap-1.5">
+      <div className="flex justify-center">
         {banners.map((banner, bannerIndex) => (
-          <span
+          <button
             key={banner.id}
-            className={`h-1.5 rounded-full transition-all duration-600 ease-spring motion-reduce:transition-none ${
-              bannerIndex === index ? 'w-4 bg-accent-ink' : 'w-1.5 bg-line'
-            }`}
-          />
+            type="button"
+            aria-label={`${bannerIndex + 1}번째 소식 보기, ${banner.title}`}
+            aria-current={bannerIndex === index}
+            onClick={() => showSlide(bannerIndex)}
+            className="flex h-6 cursor-pointer items-center px-0.75 focus-visible:outline-accent-ink"
+          >
+            <span
+              className={`h-1.5 rounded-full transition-all duration-600 ease-spring motion-reduce:transition-none ${
+                bannerIndex === index ? 'w-4 bg-accent-ink' : 'w-1.5 bg-line'
+              }`}
+            />
+          </button>
         ))}
       </div>
     </section>

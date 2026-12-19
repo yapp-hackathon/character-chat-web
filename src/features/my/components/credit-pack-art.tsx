@@ -6,15 +6,33 @@ type IconProps = { readonly className?: string }
 
 const bow = 'M12 7c-1.5-3.5-5.5-3-4.6-.6.5 1.3 2.9 1.1 4.6.6Zm0 0c1.5-3.5 5.5-3 4.6-.6-.5 1.3-2.9 1.1-4.6.6Z'
 
+const bowTails = 'M18 12 9.5 26l4.2-1.4L16 28.5 21.5 13Z M22 12l8.5 14-4.2-1.4L24 28.5 18.5 13Z'
+
+/** 고리 · 꼬리 · 매듭을 갖춘 리본. 선물 배너의 띠가 만나는 자리에 얹는다(매듭은 가로 50% · 세로 40% 지점). */
+export function GiftBow({ className }: IconProps) {
+  return (
+    <svg aria-hidden viewBox="0 0 40 30" className={className}>
+      <path d={bowTails} className="fill-festive" />
+      <path d={bowTails} className="fill-canvas/22" />
+      <path
+        d="M20 12C14.5 1.5 3 2.5 4.6 9.6 5.8 15 14 14.2 20 12Zm0 0C25.5 1.5 37 2.5 35.4 9.6 34.2 15 26 14.2 20 12Z"
+        className="fill-festive"
+      />
+      <rect x="16.8" y="8.8" width="6.4" height="6.4" rx="2.2" className="fill-festive" />
+      <rect x="16.8" y="8.8" width="6.4" height="6.4" rx="2.2" className="fill-canvas/22" />
+    </svg>
+  )
+}
+
 /** 빨간 상자에 흰 리본을 맨 선물. */
 function RedGiftIcon({ className = 'size-5' }: IconProps) {
   return (
     <svg aria-hidden viewBox="0 0 24 24" className={className}>
-      <path d={bow} className="fill-on-accent" />
+      <path d={bow} className="fill-snow" />
       <rect x="4.5" y="10" width="15" height="11.5" rx="1.5" className="fill-festive" />
       <rect x="4.5" y="10" width="15" height="11.5" rx="1.5" className="fill-canvas/20" />
       <rect x="3" y="6.8" width="18" height="4.4" rx="1.3" className="fill-festive" />
-      <rect x="10.5" y="6.8" width="3" height="14.7" className="fill-on-accent" />
+      <rect x="10.5" y="6.8" width="3" height="14.7" className="fill-snow" />
     </svg>
   )
 }
@@ -24,15 +42,15 @@ function TreeIcon({ className = 'size-5' }: IconProps) {
   return (
     <svg aria-hidden viewBox="0 0 24 24" strokeWidth="1.4" strokeLinejoin="round" className={className}>
       <rect x="10.4" y="19" width="3.2" height="3.6" rx=".7" className="fill-ink-muted" />
-      <path d="M12 9.5 19.5 19.5h-15Z" className="fill-accent stroke-accent" />
-      <path d="M12 6 17.6 14.2H6.4Z" className="fill-accent-ink stroke-accent-ink" />
-      <path d="M12 3.4 15.6 9H8.4Z" className="fill-accent-ink stroke-accent-ink" />
+      <path d="M12 9.5 19.5 19.5h-15Z" className="fill-festive-pine stroke-festive-pine" />
+      <path d="M12 6 17.6 14.2H6.4Z" className="fill-festive-leaf stroke-festive-leaf" />
+      <path d="M12 3.4 15.6 9H8.4Z" className="fill-festive-leaf stroke-festive-leaf" />
       <path d="M8.4 9h7.2l.9 1.3H7.5Z" className="fill-canvas/15" />
-      <circle cx="12" cy="2.6" r="1.5" className="fill-on-accent" />
+      <circle cx="12" cy="2.6" r="1.5" className="fill-snow" />
       <circle cx="10.2" cy="12" r="1.1" className="fill-festive" />
       <circle cx="14.6" cy="16.8" r="1.1" className="fill-festive" />
-      <circle cx="8.6" cy="17.4" r="1.1" className="fill-on-accent" />
-      <circle cx="13.6" cy="7.4" r=".9" className="fill-on-accent" />
+      <circle cx="8.6" cy="17.4" r="1.1" className="fill-snow" />
+      <circle cx="13.6" cy="7.4" r=".9" className="fill-snow" />
     </svg>
   )
 }
@@ -59,13 +77,13 @@ const tiers: readonly (readonly Piece[])[] = [
   [
     [TreeIcon, 'left-0 size-10.5'],
     [CreditIcon, 'left-6 size-8 -rotate-8', false],
-    [GiftIcon, 'left-11.5 size-7'],
+    [GiftIcon, 'left-10 size-7'],
   ],
   [
     [TreeIcon, 'left-0 size-10.5'],
-    [RedGiftIcon, 'left-14 size-6 rotate-6'],
+    [RedGiftIcon, 'left-12.5 size-6 rotate-6'],
     [CreditIcon, 'left-5.5 size-8 -rotate-8', false],
-    [GiftIcon, 'left-10.5 size-7'],
+    [GiftIcon, 'left-9 size-7'],
   ],
 ]
 

@@ -19,5 +19,16 @@ export function webtoonPath(webtoonId: string) {
 /** 크레딧 충전 화면. */
 export const chargePath = '/my/charge'
 
+/** 보관함(만든 웹툰 · 네컷). */
+export const archivePath = '/my/archive'
+
 /** 충전 화면의 "무료로 받기" 탭(크리스마스 선물). 홈의 이벤트 배너가 여기로 보낸다. */
 export const freeGiftPath = `${chargePath}?tab=free`
+
+export function chatArchivePath(roomId: string) {
+  return `/chat/${roomId}/archive`
+}
+
+export function archivedPhotoPath(roomId: string, photoId: string) {
+  return `${chatArchivePath(roomId)}/photos/${photoId}`
+}

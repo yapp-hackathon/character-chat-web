@@ -75,12 +75,12 @@ src/
       <name>-data.ts        이 도메인에서만 쓰는 정적 데이터
   components/
     ui/           도메인을 모르는 공용 UI(Screen · Avatar …). index.ts 배럴로 내보낸다
-    navigation/   GNB(tab-bar · tab-button)
+    navigation/   GNB(tab-bar · tab-button) · 탭 화면 제목 줄의 크레딧 표시(credit-badge)
     layout/       웹뷰 프레임 · 프레임 옆 칸(StageBrand · StageCharacter)
     liquid-glass/ 벤더 코드. 수정 금지
   constants/      런타임 상수(tab-routes.ts). 컴포넌트를 import 하지 않는다
   data/           둘 이상의 도메인이 쓰는 정적 데이터 + 조회 함수
-  stores/         전역 상태. 라이브러리 없이 useSyncExternalStore 로 쓴다(auth.ts — 가짜 로그인 상태)
+  stores/         전역 상태. 라이브러리 없이 useSyncExternalStore 로 쓴다(auth.ts — 가짜 로그인 상태 · credits.ts — 가짜 크레딧 · toast.ts — 알림)
   types/          도메인 타입
   styles/         global.css (Tailwind 진입점 · CSS 변수)
 ```
@@ -106,12 +106,16 @@ src/
   | 구분선 · 테두리 | `border-line` · `divide-line` |
   | 채움 강조(버튼 · 배지 · 선택 표시)와 그 위 글자 | `bg-accent` + `text-on-accent` |
   | 어두운 바탕 위 강조 글자 · 아이콘 | `text-accent-ink` |
+  | 옅은 채움 강조(토스트 바탕)와 그 위 글자 | `bg-accent-soft` + `text-snow` |
+  | 시즌 그림 전용 초록 · 흰색(양말 · 선물 · 트리 · 캐릭터 눈). 버튼 · 글자에 쓰지 않는다(예외: 홈 카드 사진 위 COMING SOON 딱지) | `fill-festive-pine` · `fill-festive-leaf` · `fill-snow` |
   | 시즌 장식(크리스마스 빨강). 크레딧 아이콘 · 충전 화면 장식 전용, 버튼 · 글자에 쓰지 않는다 | `fill-festive` · `bg-festive/15` |
+  | 네컷 출력물 배경 · 장식 전용. 일반 화면에는 쓰지 않는다 | `photo-red` · `photo-gold` |
   | 밤하늘 바탕(루나의 장면을 꾸미는 배너). 화면 바탕으로 쓰지 않는다 | `bg-night` |
   | 크리스마스 트리 초록 바탕(키링 배너). 화면 바탕으로 쓰지 않는다 | `bg-pine` |
   | 주황빛 별 · 랜턴 불빛 · 전구 · 반짝임 장식. 버튼 · 글자에 쓰지 않는다 | `fill-ember` · `bg-ember/25` |
-  에메랄드는 **채움은 어두운 톤(`accent`), 글자는 밝은 톤(`accent-ink`)** 으로 나눠 쓴다. `text-accent` 는 대비가 모자라 쓰지 않는다.
-  강조색은 화면에서 눈이 가야 하는 곳에만 쓴다. 넓은 면을 에메랄드로 칠하지 않는다.
+  키 컬러는 민트(`#4dffcc`) 하나다. `accent`(채움)와 `accent-ink`(어두운 바탕 위 글자)는 같은 값이고, 쓰임으로만 나눈다.
+  **채움 위 글자는 반드시 `text-on-accent`(검정)** 다. 흰 글자(`text-ink` · `text-snow`)는 민트 위에서 읽히지 않는다.
+  강조색은 화면에서 눈이 가야 하는 곳에만 쓴다. 넓은 면을 키 컬러로 칠하지 않는다.
   새 색이 필요하면 토큰을 추가하고(대비비를 주석에 적는다) 이 표에 한 줄 넣는다.
 - 아이콘은 `lucide-react` 만 쓴다. 장식 아이콘에는 `aria-hidden`.
 - 서식: 세미콜론 없음 · 작은따옴표 · 2칸 들여쓰기(Vite 템플릿과 벤더 코드에 맞춘 것).
@@ -138,6 +142,9 @@ src/
 
 **화면 추가** — `features/<domain>/<name>-screen.tsx` 를 만들고 `app/router.tsx` 에 경로 한 줄을 넣는다.
 탭 바가 보여야 하면 `TabsLayout` 의 children, 아니면(채팅방 등) 그 밖에 둔다.
+
+**알림(토스트)** — `toast.show('문구')`(`@/stores/toast`). 프레임 위쪽에 한 줄로 뜨고 3초 뒤 · 누르면 닫힌다.
+화면마다 알림 UI 를 따로 만들지 않는다. 탭 화면(홈 · 채팅 · 내정보)의 제목 줄 오른쪽에는 `<CreditBadge />` 를 둔다.
 
 **탭 추가** — `constants/tab-routes.ts` 에 한 줄 → `app/router.tsx` 의 `tabScreens` 와
 `components/navigation/tab-bar.tsx` 의 `tabIcons` 에 한 줄씩. 빠뜨리면 타입 에러가 알려 준다.

@@ -1,15 +1,15 @@
 import { MessageCircle } from 'lucide-react'
 import { Link } from 'react-router'
 
+import { ComingSoon } from '@/components/ui'
 import { chatRoomPath } from '@/constants/routes'
-import { isCharacterOpen } from '@/data/character-availability'
-import { chatRooms } from '@/data/chat-rooms'
+import { getChatRoomForCharacter } from '@/data/chat-rooms'
 
-const button = 'flex h-13 w-full items-center justify-center gap-2 rounded-xl font-bold'
+const button = 'flex h-13 w-full items-center justify-center gap-2 rounded-2xl font-semibold'
 
 /**
  * 프레임 하단에 붙는 "대화 시작" 버튼. 그 캐릭터의 채팅방으로 보낸다.
- * 아직 열리지 않은 캐릭터는 눌리지 않는 "COMING SOON" 으로, 열렸지만 채팅방이 없는 캐릭터는 "대화 준비 중" 으로 바뀐다.
+ * 공개된 채팅방이 없으면 이동 링크 대신 비활성 버튼을 보여 준다.
  * 높이가 --tab-bar-inset 보다 낮아 Screen 의 하단 여백 안에 들어간다.
  */
 type StartChatBarProps = {
@@ -19,8 +19,7 @@ type StartChatBarProps = {
 }
 
 export function StartChatBar({ characterId, onStart }: StartChatBarProps) {
-  const open = isCharacterOpen(characterId)
-  const room = open ? chatRooms.find(item => item.characterId === characterId) : undefined
+  const room = getChatRoomForCharacter(characterId)
 
   return (
     <div className="absolute inset-x-0 bottom-0 z-20 bg-surface/80 px-5 pt-3 pb-[calc(env(safe-area-inset-bottom)+16px)] backdrop-blur">
@@ -40,7 +39,7 @@ export function StartChatBar({ characterId, onStart }: StartChatBarProps) {
         </Link>
       ) : (
         <button type="button" disabled className={`${button} bg-raised text-ink-muted`}>
-          {open ? '대화 준비 중이에요' : 'COMING SOON · 곧 만나요'}
+          <ComingSoon className="text-sm tracking-wide" />
         </button>
       )}
     </div>
