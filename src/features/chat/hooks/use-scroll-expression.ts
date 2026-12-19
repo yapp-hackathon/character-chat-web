@@ -1,10 +1,11 @@
 import { useLayoutEffect, useRef } from 'react'
 
 import { normalizeCharacterExpression } from '@/data/character-expressions'
+import { markReplyRead } from '@/stores/chat-inbox'
 import { setStageExpression } from '@/stores/stage-expression'
 import type { ChatMessage } from '@/types/chat'
 
-export function useScrollExpression(messages: readonly ChatMessage[], waiting: boolean) {
+export function useScrollExpression(roomId: string, messages: readonly ChatMessage[], waiting: boolean) {
   const listRef = useRef<HTMLOListElement>(null)
   const bubbles = useRef<NodeListOf<HTMLElement> | null>(null)
   const follow = useRef(messages.some(message => message.role === 'user'))
@@ -23,7 +24,9 @@ export function useScrollExpression(messages: readonly ChatMessage[], waiting: b
       const elements = bubbles.current
       if (!elements?.length) return
       if (distanceToEnd() < 24) {
-        setStageExpression(normalizeCharacterExpression(elements[elements.length - 1].dataset.expression) ?? 'smile')
+        const latest = elements[elements.length - 1].dataset
+        if (document.visibilityState === 'visible') markReplyRead(roomId, latest.messageId)
+        setStageExpression(normalizeCharacterExpression(latest.expression) ?? 'smile')
         return
       }
       // 중앙선에 걸친 대사나 바로 위아래 대사만 측정한다.
@@ -48,6 +51,7 @@ export function useScrollExpression(messages: readonly ChatMessage[], waiting: b
     }
     schedule.current = requestUpdate
     viewport.addEventListener('scroll', onScroll, { passive: true })
+    document.addEventListener('visibilitychange', requestUpdate)
     let height = viewport.clientHeight
     const observer = new ResizeObserver(() => {
       // 입력창이 여러 줄로 늘거나 키보드가 열릴 때에도 마지막 대사가 가려지지 않게 한다.
@@ -60,10 +64,11 @@ export function useScrollExpression(messages: readonly ChatMessage[], waiting: b
     return () => {
       cancelAnimationFrame(frame)
       viewport.removeEventListener('scroll', onScroll)
+      document.removeEventListener('visibilitychange', requestUpdate)
       observer.disconnect()
       setStageExpression(null)
     }
-  }, [])
+  }, [roomId])
 
   useLayoutEffect(() => {
     const list = listRef.current

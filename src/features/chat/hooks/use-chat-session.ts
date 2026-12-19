@@ -1,7 +1,8 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 
+import { getRoomState, updateRoomState, useRoomState } from '@/stores/chat-inbox'
 import type { CharacterExpression, ChatMessage, ChatRoom, ChatScenario, ChatSession } from '@/types/chat'
-import { isChatTurn, recentMessageCount, type ChatFailure, type ChatTurn, type LiveMessage } from '@/types/chat-api'
+import { isChatTurn, recentMessageCount, type ChatTurn, type LiveMessage } from '@/types/chat-api'
 
 import { advanceChatSession, createChatSession, isLiveMessage, personalizeChatText, readChatSession, saveChatSession } from '@/features/chat/chat-session'
 
@@ -16,19 +17,19 @@ function recentHistory(messages: readonly ChatMessage[]): LiveMessage[] {
 }
 
 export function useChatSession(room: ChatRoom, scenario: ChatScenario) {
-  const [session, updateSession] = useState(() => readChatSession(room, scenario))
-  const [saveFailed, setSaveFailed] = useState(false)
-  const [waiting, setWaiting] = useState(false)
-  const [failure, setFailure] = useState<ChatFailure>('unavailable')
-  const request = useRef<AbortController | null>(null)
+  const state = useRoomState(room.id)
+  const [initial] = useState(() => state.session ?? readChatSession(room, scenario))
+  const session = state.session ?? initial
+  const waiting = !!state.request
   const typing = session.queue.length > 0
   const live = room.characterId === 'luna' && session.turn >= scenario.replies.length
 
-  useEffect(() => () => request.current?.abort(), [])
-
-  const setSession = useCallback((next: ChatSession) => {
-    updateSession(next)
-    setSaveFailed(!saveChatSession(room.id, next, scenario))
+  const setSession = useCallback((next: ChatSession, unreadId?: string | null) => {
+    updateRoomState(room.id, {
+      session: next,
+      saveFailed: !saveChatSession(room.id, next, scenario),
+      ...(unreadId !== undefined && { unreadId }),
+    })
   }, [room.id, scenario])
 
   useEffect(() => {
@@ -39,7 +40,7 @@ export function useChatSession(room: ChatRoom, scenario: ChatScenario) {
 
   async function send(content: string) {
     const text = content.trim()
-    if (!text || typing || request.current) return
+    if (!text || typing || getRoomState(room.id).request) return
     if (!live) {
       const reply = scenario.replies[session.turn]
       if (reply) setSession({
@@ -52,13 +53,11 @@ export function useChatSession(room: ChatRoom, scenario: ChatScenario) {
     }
 
     const controller = new AbortController()
-    request.current = controller
+    updateRoomState(room.id, { request: controller, failure: undefined })
     const id = session.messages.length
     const user: ChatMessage = { id: `live-user-${id}`, role: 'user', content: text }
     const messages = [...session.messages, user]
     setSession({ ...session, pendingText: text })
-    setWaiting(true)
-    setFailure('unavailable')
     const timer = window.setTimeout(() => controller.abort('timeout'), 13_000)
     try {
       const response = await fetch('/api/chat', {
@@ -75,8 +74,8 @@ export function useChatSession(room: ChatRoom, scenario: ChatScenario) {
       const data = await response.json()
       if (controller.signal.aborted) return
       if (!response.ok || data?.usedFallback || !isChatTurn(data)) {
-        if (response.status === 429 || data?.reason === 'limit') setFailure('limit')
-        else if (data?.reason === 'timeout') setFailure('timeout')
+        if (response.status === 429 || data?.reason === 'limit') updateRoomState(room.id, { failure: 'limit' })
+        else if (data?.reason === 'timeout') updateRoomState(room.id, { failure: 'timeout' })
         return
       }
       const reply: ChatMessage = {
@@ -86,31 +85,27 @@ export function useChatSession(room: ChatRoom, scenario: ChatScenario) {
         ...session, messages: [...messages, reply], pendingText: undefined, updatedAt: Date.now(),
         strikeCount: (session.strikeCount ?? 0) + (data.guardrail === 'none' ? 0 : 1),
         affinity: Math.max(0, Math.min(100, (session.affinity ?? 50) + data.affinityDelta)),
-      })
+      }, reply.id)
     } catch {
-      if (controller.signal.reason === 'timeout') setFailure('timeout')
+      if (getRoomState(room.id).request === controller && controller.signal.reason === 'timeout') updateRoomState(room.id, { failure: 'timeout' })
     } finally {
       window.clearTimeout(timer)
-      if (request.current === controller && (!controller.signal.aborted || controller.signal.reason === 'timeout')) {
-        request.current = null
-        setWaiting(false)
-      }
+      if (getRoomState(room.id).request === controller) updateRoomState(room.id, { request: undefined })
     }
   }
 
   function restart() {
-    request.current?.abort()
-    request.current = null
-    setWaiting(false)
-    setSession(createChatSession(room, scenario))
+    getRoomState(room.id).request?.abort()
+    updateRoomState(room.id, { request: undefined, failure: undefined })
+    setSession(createChatSession(room, scenario), null)
   }
 
   const messages: readonly ChatMessage[] = session.pendingText
     ? [...session.messages, { id: `live-user-${session.messages.length}`, role: 'user', content: session.pendingText }]
     : session.messages
   return {
-    session, messages, waiting, streaming: waiting || typing, send, restart, saveFailed,
-    failure: session.pendingText && !waiting ? failure : null,
+    session, messages, waiting, streaming: waiting || typing, send, restart, saveFailed: state.saveFailed,
+    failure: session.pendingText && !waiting ? state.failure ?? 'unavailable' : null,
     finished: !live && session.turn >= scenario.replies.length && !typing,
   }
 }

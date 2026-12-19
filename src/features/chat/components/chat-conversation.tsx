@@ -28,7 +28,7 @@ export function ChatConversation({ room, character, scenario }: ChatConversation
   const { session, messages, waiting, failure, streaming, send, restart, finished, saveFailed } = useChatSession(room, scenario)
   const [confirmRestart, setConfirmRestart] = useState(false)
   const [composerKey, setComposerKey] = useState(0)
-  const listRef = useScrollExpression(messages, waiting)
+  const listRef = useScrollExpression(room.id, messages, waiting)
   preloadWebtoon(room.id)
 
   return (

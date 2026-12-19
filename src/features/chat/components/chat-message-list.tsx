@@ -28,7 +28,7 @@ export function ChatMessageList({ messages, characterName, characterImageUrl, li
   return (
     <ol ref={listRef} aria-label="대화 내역" className="flex flex-col gap-5">
       {messages.map(message => (
-        <li key={message.id} data-expression={message.role === 'character' ? message.expression ?? 'smile' : undefined} className={message.role === 'user' ? 'flex justify-end gap-3' : 'flex gap-3'}>
+        <li key={message.id} data-message-id={message.id} data-expression={message.role === 'character' ? message.expression ?? 'smile' : undefined} className={message.role === 'user' ? 'flex justify-end gap-3' : 'flex gap-3'}>
           {message.role === 'narration' ? (
             <p className="w-full px-4 py-3 text-center text-xs leading-6 text-ink-muted"><span className="sr-only">상황 해설: </span>{message.content}</p>
           ) : (

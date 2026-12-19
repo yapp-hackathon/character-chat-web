@@ -3,7 +3,6 @@ export type ChatRoom = {
   readonly characterId: string
   readonly lastMessage: string
   readonly updatedAt: string
-  readonly unreadCount: number
 }
 
 export type ChatMessage = {
