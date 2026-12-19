@@ -1,41 +1,41 @@
-import { Flame, Gift, KeyRound } from 'lucide-react'
+import { ChevronRight, Flame, Gift, KeyRound } from 'lucide-react'
 import { Link } from 'react-router'
 
+import { ComingSoon } from '@/components/ui'
 import { characterDetailPath } from '@/constants/routes'
 import { getCharacter } from '@/data/characters'
+import { getChatRoomForCharacter } from '@/data/chat-rooms'
 import type { Banner, BannerKind } from '@/types/banner'
 
 const kindIcons = { event: Gift, character: Flame, goods: KeyRound } satisfies Record<BannerKind, unknown>
 
-const card = 'flex h-40 items-center gap-4 rounded-3xl bg-raised p-5'
+const card = 'relative flex aspect-[12/5] min-h-36 w-full overflow-hidden rounded-3xl bg-raised'
 
-/**
- * 배너의 한 장: 말머리 · 제목 · 설명, 오른쪽에 그림 자리.
- * 캐릭터 배너는 누르면 상세로 간다. 그 밖의 배너는 아직 갈 화면이 없어 누를 수 없다.
- */
+/** 캐릭터 배너만 상세로 연결하고 이벤트와 굿즈는 소식으로 보여 준다. */
 export function BannerSlide({ banner }: { readonly banner: Banner }) {
   const Icon = kindIcons[banner.kind]
   const character = banner.characterId ? getCharacter(banner.characterId) : undefined
 
   const content = (
     <>
-      <div className="flex h-full min-w-0 flex-1 flex-col">
-        <p className="flex items-center gap-1 text-xs font-semibold text-accent-ink">
-          <Icon aria-hidden className="size-3.5" />
-          {banner.label}
+      <img src={banner.imageUrl} alt="" className="absolute inset-0 size-full object-cover" />
+      <div className="relative flex w-full flex-col items-start justify-center bg-linear-to-r from-canvas/20 via-canvas/55 via-45% to-transparent to-65% px-5 py-4">
+        {character && !getChatRoomForCharacter(character.id) ? (
+          <ComingSoon className="text-[11px] text-snow" />
+        ) : (
+          <p className="flex items-center gap-1.5 text-xs font-semibold">
+            <Icon aria-hidden className="size-3.5" />
+            {banner.label}
+          </p>
+        )}
+        <p className="my-2 text-[clamp(1.125rem,5.6vw,1.5rem)] leading-tight font-bold tracking-tight whitespace-pre-line">
+          {banner.title}
         </p>
-        <p className="mt-2 line-clamp-2 text-lg leading-snug font-bold">{banner.title}</p>
-        <p className="mt-auto truncate text-sm text-ink-muted">{banner.description}</p>
+        <p className="flex items-center gap-0.5 text-xs font-medium text-ink/90">
+          {character ? `${character.name} · ${banner.description}` : banner.description}
+          {character && <ChevronRight aria-hidden className="size-3.5" />}
+        </p>
       </div>
-      {/* 그림 자리. 캐릭터 배너는 사진(없으면 이니셜), 그 밖에는 종류 아이콘을 둔다. */}
-      <span
-        aria-hidden
-        className="flex size-24 shrink-0 items-center justify-center overflow-hidden rounded-full bg-surface text-3xl font-bold text-accent-ink"
-      >
-        {character?.imageUrl && <img src={character.imageUrl} alt="" className="size-full object-cover" />}
-        {character && !character.imageUrl && character.name.slice(0, 1)}
-        {!character && <Icon className="size-10" />}
-      </span>
     </>
   )
 
@@ -44,7 +44,7 @@ export function BannerSlide({ banner }: { readonly banner: Banner }) {
       {character ? (
         <Link
           to={characterDetailPath(character.id)}
-          className={`${card} outline-none focus-visible:ring-2 focus-visible:ring-accent-ink focus-visible:ring-inset`}
+          className={`${card} focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent-ink`}
         >
           {content}
         </Link>

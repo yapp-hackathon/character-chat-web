@@ -1,6 +1,6 @@
 import type { RefObject } from 'react'
 
-import { CreditIcon } from './credit-icon'
+import { CreditIcon } from '@/components/ui'
 
 const flyers = ['a', 'b', 'c', 'd', 'e']
 

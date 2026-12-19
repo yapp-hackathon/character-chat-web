@@ -1,43 +1,142 @@
-import { useEffect, useRef } from 'react'
+import { Heart, ZoomIn, ZoomOut } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
 
 import characterUrl from '@/assets/stage-character.webp'
+import expressionsUrl from '@/assets/stage-expressions.webp'
+import fullUrl from '@/assets/stage-full.webp'
 
-/**
- * 프레임 오른쪽 칸. 전신 캐릭터가 바닥에 서 있는 자리.
- * 그림 한 장만으로 살아 있어 보이게 하는 기본 움직임 두 가지를 걸어 둔다: 숨쉬기(animate-breathe)와
- * 커서 쪽으로 몸을 살짝 기울이는 따라보기. 눈 깜빡임 · 표정은 레이어가 나뉜 그림이 있어야 해서 여기 없다.
- * 지금 그림은 예시다 — Misskey 마스코트 "藍(Ai-chan)", © syuilo, MIT 라이선스
- * (https://commons.wikimedia.org/wiki/File:Ai-chan.png). 우리 캐릭터가 나오면 배경이 투명한 전신 이미지로
- * `src/assets/stage-character.webp` 만 바꾼다. 라이선스가 열려 있지 않은 남의 그림은 넣지 않는다.
- */
+import { StageEyes } from './stage-eyes'
+import { trackStageGaze } from './stage-gaze'
+
+// 표정 시트의 왼쪽부터 한 칸씩. 버튼을 다시 누르면 같은 표정으로 동작만 한 번 더 한다.
+const expressions = [
+  { label: '미소', eyes: 'smile', crop: 'object-left', blinkMs: 120 },
+  { label: '윙크', eyes: 'wink', crop: 'object-[25%_center]', blinkMs: 105 },
+  { label: '활짝', eyes: null, crop: 'object-center', blinkMs: 0 },
+  { label: '깜짝', eyes: 'surprised', crop: 'object-[75%_center]', blinkMs: 80 },
+  { label: '삐침', eyes: 'pout', crop: 'object-right', blinkMs: 160 },
+] as const
+type Expression = (typeof expressions)[number]
+const [smile, , laugh] = expressions
+
+// 왼쪽은 기본 포즈, 오른쪽은 양손이 더 벌어지는 손하트의 소매 윤곽이다.
+const poseMask = 'mask-[url(/src/assets/stage-pose-mask.svg)] mask-size-[200%_100%] mask-no-repeat'
+
+// 버튼은 즉시 표시한다. 120ms 대기와 300ms 페이드가 끝날 때까지 마지막 선택만 남긴다.
+const poseChange = {
+  swapMs: 120 + 300,
+  fadeOut: 'delay-120 duration-300 ease-in-out motion-safe:opacity-88',
+  fadeIn: 'duration-480 ease-in-out',
+}
+
+// 얼굴과 두 손, 손목까지 한 번에 교체한다. 그림마다 리본과 눈이 같은 자리에 오도록 맞춘 좌표다.
+const full = {
+  src: fullUrl,
+  frame: 'aspect-[1/2] w-[min(90%,45dvh,calc(50dvh-3.75rem))]',
+  pose: 'left-[33.484%] top-[11.838%] w-[32.018%]',
+}
+const bust = {
+  src: characterUrl,
+  frame: 'absolute -bottom-[3%] aspect-3/4 w-[90%] max-w-[67.5dvh]',
+  pose: 'left-[30.666667%] top-[21%] w-[37.333333%]',
+}
+const button =
+  'flex w-14 cursor-pointer flex-col items-center gap-1.5 rounded-2xl py-2 text-xs font-semibold text-ink-muted transition-colors outline-none hover:bg-ink/10 hover:text-ink active:bg-ink/15 focus-visible:ring-2 focus-visible:ring-accent-ink aria-pressed:text-accent-ink'
+
+/** 오른쪽 기본 캐릭터. 채팅방이 별도 캐릭터를 보내면 표정 버튼까지 함께 숨긴다. */
 export function StageCharacter() {
-  const ref = useRef<HTMLElement>(null)
+  const lids = useRef<HTMLImageElement>(null)
+  const heart = useRef<SVGSVGElement>(null)
+  const reaction = useRef<Animation | undefined>(undefined)
+  const [selected, setSelected] = useState<Expression>(smile)
+  const [expression, setExpression] = useState<Expression>(smile)
+  const [closeUp, setCloseUp] = useState(false)
+  const changing = selected !== expression
+  const view = closeUp ? bust : full
+  const Zoom = closeUp ? ZoomOut : ZoomIn
 
+  function playReaction(next: Expression) {
+    reaction.current?.cancel()
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    // 손은 한 컷씩 바꾸고, 표정이 바뀌는 순간에만 눈을 감는다. 활짝 웃을 땐 손 안에 하트가 맺힌다.
+    reaction.current = next.eyes
+      ? lids.current?.animate({ opacity: [1, 1] }, next.blinkMs)
+      : heart.current?.animate(
+          { opacity: [0, 1, 1, 0], scale: [0.7, 1, 1, 1.08] },
+          { duration: 720, easing: 'ease-out' },
+        )
+  }
+
+  // 두 포즈를 겹치지 않고 캐릭터 전체가 가장 옅을 때 손과 얼굴을 함께 교체한다.
   useEffect(() => {
-    const el = ref.current
-    if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    // 캐릭터 자리의 중심에서 커서까지의 방향(-1~1)만 CSS 변수로 넘기고, 움직임은 CSS 가 한다
-    const follow = (event: PointerEvent) => {
-      const box = el.getBoundingClientRect()
-      const x = (event.clientX - (box.left + box.width / 2)) / innerWidth
-      const y = (event.clientY - (box.top + box.height / 2)) / innerHeight
-      el.style.setProperty('--look-x', String(Math.max(-1, Math.min(1, x * 2))))
-      el.style.setProperty('--look-y', String(Math.max(-1, Math.min(1, y * 2))))
+    if (selected === expression) return
+    const timer = window.setTimeout(() => {
+      setExpression(selected)
+      playReaction(selected)
+    }, poseChange.swapMs)
+    return () => window.clearTimeout(timer)
+  }, [selected, expression])
+
+  function selectExpression(next: Expression) {
+    setSelected(next)
+    if (next === expression || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setExpression(next)
+      playReaction(next)
     }
-    addEventListener('pointermove', follow)
-    return () => removeEventListener('pointermove', follow)
-  }, [])
+  }
 
   return (
-    <aside ref={ref} className="group hidden items-end justify-center px-8 xl:flex">
-      {/* 채팅방이 대화 중인 캐릭터를 여기로 보낸다(features/chat 의 ChatCharacter). 들어와 있는 동안 기본 그림은 숨긴다. */}
-      <div id="chat-character-stage" className="self-center empty:hidden" />
-      <div className="aspect-[9/20] h-[88%] max-w-full origin-bottom group-has-[figure]:hidden translate-x-[calc(var(--look-x,0)*14px)] translate-y-[calc(var(--look-y,0)*6px)] rotate-[calc(var(--look-x,0)*2deg)] transition-transform duration-500 ease-out">
-        <img
-          src={characterUrl}
-          alt=""
-          className="h-full w-full origin-bottom animate-breathe object-contain object-bottom motion-reduce:animate-none"
-        />
+    <aside className="group hidden items-center justify-center xl:flex">
+      <div id="chat-character-stage" className="empty:hidden" />
+      <div className="relative flex size-full flex-col items-center justify-center overflow-hidden group-has-[figure]:hidden">
+        <div
+          ref={trackStageGaze}
+          data-close-up={closeUp}
+          className={`pointer-events-none shrink-0 select-none motion-safe:transition-opacity ${view.frame} ${
+            changing ? poseChange.fadeOut : poseChange.fadeIn
+          }`}
+        >
+          <div className="relative size-full origin-bottom motion-safe:animate-breathe">
+            <img key={view.src} src={view.src} loading="lazy" alt={`산타 옷을 입은 캐릭터의 ${expression.label} 표정`} className="size-full" />
+            <div className={`absolute aspect-square ${view.pose} ${poseMask} ${expression === laugh ? 'mask-right' : 'mask-left'}`}>
+              <img src={expressionsUrl} loading="lazy" alt="" className={`size-full object-cover ${expression.crop}`} />
+              {expression.eyes && <StageEyes shape={expression.eyes} />}
+              <img
+                ref={lids}
+                src={expressionsUrl}
+                loading="lazy"
+                alt=""
+                className={`absolute inset-0 size-full object-cover ${laugh.crop} opacity-0 ${expression === smile ? 'motion-safe:animate-blink' : ''} ${
+                  expression.eyes === 'wink' ? '[clip-path:inset(24%_16%_57%_58%_round_9%)]' : '[clip-path:inset(24%_16%_57%_15%_round_9%)]'
+                }`}
+              />
+              <Heart ref={heart} aria-hidden className="absolute top-[68%] left-[45.5%] size-[10%] fill-snow stroke-none opacity-0" />
+            </div>
+          </div>
+        </div>
+        <div
+          role="group"
+          aria-label="캐릭터 표정과 크기"
+          className={`flex shrink-0 items-center gap-1 rounded-3xl border border-ink/15 bg-surface/90 p-2 shadow-xl backdrop-blur-md ${closeUp ? 'absolute bottom-6' : 'mb-6'}`}
+        >
+          {expressions.map(item => (
+            <button key={item.label} type="button" aria-pressed={item === selected} onClick={() => selectExpression(item)} className={button}>
+              <img
+                src={expressionsUrl}
+                loading="lazy"
+                alt=""
+                draggable={false}
+                className={`size-9 rounded-full object-cover ${item.crop} ${item === selected ? 'ring-2 ring-accent-ink ring-offset-2 ring-offset-surface' : ''}`}
+              />
+              {item.label}
+            </button>
+          ))}
+          <span aria-hidden className="mx-1 h-9 w-px bg-line" />
+          <button type="button" onClick={() => setCloseUp(!closeUp)} className={button}>
+            <Zoom aria-hidden className="size-9 p-1.5" />
+            {closeUp ? '전신' : '확대'}
+          </button>
+        </div>
       </div>
     </aside>
   )

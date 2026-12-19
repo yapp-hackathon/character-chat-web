@@ -1,13 +1,17 @@
 import { Link } from 'react-router'
 
-import { chatRoomPath } from '@/constants/routes'
 import { getCharacter } from '@/data/characters'
 import { me } from '@/data/me'
 import type { Webtoon } from '@/types/webtoon'
 
 import { getWebtoonImages } from '@/features/webtoon/webtoon-data'
 
-export function WebtoonViewer({ webtoon }: { readonly webtoon: Webtoon }) {
+type WebtoonViewerProps = {
+  readonly webtoon: Webtoon
+  readonly roomPath?: string
+}
+
+export function WebtoonViewer({ webtoon, roomPath }: WebtoonViewerProps) {
   const name = getCharacter(webtoon.characterId)?.name ?? '캐릭터'
   const images = getWebtoonImages(webtoon.roomId)
 
@@ -29,10 +33,12 @@ export function WebtoonViewer({ webtoon }: { readonly webtoon: Webtoon }) {
       ) : (
         <p role="status" className="rounded-2xl border border-line bg-raised px-5 py-16 text-center text-sm text-ink-muted">웹툰을 준비하고 있어요.</p>
       )}
-      <div className="py-12 text-center">
-        <p className="mb-5 text-sm text-ink-muted">이야기는 계속돼요.</p>
-        <Link to={chatRoomPath(webtoon.roomId)} className="inline-flex rounded-full bg-accent px-5 py-3 text-sm font-semibold text-on-accent focus-visible:outline-2 focus-visible:outline-accent-ink">대화 이어가기</Link>
-      </div>
+      {roomPath && (
+        <div className="py-12 text-center">
+          <p className="mb-5 text-sm text-ink-muted">이야기는 계속돼요.</p>
+          <Link to={roomPath} className="inline-flex rounded-full bg-accent px-5 py-3 text-sm font-semibold text-on-accent focus-visible:outline-2 focus-visible:outline-accent-ink">대화 이어가기</Link>
+        </div>
+      )}
     </>
   )
 }

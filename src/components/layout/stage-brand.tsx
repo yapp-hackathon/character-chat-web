@@ -27,41 +27,66 @@ const strokes = [
   ['M175 106 H243 V122', '[animation-delay:2.57s]'],
 ] as const
 
+const badges = [
+  { src: googlePlayBadgeUrl, alt: 'Google Play 에서 다운로드' },
+  { src: appStoreBadgeUrl, alt: 'App Store 에서 다운로드' },
+] as const
+
 /** 프레임 왼쪽 칸. 로고와 앱 설치 안내(QR · 스토어 배지)가 있다. */
 export function StageBrand() {
   const id = useId()
 
   return (
-    <aside className="hidden flex-col items-center justify-center gap-10 px-10 xl:flex">
-      <svg role="img" aria-label="스르륵" viewBox="-16 32 269 90" className="w-full max-w-52">
-        <defs>
-          <clipPath id={`${id}-shape`}>
-            <path d={shape} />
-          </clipPath>
-          <filter id={`${id}-soft`} x="-20%" y="-20%" width="140%" height="140%">
-            <feGaussianBlur stdDeviation="1.2" />
-          </filter>
-        </defs>
-        <g transform="skewX(-8)">
-          <path d={shape} className="fill-ink" />
-          <g clipPath={`url(#${id}-shape)`} className="motion-reduce:hidden">
-            <g filter={`url(#${id}-soft)`} fill="none" strokeWidth={10} strokeLinecap="round" strokeLinejoin="round" strokeDasharray="60 1000">
-              {strokes.map(([d, delay]) => (
-                <path key={d} d={d} className={`animate-glide stroke-accent-ink ${delay}`} />
-              ))}
+    <aside className="hidden items-center justify-center px-10 xl:flex">
+      {/* 폭은 여기(w-58) 한 곳에서만 바꾼다: 로고의 글자와 아래 설치 안내가 같은 폭을 따르고, 안의 것들은 비율로 따라온다 */}
+      <div className="flex w-58 max-w-full flex-col gap-10">
+        <svg role="img" aria-label="스르륵" viewBox="-14.7 32 265.7 90" className="w-full overflow-visible">
+          <defs>
+            <clipPath id={`${id}-shape`}>
+              <path d={shape} />
+            </clipPath>
+            <filter id={`${id}-soft`} x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="1.2" />
+            </filter>
+          </defs>
+          <g transform="skewX(-8)">
+            <path d={shape} className="fill-ink" />
+            <g clipPath={`url(#${id}-shape)`} className="motion-reduce:hidden">
+              <g filter={`url(#${id}-soft)`} fill="none" strokeWidth={10} strokeLinecap="round" strokeLinejoin="round" strokeDasharray="60 1000">
+                {strokes.map(([d, delay]) => (
+                  <path key={d} d={d} className={`animate-glide stroke-accent-ink ${delay}`} />
+                ))}
+              </g>
+            </g>
+            {/* 시즌 장식: '륵' 모서리에 걸친 산타 모자. 흰 털은 글자와 같은 색이라 바탕색 선으로 떼어 놓는다. viewBox 는 글자 끝에 맞춘 것이라 모자는 그 밖으로 삐져나간다(svg 의 overflow-visible). 시즌이 끝나면 이 g 만 걷는다 */}
+            <g transform="translate(248 33) rotate(24)">
+              <path d="M-17 -3 C-17 -20 -10 -36 2 -38 C14 -40 28 -30 32 -12 C27 -19 22 -22 18 -20 C17 -14 17 -8 17 -3 Z" className="fill-festive" />
+              {/* 끝이 접혀 늘어지는 자리의 주름 */}
+              <path d="M18 -20 C13 -21 10 -19 8 -16" fill="none" strokeWidth={1.2} strokeLinecap="round" className="stroke-canvas/25" />
+              <g className="fill-ink stroke-canvas" strokeWidth={2}>
+                <rect x={-21} y={-6} width={42} height={12} rx={6} />
+                <circle cx={33} cy={-9} r={6} />
+              </g>
             </g>
           </g>
-        </g>
-      </svg>
-      {/*
-        자리표시: QR 은 https://example.com 을 담고 있고 배지는 눌리지 않는다. 주소가 정해지면 QR 을 다시 만들고 배지를 a 로 감싼다.
-        배지는 Apple · Google 이 배포한 공식 그림이다. 색 · 비율 · 글자를 고치지 않고, 둘의 높이를 같게 둔다(각 사 배지 가이드).
-      */}
-      <div className="flex items-center gap-3">
-        <img src={installQrUrl} alt="스르륵 설치 QR 코드" className="size-22 rounded-xl [image-rendering:pixelated]" />
-        <div className="flex flex-col gap-2">
-          <img src={googlePlayBadgeUrl} alt="Google Play 에서 다운로드" className="h-10 w-auto" />
-          <img src={appStoreBadgeUrl} alt="App Store 에서 다운로드" className="h-10 w-auto" />
+        </svg>
+        {/*
+          자리표시: QR 은 점으로 트리를 그려 넣은 장식이라 스캔되지 않고 배지는 눌리지 않는다. 주소가 정해지면 진짜 QR 로 바꾸고 배지를 a 로 감싼다.
+          배지는 Apple · Google 이 배포한 공식 그림이다. 그림 파일은 고치지 않고, 아래 틀로 둘의 크기와 테두리만 맞춘다.
+        */}
+        <div className="grid grid-cols-[2fr_3fr] items-center gap-3">
+          <img src={installQrUrl} alt="" className="aspect-square w-full rounded-xl [image-rendering:pixelated]" />
+          <div className="flex flex-col gap-2">
+            {badges.map(({ src, alt }) => (
+              // 두 그림은 폭 · 모서리 · 테두리 결이 서로 달라서, 같은 틀에 맞춰 넣고(가장자리 1~2px 가 잘린다) 같은 테두리를 덧씌운다
+              <div
+                key={src}
+                className="relative aspect-33/10 overflow-hidden rounded-[7px] after:absolute after:inset-0 after:rounded-[7px] after:border after:border-ink-muted"
+              >
+                <img src={src} alt={alt} className="size-full object-cover" />
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </aside>

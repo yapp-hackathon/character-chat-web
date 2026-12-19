@@ -1,18 +1,19 @@
-import { ArrowLeft, ChevronRight } from 'lucide-react'
+import { ArrowLeft } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { Link, Navigate } from 'react-router'
 
 import { Screen } from '@/components/ui'
 import { useIsLoggedIn } from '@/stores/auth'
 import { addCredits, useCredits } from '@/stores/credits'
+import { toast } from '@/stores/toast'
 
 import { creditPacks, defaultCreditPack } from './charge-data'
 import { ChargeBalance } from './components/charge-balance'
 import { ChargePayBar } from './components/charge-pay-bar'
 import { ChargeTabs, type ChargeTab } from './components/charge-tabs'
-import { GiftIcon } from './components/credit-pack-art'
 import { CreditPackList } from './components/credit-pack-list'
 import { FreeGift } from './components/free-gift'
+import { GiftBanner } from './components/gift-banner'
 import { PurchaseDialog } from './components/purchase-dialog'
 import { flyCredits } from './fly-credits'
 
@@ -26,7 +27,6 @@ export function ChargeScreen() {
   const [paying, setPaying] = useState(false)
   const [tab, setTab] = useState<ChargeTab>('일반 구매')
   const [pack, setPack] = useState(defaultCreditPack)
-  const [charged, setCharged] = useState(0)
 
   if (!isLoggedIn) return <Navigate to="/my" replace />
 
@@ -40,7 +40,7 @@ export function ChargeScreen() {
       balanceIconRef.current,
       () => {
         addCredits(amount)
-        setCharged(amount)
+        toast.show(`크레딧 ${amount.toLocaleString('ko-KR')}개를 충전했어요.`)
       },
       () => setPaying(false),
     )
@@ -68,21 +68,7 @@ export function ChargeScreen() {
       }
     >
       <ChargeBalance credits={credits} iconRef={balanceIconRef} />
-      <p
-        role="status"
-        className={charged ? 'mt-3 rounded-[10px] border border-accent-ink/40 px-4 py-3 text-sm text-accent-ink' : 'sr-only'}
-      >
-        {charged > 0 && `${charged.toLocaleString('ko-KR')}개를 충전했어요.`}
-      </p>
-      <button
-        type="button"
-        onClick={() => setTab('무료로 받기')}
-        className="mt-3 flex w-full items-center gap-3 rounded-[10px] bg-festive/15 px-4 py-3 text-left text-sm font-semibold outline-none focus-visible:ring-2 focus-visible:ring-accent-ink"
-      >
-        <GiftIcon className="size-7 shrink-0" />
-        <span className="flex-1">크리스마스 선물이 기다리고 있어요</span>
-        <ChevronRight aria-hidden className="size-5 text-ink-muted" />
-      </button>
+      <GiftBanner onOpen={() => setTab('무료로 받기')} />
       <ChargeTabs value={tab} onChange={setTab} />
       {/* key 로 탭마다 새로 그려, 들어오는 쪽에서 스르륵 밀려 들어오게 한다(일반 구매는 왼쪽, 무료로 받기는 오른쪽) */}
       <div

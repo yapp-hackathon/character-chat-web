@@ -2,12 +2,12 @@ import { useRef, useState, type RefObject } from 'react'
 
 import { Button } from '@/components/ui'
 import { claimGift, resetGift, useGiftClaimed } from '@/stores/credits'
+import { toast } from '@/stores/toast'
 
+import { giftCredits } from '../charge-data'
 import { flyCredits } from '../fly-credits'
 import { CreditFlyers } from './credit-flyers'
 import { GiftIcon } from './credit-pack-art'
-
-const giftCredits = 30
 
 type FreeGiftProps = {
   /** 양말이 날아가 닿는 곳(보유 크레딧 옆 아이콘). */
@@ -25,7 +25,10 @@ export function FreeGift({ targetRef }: FreeGiftProps) {
     flyCredits(
       flyersRef.current,
       targetRef.current,
-      () => claimGift(giftCredits),
+      () => {
+        claimGift(giftCredits)
+        toast.show(`선물로 크레딧 ${giftCredits}개를 받았어요.`)
+      },
       () => setFlying(false),
     )
   }

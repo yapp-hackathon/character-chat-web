@@ -18,3 +18,6 @@ export function webtoonPath(webtoonId: string) {
 
 /** 크레딧 충전 화면. */
 export const chargePath = '/my/charge'
+
+/** 보관함(만든 웹툰 · 네컷). */
+export const archivePath = '/my/archive'
