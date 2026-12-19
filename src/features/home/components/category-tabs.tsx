@@ -1,17 +1,13 @@
-import type { CharacterCategory } from '@/types/character'
-
-import { allCategoryId } from '../home-data'
+import type { Keyword } from '@/types/keyword'
 
 type CategoryTabsProps = {
-  readonly categories: readonly CharacterCategory[]
+  readonly tabs: readonly Keyword[]
   readonly selectedId: string
-  readonly onSelect: (categoryId: string) => void
+  readonly onSelect: (tabId: string) => void
 }
 
-/** 가로로 넘기는 카테고리 칩. 맨 앞에 "전체"가 붙는다. */
-export function CategoryTabs({ categories, selectedId, onSelect }: CategoryTabsProps) {
-  const tabs = [{ id: allCategoryId, label: '전체' }, ...categories]
-
+/** 가로로 넘기는 탭 칩(추천 · 전체 · 장르). */
+export function CategoryTabs({ tabs, selectedId, onSelect }: CategoryTabsProps) {
   return (
     <div role="group" aria-label="카테고리" className="-mx-5 flex gap-2 overflow-x-auto px-5 py-3 [scrollbar-width:none]">
       {tabs.map(tab => (
