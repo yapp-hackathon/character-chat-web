@@ -27,7 +27,11 @@ export function HomeBanner({ banners }: { readonly banners: readonly Banner[] })
   if (banners.length === 0) return null
 
   return (
-    <section aria-roledescription="carousel" aria-label="소식" className="pb-4">
+    <section
+      aria-roledescription="carousel"
+      aria-label="소식"
+      className="pb-4 transition-opacity duration-300 motion-reduce:transition-none starting:opacity-0"
+    >
       <ul
         ref={trackRef}
         onScroll={event => setIndex(Math.round(event.currentTarget.scrollLeft / event.currentTarget.clientWidth))}

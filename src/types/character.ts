@@ -6,11 +6,25 @@ export type Character = {
   readonly imageUrl?: string
 }
 
+/** 상세의 프로필 표 한 줄(나이 · 직업 …). */
+export type CharacterFact = {
+  readonly label: string
+  readonly value: string
+}
+
 /** 상세 화면에 필요한 정보. Character 와 같은 id 로 가리킨다. */
 export type CharacterDetail = {
   readonly characterId: string
   readonly intro: string
+  /** 프로필 표에 순서대로 보여 줄 항목. */
+  readonly facts: readonly CharacterFact[]
+  /** 첫 장면의 지문. 대화를 시작하면 어떤 상황인지 미리 보여 준다. */
+  readonly scene: string
+  /** 첫 장면에서 캐릭터가 먼저 건네는 말. */
   readonly greeting: string
+  /** 지금까지 오간 대화 수. */
+  readonly chatCount: number
+  readonly likeCount: number
 }
 
 /** 'none' 은 성별이 없는 캐릭터(동물 등)다. 어떤 취향을 골라도 추천에 남는다. */
