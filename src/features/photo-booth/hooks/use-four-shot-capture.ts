@@ -7,6 +7,7 @@ export function useFourShotCapture(videoRef: RefObject<HTMLVideoElement | null>,
   const [countdown, setCountdown] = useState<number | null>(null)
   const [error, setError] = useState('')
   const [flash, setFlash] = useState(false)
+  const [frameIndex, setFrameIndex] = useState(0)
   const timerRef = useRef<number | null>(null)
   const flashTimerRef = useRef<number | null>(null)
 
@@ -30,6 +31,7 @@ export function useFourShotCapture(videoRef: RefObject<HTMLVideoElement | null>,
     }
     setError('')
     setPhotos([])
+    setFrameIndex(0)
     let remaining = 3
     let taken = 0
     const completed: string[] = []
@@ -51,6 +53,7 @@ export function useFourShotCapture(videoRef: RefObject<HTMLVideoElement | null>,
         flashTimerRef.current = window.setTimeout(() => setFlash(false), 140)
         timerRef.current = window.setTimeout(() => {
           if (taken === 4) { cancel(); onComplete(completed); return }
+          setFrameIndex(taken)
           remaining = 3
           setCountdown(remaining)
           timerRef.current = window.setTimeout(tick, 1000)
@@ -73,5 +76,5 @@ export function useFourShotCapture(videoRef: RefObject<HTMLVideoElement | null>,
     }
   }, [])
 
-  return { photos, countdown, flash, error, start, cancel, capturing: countdown !== null }
+  return { photos, countdown, flash, frameIndex, error, start, cancel, capturing: countdown !== null }
 }

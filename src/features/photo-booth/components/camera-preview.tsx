@@ -5,6 +5,7 @@ import { Camera, Check, LoaderCircle, VideoOff } from 'lucide-react'
 import { Button } from '@/components/ui'
 import { useCamera } from '@/features/photo-booth/hooks/use-camera'
 import { useFourShotCapture } from '@/features/photo-booth/hooks/use-four-shot-capture'
+import { useFramePreload } from '@/features/photo-booth/hooks/use-frame-preload'
 import { getPhotoBoothFrame } from '@/features/photo-booth/photo-booth-data'
 import type { Character } from '@/types/character'
 
@@ -21,9 +22,10 @@ export function CameraPreview({ character, onComplete, footerTarget }: CameraPre
   const { videoRef, status, error, mirrored, start, stop } = useCamera()
   const ready = status === 'ready'
   const loading = status === 'loading'
-  const frame = getPhotoBoothFrame(character.id)
   const previewRef = useRef<HTMLDivElement>(null)
   const capture = useFourShotCapture(videoRef, previewRef, mirrored, onComplete)
+  const frame = getPhotoBoothFrame(character.id, capture.frameIndex)
+  const frames = useFramePreload(character.id)
 
   return (
     <section aria-label="카메라 미리보기" className="mt-5 w-full max-w-80">
@@ -49,11 +51,12 @@ export function CameraPreview({ character, onComplete, footerTarget }: CameraPre
         ) : (
           <Button variant="accent" onClick={start}><Camera aria-hidden className="mr-2 size-4" />{status === 'error' ? '다시 시도' : '카메라 켜기'}</Button>
         )}
-        {ready && !capture.capturing && <Button variant="accent" onClick={capture.start}><Camera aria-hidden className="mr-2 size-4" />{capture.photos.length ? '다시 촬영' : '네컷 촬영'}</Button>}
+        {ready && !capture.capturing && <Button variant="accent" disabled={!frames.ready} onClick={capture.start} className="disabled:opacity-40"><Camera aria-hidden className="mr-2 size-4" />{frames.ready ? capture.photos.length ? '다시 촬영' : '네컷 촬영' : '프레임 준비 중'}</Button>}
         {capture.capturing && <Button variant="accent" onClick={capture.cancel}>촬영 취소</Button>}
       </div>, footerTarget)}
       <p className="mt-3 text-xs leading-5 text-ink-muted">{ready ? '각 컷마다 3초 카운트다운 후 촬영해요. 총 네 장을 찍어요.' : '카메라 권한 요청이 나타나면 허용해 주세요.'}</p>
       {capture.error && <p role="alert" className="mt-3 text-sm text-ink-muted">{capture.error}</p>}
+      {frames.error && <p role="alert" className="mt-3 text-sm text-ink-muted">프레임을 불러오지 못했어요. <button type="button" onClick={frames.retry} className="underline">다시 시도</button></p>}
       <CapturedPhotos photos={capture.photos} />
       {ready && frame.isPlaceholder && <p className="mt-2 text-xs text-ink-muted">현재는 공통 임시 캐릭터 프레임이에요.</p>}
     </section>

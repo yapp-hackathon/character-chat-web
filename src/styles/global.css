@@ -16,6 +16,8 @@
   --color-on-accent: #ffffff; /* accent 채움 위 글자 (5.5:1) */
   --color-accent-ink: #34d399; /* 어두운 바탕 위 강조 글자 · 아이콘 (9.6:1) */
   --color-festive: #e5484d; /* 시즌 장식(크리스마스 빨강). 크레딧 아이콘에만 쓴다 (surface 대비 4.7:1) */
+  --color-photo-red: #a72b2c; /* 네컷 출력물 배경 전용, ink 글자 대비 약 5.6:1 */
+  --color-photo-gold: #f2d18c; /* 네컷 출력물 장식 전용, 텍스트에 사용하지 않음 */
 
   /* 서 있는 캐릭터의 숨쉬기: 바닥을 축으로 아주 조금 부풀었다 돌아온다 */
   --animate-breathe: breathe 3.6s ease-in-out infinite alternate;
