@@ -1,4 +1,4 @@
-// 좌표는 전부 420×168(배너 한 장) 기준이다.
+// 좌표는 전부 420×168(배너 위쪽 띠) 기준이다. 배너 폭에 맞춰 위쪽에 붙여 그린다.
 // 위쪽에 늘어진 전구 줄의 전구: [x, 색]. 줄이 가장 처진 곳(y 11)에 하나씩 달린다.
 const bulbs = [
   [35, 'fill-ember'], [105, 'fill-on-accent'], [175, 'fill-accent-ink'],
@@ -19,11 +19,11 @@ const sparkles = [[250, 78, 1], [276, 134, 0.7], [236, 142, 0.6]] as const
 export function BannerHoliday() {
   return (
     <>
-      <span aria-hidden className="absolute top-1/2 right-0 -z-10 size-44 -translate-y-1/2 rounded-full bg-on-accent/10 blur-2xl" />
+      <span aria-hidden className="absolute top-2/5 left-1/2 -z-10 size-56 -translate-x-1/2 -translate-y-1/2 rounded-full bg-on-accent/10 blur-2xl" />
       <svg
         aria-hidden
         viewBox="0 0 420 168"
-        preserveAspectRatio="xMidYMid slice"
+        preserveAspectRatio="xMidYMin meet"
         className="absolute inset-0 -z-10 size-full"
       >
         <path
