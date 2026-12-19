@@ -7,3 +7,7 @@ export function characterDetailPath(characterId: string) {
 export function chatRoomPath(characterId: string) {
   return `/chat/${characterId}`
 }
+
+export function webtoonPath(webtoonId: string) {
+  return `/webtoon/${webtoonId}`
+}

@@ -21,7 +21,7 @@ export function useChatSession(room: ChatRoom, scenario: ChatScenario) {
 
   useEffect(() => {
     if (!streaming) return
-    const timer = window.setInterval(() => setSession(advanceChatSession), 35)
+    const timer = window.setInterval(() => setSession(advanceChatSession), 55)
     return () => window.clearInterval(timer)
   }, [streaming])
 
