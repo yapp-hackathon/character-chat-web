@@ -19,7 +19,7 @@ const tones = {
   feature: 'from-accent/60',
 } satisfies Record<BannerKind, string>
 
-const card = 'relative isolate flex h-42 items-center gap-3 overflow-hidden rounded-3xl p-5'
+const card = 'relative isolate flex h-94.5 flex-col overflow-hidden rounded-3xl p-5'
 const tinted = 'bg-raised bg-linear-to-br to-raised to-65%'
 
 /** 바탕을 통째로 꾸미는 배너: 바탕색과, 글자 뒤에 까는 그림. */
@@ -29,7 +29,7 @@ const themes = {
 }
 
 /**
- * 배너의 한 장: 색이 깔린 카드에 말머리 칩 · 제목 · 설명, 오른쪽에 그림(BannerArt).
+ * 배너의 한 장(높이 378px): 색이 깔린 카드 위쪽에 말머리 칩, 가운데에 그림(BannerArt), 아래쪽에 제목 · 설명.
  * 갈 곳(to)이 적힌 배너는 그곳으로, 열려 있는 캐릭터의 배너는 상세로 가고 아래에 안내(cta)가 붙는다.
  * 그 밖의 배너(오픈 예정 캐릭터 · 갈 화면이 없는 소식)는 누를 수 없고, 오픈 예정 캐릭터는 색 없이 흐리게 둔다.
  * theme 이 적힌 배너는 종류별 색 대신 그 꾸밈(밤하늘 · 크리스마스)을 깐다.
@@ -45,21 +45,23 @@ export function BannerSlide({ banner }: { readonly banner: Banner }) {
   const content = (
     <>
       {theme && <theme.Backdrop />}
-      <div className="flex h-full min-w-0 flex-1 flex-col">
-        <p className="flex w-fit items-center gap-1 rounded-full bg-surface/60 px-2 py-0.5 text-xs font-semibold text-accent-ink">
-          {banner.kind === 'event' ? <GiftIcon className="size-3.5" /> : <LabelIcon aria-hidden className="size-3.5" />}
-          {banner.label}
-        </p>
-        <p className="mt-2 line-clamp-2 text-lg leading-snug font-bold">{banner.title}</p>
-        <p className="mt-1 truncate text-sm text-ink-muted">{banner.description}</p>
+      <p className="flex w-fit shrink-0 items-center gap-1 rounded-full bg-surface/60 px-2 py-0.5 text-xs font-semibold text-accent-ink">
+        {banner.kind === 'event' ? <GiftIcon className="size-3.5" /> : <LabelIcon aria-hidden className="size-3.5" />}
+        {banner.label}
+      </p>
+      <div className="flex min-h-0 flex-1 items-center justify-center py-3">
+        <BannerArt kind={banner.kind} character={character} dimmed={closed} imageUrl={banner.imageUrl} />
+      </div>
+      <div className="shrink-0">
+        <p className="line-clamp-2 text-xl leading-snug font-bold">{banner.title}</p>
+        <p className="mt-1.5 truncate text-sm text-ink-muted">{banner.description}</p>
         {to && banner.cta && (
-          <p className="mt-auto flex items-center gap-0.5 text-xs font-bold text-accent-ink">
+          <p className="mt-3 flex items-center gap-0.5 text-sm font-bold text-accent-ink">
             {banner.cta}
-            <ChevronRight aria-hidden className="size-3.5" />
+            <ChevronRight aria-hidden className="size-4" />
           </p>
         )}
       </div>
-      <BannerArt kind={banner.kind} character={character} dimmed={closed} imageUrl={banner.imageUrl} />
     </>
   )
 
