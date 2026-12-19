@@ -1,11 +1,10 @@
 import { useRef, useState, type RefObject } from 'react'
 
-import { Button } from '@/components/ui'
+import { Button, GiftIcon } from '@/components/ui'
 import { claimGift, resetGift, useGiftClaimed } from '@/stores/credits'
 
 import { flyCredits } from '../fly-credits'
 import { CreditFlyers } from './credit-flyers'
-import { GiftIcon } from './credit-pack-art'
 
 const giftCredits = 30
 

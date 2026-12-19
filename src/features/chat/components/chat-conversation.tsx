@@ -52,7 +52,7 @@ export function ChatConversation({ room, character, scenario }: ChatConversation
       )}
       <ChatWorldIntro scenario={scenario} />
       <ChatCharacter name={character.name} expression={latestCharacter?.expression ?? 'calm'} />
-      <ChatMessageList messages={session.messages} characterName={character.name} />
+      <ChatMessageList messages={session.messages} characterName={character.name} characterImageUrl={character.imageUrl} />
       <div role="status" className="sr-only">{streaming ? '답변을 작성하고 있어요.' : finished ? '이 장면이 끝났어요.' : '메시지를 보낼 수 있어요.'}</div>
       <div ref={endRef} />
     </Screen>

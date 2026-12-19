@@ -13,6 +13,7 @@ export const homeBanners: readonly Banner[] = [
     title: '솔로 크리스마스, 혼자 보내지 마세요',
     description: '크리스마스 선물로 무료 크레딧을 받아 가세요.',
     to: freeGiftPath,
+    cta: '무료 크레딧 받기',
   },
   {
     id: 'hot-luna',
@@ -21,6 +22,7 @@ export const homeBanners: readonly Banner[] = [
     title: '오늘 밤 별자리 얘기, 끝까지 들어 줄래요?',
     description: '루나 · 밤하늘을 보는 천문학자',
     characterId: 'luna',
+    cta: '대화하러 가기',
   },
   {
     id: 'keyring',

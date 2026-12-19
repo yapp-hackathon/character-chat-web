@@ -8,16 +8,18 @@ const sizes = {
 type AvatarProps = {
   readonly name: string
   readonly size?: keyof typeof sizes
+  /** 사진 주소. 없으면 이름 첫 글자를 보여 준다. */
+  readonly imageUrl?: string
 }
 
-/** 이미지가 들어오기 전까지 쓰는 이니셜 아바타. */
-export function Avatar({ name, size = 'md' }: AvatarProps) {
+/** 동그란 아바타. 사진(imageUrl)이 있으면 사진을, 없으면 이름 첫 글자를 보여 준다. */
+export function Avatar({ name, size = 'md', imageUrl }: AvatarProps) {
   return (
     <span
       aria-hidden
-      className={`flex shrink-0 items-center justify-center rounded-full bg-raised font-bold text-accent-ink ${sizes[size]}`}
+      className={`flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-raised font-bold text-accent-ink ${sizes[size]}`}
     >
-      {name.slice(0, 1)}
+      {imageUrl ? <img src={imageUrl} alt="" className="size-full object-cover object-top" /> : name.slice(0, 1)}
     </span>
   )
 }

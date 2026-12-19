@@ -95,14 +95,14 @@ export function PreferenceSheet({ profile, onApply, onClose }: PreferenceSheetPr
           <button
             type="button"
             onClick={reset}
-            className="h-13 rounded-2xl border border-line px-4 font-semibold text-ink outline-none focus-visible:ring-2 focus-visible:ring-accent-ink"
+            className="h-13 rounded-xl border border-line px-4 font-bold text-ink outline-none focus-visible:ring-2 focus-visible:ring-accent-ink"
           >
             초기화
           </button>
           <button
             type="button"
             onClick={() => onApply({ preference, genreIds: selected.genres ?? [], tagIds: selected.tags ?? [] })}
-            className="h-13 flex-1 rounded-2xl bg-accent font-semibold text-on-accent outline-none focus-visible:ring-2 focus-visible:ring-accent-ink"
+            className="h-13 flex-1 rounded-xl bg-accent font-bold text-on-accent outline-none focus-visible:ring-2 focus-visible:ring-accent-ink"
           >
             적용하기
           </button>

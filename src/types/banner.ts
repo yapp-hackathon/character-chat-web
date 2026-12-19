@@ -13,4 +13,6 @@ export type Banner = {
   readonly characterId?: string
   /** 누르면 갈 경로(이벤트 화면 등). characterId 보다 먼저 쓴다. 둘 다 없으면 아직 갈 곳이 없는 배너다. */
   readonly to?: string
+  /** 누를 수 있는 배너 아래쪽에 붙는 짧은 안내(예: '무료 크레딧 받기'). */
+  readonly cta?: string
 }

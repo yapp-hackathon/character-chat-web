@@ -5,7 +5,7 @@ import { chatRoomPath } from '@/constants/routes'
 import { isCharacterOpen } from '@/data/character-availability'
 import { chatRooms } from '@/data/chat-rooms'
 
-const button = 'flex h-13 w-full items-center justify-center gap-2 rounded-2xl font-semibold'
+const button = 'flex h-13 w-full items-center justify-center gap-2 rounded-xl font-bold'
 
 /**
  * 프레임 하단에 붙는 "대화 시작" 버튼. 그 캐릭터의 채팅방으로 보낸다.

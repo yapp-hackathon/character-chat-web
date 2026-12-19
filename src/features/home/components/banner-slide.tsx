@@ -1,57 +1,63 @@
-import { Flame, Gift, KeyRound } from 'lucide-react'
+import { ChevronRight, Flame, KeyRound, Sparkles } from 'lucide-react'
 import { Link } from 'react-router'
 
+import { GiftIcon } from '@/components/ui'
 import { characterDetailPath } from '@/constants/routes'
 import { isCharacterOpen } from '@/data/character-availability'
 import { getCharacter } from '@/data/characters'
 import type { Banner, BannerKind } from '@/types/banner'
 
-const kindIcons = { event: Gift, character: Flame, goods: KeyRound } satisfies Record<BannerKind, unknown>
+import { BannerArt } from './banner-art'
 
-const card = 'flex h-40 items-center gap-4 rounded-3xl bg-raised p-5'
+/** 종류마다 카드 왼쪽 위에서 번지는 색. 토큰 색만 쓰고, 오른쪽 아래로 갈수록 올라온 면(raised)으로 풀린다. */
+const tones = {
+  event: 'from-accent/70',
+  character: 'from-accent-ink/20',
+  goods: 'from-accent/40',
+} satisfies Record<BannerKind, string>
+
+const card = 'flex h-42 items-center gap-3 overflow-hidden rounded-3xl bg-raised bg-linear-to-br to-raised to-65% p-5'
 
 /**
- * 배너의 한 장: 말머리 · 제목 · 설명, 오른쪽에 그림 자리.
- * 갈 곳(to)이 적힌 배너는 그곳으로, 열려 있는 캐릭터의 배너는 상세로 간다. 그 밖의 배너(오픈 예정 캐릭터 · 갈 화면이 없는 소식)는 누를 수 없다.
+ * 배너의 한 장: 색이 깔린 카드에 말머리 칩 · 제목 · 설명, 오른쪽에 그림(BannerArt).
+ * 갈 곳(to)이 적힌 배너는 그곳으로, 열려 있는 캐릭터의 배너는 상세로 가고 아래에 안내(cta)가 붙는다.
+ * 그 밖의 배너(오픈 예정 캐릭터 · 갈 화면이 없는 소식)는 누를 수 없고, 오픈 예정 캐릭터는 색 없이 흐리게 둔다.
  */
 export function BannerSlide({ banner }: { readonly banner: Banner }) {
-  const Icon = kindIcons[banner.kind]
   const character = banner.characterId ? getCharacter(banner.characterId) : undefined
-  const to = banner.to ?? (character && isCharacterOpen(character.id) ? characterDetailPath(character.id) : undefined)
+  const closed = !!character && !isCharacterOpen(character.id)
+  const to = banner.to ?? (character && !closed ? characterDetailPath(character.id) : undefined)
+  const LabelIcon = banner.kind === 'goods' ? KeyRound : closed ? Sparkles : Flame
+  const className = `${card} ${closed ? 'from-raised' : tones[banner.kind]}`
 
   const content = (
     <>
       <div className="flex h-full min-w-0 flex-1 flex-col">
-        <p className="flex items-center gap-1 text-xs font-semibold text-accent-ink">
-          <Icon aria-hidden className="size-3.5" />
+        <p className="flex w-fit items-center gap-1 rounded-full bg-surface/60 px-2 py-0.5 text-xs font-semibold text-accent-ink">
+          {banner.kind === 'event' ? <GiftIcon className="size-3.5" /> : <LabelIcon aria-hidden className="size-3.5" />}
           {banner.label}
         </p>
         <p className="mt-2 line-clamp-2 text-lg leading-snug font-bold">{banner.title}</p>
-        <p className="mt-auto truncate text-sm text-ink-muted">{banner.description}</p>
+        <p className="mt-1 truncate text-sm text-ink-muted">{banner.description}</p>
+        {to && banner.cta && (
+          <p className="mt-auto flex items-center gap-0.5 text-xs font-bold text-accent-ink">
+            {banner.cta}
+            <ChevronRight aria-hidden className="size-3.5" />
+          </p>
+        )}
       </div>
-      {/* 그림 자리. 캐릭터 배너는 사진(없으면 이니셜), 그 밖에는 종류 아이콘을 둔다. */}
-      <span
-        aria-hidden
-        className="flex size-24 shrink-0 items-center justify-center overflow-hidden rounded-full bg-surface text-3xl font-bold text-accent-ink"
-      >
-        {character?.imageUrl && <img src={character.imageUrl} alt="" className="size-full object-cover" />}
-        {character && !character.imageUrl && character.name.slice(0, 1)}
-        {!character && <Icon className="size-10" />}
-      </span>
+      <BannerArt kind={banner.kind} character={character} dimmed={closed} />
     </>
   )
 
   return (
     <li className="w-full shrink-0 snap-center px-5">
       {to ? (
-        <Link
-          to={to}
-          className={`${card} outline-none focus-visible:ring-2 focus-visible:ring-accent-ink focus-visible:ring-inset`}
-        >
+        <Link to={to} className={`${className} outline-none focus-visible:ring-2 focus-visible:ring-accent-ink focus-visible:ring-inset`}>
           {content}
         </Link>
       ) : (
-        <div className={card}>{content}</div>
+        <div className={className}>{content}</div>
       )}
     </li>
   )
