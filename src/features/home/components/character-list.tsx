@@ -30,7 +30,7 @@ export function CharacterList({ characters, loading }: CharacterListProps) {
   }
 
   if (characters.length === 0) {
-    return <p className="py-16 text-center text-ink-muted">이 카테고리에는 아직 캐릭터가 없어요.</p>
+    return <p className="py-16 text-center text-ink-muted">조건에 맞는 캐릭터가 아직 없어요.</p>
   }
 
   return (
