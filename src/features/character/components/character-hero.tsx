@@ -9,6 +9,8 @@ type CharacterHeroProps = {
   readonly character: Character
   /** 있으면 사진 위에 좋아요 버튼을 둔다. */
   readonly likeCount?: number
+  /** true 가 되면 사진으로 천천히 다가간다(채팅방 진입 연출). */
+  readonly zooming?: boolean
 }
 
 /**
@@ -16,15 +18,16 @@ type CharacterHeroProps = {
  * 정사각형으로 둔다. 더 길면 첫 화면에서 이름과 태그가 "대화 시작" 버튼 뒤로 밀린다.
  * 사진(imageUrl)이 아직 없는 캐릭터는 같은 자리에 이니셜을 둔다. 좋아요는 저장하지 않고 화면에서만 켜고 끈다.
  */
-export function CharacterHero({ character, likeCount }: CharacterHeroProps) {
+export function CharacterHero({ character, likeCount, zooming = false }: CharacterHeroProps) {
   const [liked, setLiked] = useState(false)
+  const zoom = `transition-transform duration-500 ease-in motion-reduce:transition-none ${zooming ? 'scale-125' : ''}`
 
   return (
     <div className="relative -mx-5 aspect-square overflow-hidden bg-raised">
       {character.imageUrl ? (
-        <img src={character.imageUrl} alt="" className="size-full object-cover" />
+        <img src={character.imageUrl} alt="" className={`size-full object-cover ${zoom}`} />
       ) : (
-        <span aria-hidden className="flex size-full items-center justify-center text-8xl font-bold text-accent-ink">
+        <span aria-hidden className={`flex size-full items-center justify-center text-8xl font-bold text-accent-ink ${zoom}`}>
           {character.name.slice(0, 1)}
         </span>
       )}

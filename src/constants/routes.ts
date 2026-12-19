@@ -11,3 +11,7 @@ export function chatRoomPath(roomId: string) {
 export function photoBoothPath(roomId: string) {
   return `/chat/${roomId}/photo-booth`
 }
+
+export function webtoonPath(webtoonId: string) {
+  return `/webtoon/${webtoonId}`
+}
