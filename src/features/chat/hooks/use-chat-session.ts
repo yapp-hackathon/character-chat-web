@@ -3,14 +3,14 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import type { CharacterExpression, ChatMessage, ChatRoom, ChatScenario, ChatSession } from '@/types/chat'
 import { isChatTurn, recentMessageCount, type ChatFailure, type ChatTurn, type LiveMessage } from '@/types/chat-api'
 
-import { advanceChatSession, createChatSession, personalizeChatText, readChatSession, saveChatSession } from '@/features/chat/chat-session'
+import { advanceChatSession, createChatSession, isLiveMessage, personalizeChatText, readChatSession, saveChatSession } from '@/features/chat/chat-session'
 
 const expressions: Record<ChatTurn['mood'], CharacterExpression> = {
   neutral: 'smile', warm: 'beaming', playful: 'wink', flustered: 'surprised', guarded: 'pout',
 }
 
 function recentHistory(messages: readonly ChatMessage[]): LiveMessage[] {
-  return messages.filter(message => message.id.startsWith('live-')).slice(-recentMessageCount).map(message => ({
+  return messages.filter(isLiveMessage).slice(-recentMessageCount).map(message => ({
     role: message.role === 'user' ? 'user' : 'assistant', content: message.content,
   }))
 }
@@ -28,8 +28,8 @@ export function useChatSession(room: ChatRoom, scenario: ChatScenario) {
 
   const setSession = useCallback((next: ChatSession) => {
     updateSession(next)
-    setSaveFailed(!saveChatSession(room.id, next, scenario.storageVersion))
-  }, [room.id, scenario.storageVersion])
+    setSaveFailed(!saveChatSession(room.id, next, scenario))
+  }, [room.id, scenario])
 
   useEffect(() => {
     if (!typing) return

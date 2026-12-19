@@ -33,6 +33,10 @@ function isMessage(value: unknown): value is ChatMessage {
     && (item.expression === undefined || normalizeCharacterExpression(item.expression) !== undefined)
 }
 
+export function isLiveMessage(message: ChatMessage) {
+  return message.id.startsWith('live-')
+}
+
 function applyScenarioExpression(message: ChatMessage, scenario: ChatScenario): ChatMessage {
   if (message.role !== 'character') return message
   const match = /^reply-(\d+)-(\d+)$/.exec(message.id)
@@ -44,23 +48,31 @@ export function readChatSession(room: ChatRoom, scenario: ChatScenario): ChatSes
   try {
     const stored = JSON.parse(localStorage.getItem(chatStorageKey(room.id, scenario.storageVersion)) ?? 'null')
     if (stored && Number.isInteger(stored.turn) && stored.turn >= 0 && stored.turn <= scenario.replies.length
-      && Array.isArray(stored.messages) && stored.messages.length >= 2 && stored.messages.every(isMessage)
+      && Array.isArray(stored.messages) && (scenario.prefilled || stored.messages.length >= 2) && stored.messages.every(isMessage)
       && (stored.pendingText === undefined || typeof stored.pendingText === 'string')
       && (stored.strikeCount === undefined || Number.isSafeInteger(stored.strikeCount) && stored.strikeCount >= 0)
       && (stored.affinity === undefined || Number.isInteger(stored.affinity) && stored.affinity >= 0 && stored.affinity <= 100)
       && (stored.updatedAt === undefined || Number.isSafeInteger(stored.updatedAt))
-      && Array.isArray(stored.queue) && stored.queue.every(isMessage)) return {
+      && Array.isArray(stored.queue) && stored.queue.every(isMessage)) {
+      if (scenario.prefilled) {
+        // 이전 버전이 인사말만 저장했더라도 대본을 온전히 복원하고 실제 대화만 뒤에 붙인다.
+        const preset = createChatSession(room, scenario)
+        return { ...stored, ...preset, messages: [...preset.messages, ...stored.messages.filter(isLiveMessage)] }
+      }
+      return {
         ...stored,
         messages: stored.messages.map((message: ChatMessage) => applyScenarioExpression(message, scenario)),
         queue: stored.queue.map((message: ChatMessage) => applyScenarioExpression(message, scenario)),
       }
+    }
   } catch { /* 저장소가 없거나 데이터가 손상되면 첫 장면으로 시작한다. */ }
   return createChatSession(room, scenario)
 }
 
-export function saveChatSession(roomId: string, session: ChatSession, version?: string): boolean {
+export function saveChatSession(roomId: string, session: ChatSession, scenario: ChatScenario): boolean {
   try {
-    localStorage.setItem(chatStorageKey(roomId, version), JSON.stringify(session))
+    const stored = scenario.prefilled ? { ...session, messages: session.messages.filter(isLiveMessage) } : session
+    localStorage.setItem(chatStorageKey(roomId, scenario.storageVersion), JSON.stringify(stored))
     return true
   } catch {
     return false
