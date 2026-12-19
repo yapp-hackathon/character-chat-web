@@ -4,6 +4,7 @@ import { Link } from 'react-router'
 import { ComingSoon } from '@/components/ui'
 import { chatRoomPath } from '@/constants/routes'
 import { getChatRoomForCharacter } from '@/data/chat-rooms'
+import { useIsLoggedIn } from '@/stores/auth'
 
 const button = 'flex h-13 w-full items-center justify-center gap-2 rounded-2xl font-semibold'
 
@@ -20,6 +21,7 @@ type StartChatBarProps = {
 
 export function StartChatBar({ characterId, onStart }: StartChatBarProps) {
   const room = getChatRoomForCharacter(characterId)
+  const isLoggedIn = useIsLoggedIn()
 
   return (
     <div className="absolute inset-x-0 bottom-0 z-20 bg-surface/80 px-5 pt-3 pb-[calc(env(safe-area-inset-bottom)+16px)] backdrop-blur">
@@ -27,15 +29,15 @@ export function StartChatBar({ characterId, onStart }: StartChatBarProps) {
         <Link
           to={chatRoomPath(room.id)}
           onClick={event => {
-            // 새 탭으로 열기(보조 키 · 가운데 버튼)는 브라우저에 맡긴다.
-            if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return
+            // 로그인 전에는 진입 연출 없이 해당 주소의 로그인 안내로 이동한다.
+            if (!isLoggedIn || event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return
             event.preventDefault()
             onStart(chatRoomPath(room.id))
           }}
           className={`${button} bg-accent text-on-accent outline-none focus-visible:ring-2 focus-visible:ring-accent-ink`}
         >
           <MessageCircle aria-hidden className="size-5" />
-          대화 시작
+          {isLoggedIn ? '대화 시작' : '로그인하고 대화 시작'}
         </Link>
       ) : (
         <button type="button" disabled className={`${button} bg-raised text-ink-muted`}>

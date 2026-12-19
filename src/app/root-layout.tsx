@@ -1,12 +1,12 @@
-import { Outlet } from 'react-router'
-
 import { WebviewFrame } from '@/components/layout/webview-frame'
 import { Toaster } from '@/components/ui'
+
+import { ChatGuard } from './chat-guard'
 
 export function RootLayout() {
   return (
     <WebviewFrame>
-      <Outlet />
+      <ChatGuard />
       <Toaster />
     </WebviewFrame>
   )

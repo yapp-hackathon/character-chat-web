@@ -18,7 +18,11 @@ function subscribe(listener: () => void) {
 }
 
 function charged() {
-  return Number(localStorage.getItem(KEY)) || 0
+  try {
+    return Number(localStorage.getItem(KEY)) || 0
+  } catch {
+    return 0
+  }
 }
 
 export function useCredits() {
