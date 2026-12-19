@@ -47,7 +47,7 @@ export function CameraPreview({ character, onComplete, footerTarget }: CameraPre
         {ready && !capture.capturing && <Button variant="accent" onClick={capture.start}><Camera aria-hidden className="mr-2 size-4" />{capture.photos.length ? '다시 촬영' : '네컷 촬영'}</Button>}
         {capture.capturing && <Button variant="accent" onClick={capture.cancel}>촬영 취소</Button>}
       </div>, footerTarget)}
-      <p className="mt-3 text-xs leading-5 text-ink-muted">{ready ? '촬영 버튼을 누르면 3초마다 한 장씩, 총 네 장을 찍어요.' : '권한이 허용되어 있으면 카메라가 자동으로 연결돼요.'}</p>
+      <p className="mt-3 text-xs leading-5 text-ink-muted">{ready ? '촬영 버튼을 누르면 3초마다 한 장씩, 총 네 장을 찍어요.' : '카메라 권한 요청이 나타나면 허용해 주세요.'}</p>
       {capture.error && <p role="alert" className="mt-3 text-sm text-ink-muted">{capture.error}</p>}
       <CapturedPhotos photos={capture.photos} />
       {ready && frame.isPlaceholder && <p className="mt-2 text-xs text-ink-muted">현재는 공통 임시 캐릭터 프레임이에요.</p>}
