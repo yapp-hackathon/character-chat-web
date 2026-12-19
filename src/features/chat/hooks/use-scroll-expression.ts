@@ -48,7 +48,13 @@ export function useScrollExpression(messages: readonly ChatMessage[], waiting: b
     }
     schedule.current = requestUpdate
     viewport.addEventListener('scroll', onScroll, { passive: true })
-    const observer = new ResizeObserver(requestUpdate)
+    let height = viewport.clientHeight
+    const observer = new ResizeObserver(() => {
+      // 입력창이 여러 줄로 늘거나 키보드가 열릴 때에도 마지막 대사가 가려지지 않게 한다.
+      if (height !== viewport.clientHeight && follow.current) viewport.scrollTop = viewport.scrollHeight
+      height = viewport.clientHeight
+      requestUpdate()
+    })
     observer.observe(list)
     observer.observe(viewport)
     return () => {

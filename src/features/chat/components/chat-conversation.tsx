@@ -49,7 +49,7 @@ export function ChatConversation({ room, character, scenario }: ChatConversation
         </>
       }
       footer={
-        <ChatComposer key={composerKey} onSend={send} streaming={streaming} finished={finished} plugins={
+        <ChatComposer key={composerKey} placeholder={`${character.name}에게 메시지 보내기`} onSend={send} streaming={streaming} finished={finished} plugins={
           <>
             <CreateWebtoonButton roomId={room.id} characterId={character.id} title={scenario.worldTitle} messages={session.messages} streaming={streaming} />
             <PhotoBoothLink roomId={room.id} />
