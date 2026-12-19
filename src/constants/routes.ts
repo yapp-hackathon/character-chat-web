@@ -15,3 +15,6 @@ export function photoBoothPath(roomId: string) {
 export function webtoonPath(webtoonId: string) {
   return `/webtoon/${webtoonId}`
 }
+
+/** 크레딧 충전 화면. */
+export const chargePath = '/my/charge'

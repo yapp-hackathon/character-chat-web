@@ -1,20 +1,25 @@
-/** 보유 크레딧. 아이콘은 반짝임이 새겨진 에메랄드 동전(직접 그린 것). */
+import { Plus } from 'lucide-react'
+import { Link } from 'react-router'
+
+import { chargePath } from '@/constants/routes'
+
+import { CreditIcon } from './credit-icon'
+
+/** 보유 크레딧. 누르면 충전 화면으로 간다. */
 export function CreditBadge({ credits }: { readonly credits: number }) {
   const amount = credits.toLocaleString('ko-KR')
 
   return (
-    <span
-      aria-label={`크레딧 ${amount}`}
-      className="flex items-center gap-1.5 rounded-full bg-raised py-1.5 pr-3 pl-1.5 text-sm font-semibold"
+    <Link
+      to={chargePath}
+      aria-label={`크레딧 ${amount}, 충전하기`}
+      className="flex items-center gap-1.5 rounded-full bg-raised px-2 py-1.5 text-sm font-semibold outline-none focus-visible:ring-2 focus-visible:ring-accent-ink active:opacity-80"
     >
-      <svg aria-hidden viewBox="0 0 24 24" className="size-6">
-        <circle cx="12" cy="12" r="10.25" className="fill-accent stroke-accent-ink" strokeWidth="1.5" />
-        <path
-          d="M12 6.2c.7 3.3 1.7 4.9 5.8 5.8-4.1.9-5.1 2.5-5.8 5.8-.7-3.3-1.7-4.9-5.8-5.8 4.1-.9 5.1-2.5 5.8-5.8Z"
-          className="fill-on-accent"
-        />
-      </svg>
-      <span aria-hidden>{amount}</span>
-    </span>
+      <CreditIcon />
+      <span aria-hidden className="tracking-tight">
+        {amount}
+      </span>
+      <Plus aria-hidden className="size-4 text-ink-muted" />
+    </Link>
   )
 }

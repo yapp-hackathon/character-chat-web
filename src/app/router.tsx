@@ -1,11 +1,13 @@
 import type { ReactNode } from 'react'
 import { createBrowserRouter, Navigate } from 'react-router'
 
+import { chargePath } from '@/constants/routes'
 import { tabRoutes, type TabName } from '@/constants/tab-routes'
 import { CharacterDetailScreen } from '@/features/character/character-detail-screen'
 import { ChatListScreen } from '@/features/chat/chat-list-screen'
 import { ChatRoomScreen } from '@/features/chat/chat-room-screen'
 import { HomeScreen } from '@/features/home/home-screen'
+import { ChargeScreen } from '@/features/my/charge-screen'
 import { MyScreen } from '@/features/my/my-screen'
 import { OnboardingScreen } from '@/features/onboarding/onboarding-screen'
 import { PhotoBoothScreen } from '@/features/photo-booth/photo-booth-screen'
@@ -36,6 +38,7 @@ export const router = createBrowserRouter([
       { path: '/chat/:roomId/photo-booth', element: <PhotoBoothScreen /> },
       { path: '/webtoon/:webtoonId', element: <WebtoonScreen /> },
       { path: '/onboarding', element: <OnboardingScreen /> },
+      { path: chargePath, element: <ChargeScreen /> },
       { path: '*', element: <Navigate to="/" replace /> },
     ],
   },
