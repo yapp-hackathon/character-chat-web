@@ -25,7 +25,7 @@ export function CharacterHero({ character, likeCount, zooming = false }: Charact
   return (
     <div className="relative -mx-5 aspect-square overflow-hidden bg-raised">
       {character.imageUrl ? (
-        <img src={character.imageUrl} alt="" className={`size-full object-cover ${zoom}`} />
+        <img src={character.imageUrl} fetchPriority="high" alt={character.name} className={`size-full object-cover ${zoom}`} />
       ) : (
         <span aria-hidden className={`flex size-full items-center justify-center text-8xl font-bold text-accent-ink ${zoom}`}>
           {character.name.slice(0, 1)}

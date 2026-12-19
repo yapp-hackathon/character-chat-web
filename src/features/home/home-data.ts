@@ -1,15 +1,9 @@
-import lunaThumbnailUrl from '@/assets/thumbnails/luna.webp'
 import { isCharacterOpen } from '@/data/character-availability'
 import { getCharacterTraits } from '@/data/character-traits'
-import { characters as profiles } from '@/data/characters'
+import { characters } from '@/data/characters'
 import { genres, getKeywordLabels } from '@/data/keywords'
 import type { Character } from '@/types/character'
 import type { OnboardingProfile } from '@/types/onboarding'
-
-// 홈 카드와 첫 화면의 이미지 미리 불러오기에만 시즌 썸네일을 쓴다.
-const characters = profiles.map(character =>
-  character.id === 'luna' ? { ...character, imageUrl: lunaThumbnailUrl } : character,
-)
 
 /** 홈 목록을 거르는 조건. 주소(?recommend= · ?category=)에 두어, 상세에서 뒤로 와도 그대로 남는다. */
 export type HomeFilter = {

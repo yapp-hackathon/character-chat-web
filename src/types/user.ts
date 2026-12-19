@@ -6,7 +6,4 @@ export type User = {
   readonly bio: string
   readonly joinedAt: string
   readonly credits: number
-  readonly chatCharacterCount: number
-  readonly messageCount: number
-  readonly daysTogether: number
 }

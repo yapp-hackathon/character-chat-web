@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Archive, ArrowLeft, Heart, RotateCcw } from 'lucide-react'
+import { Archive, ArrowLeft, RotateCcw } from 'lucide-react'
 import { Link } from 'react-router'
 
 import appIcon from '@/assets/app-icon.webp'
@@ -28,20 +28,19 @@ export function ChatConversation({ room, character, scenario }: ChatConversation
   const [confirmRestart, setConfirmRestart] = useState(false)
   const [composerKey, setComposerKey] = useState(0)
   const listRef = useScrollExpression(messages, waiting)
-  const affinity = session.affinity ?? 50
 
   return (
     <Screen
       title={character.name}
       action={
-        <>
-          <span aria-label={`호감도 ${affinity}점`} role="meter" aria-valuenow={affinity} className="flex items-center gap-1 pr-2 text-xs font-semibold tabular-nums text-accent-ink">
-            <Heart aria-hidden className="size-3.5 fill-current" />{affinity}
-          </span>
-          <Link to={chatArchivePath(room.id)} aria-label="대화방 보관함" className="flex items-center gap-1.5 rounded-full p-2 text-sm text-ink focus-visible:outline-2 focus-visible:outline-accent-ink">
-            <Archive aria-hidden className="size-5" /><span className="max-[380px]:hidden">보관함</span>
-          </Link>
-        </>
+        <Link
+          to={chatArchivePath(room.id)}
+          aria-label="대화방 보관함"
+          title="보관함"
+          className="grid size-11 place-items-center rounded-full text-ink hover:bg-raised focus-visible:outline-2 focus-visible:outline-accent-ink"
+        >
+          <Archive aria-hidden className="size-5" />
+        </Link>
       }
       headerLeading={
         <>
