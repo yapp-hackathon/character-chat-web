@@ -1,3 +1,4 @@
+import lunaThumbnailUrl from '@/assets/thumbnails/luna.webp'
 import type { Character } from '@/types/character'
 
 /**
@@ -12,7 +13,7 @@ function getPhotoUrl(characterId: string) {
 }
 
 const profiles: readonly Character[] = [
-  { id: 'luna', name: '루나', tagline: '밤하늘만 보면 말이 많아지는 천문학자', imageUrl: '/characters/luna.png' },
+  { id: 'luna', name: '루나', tagline: '밤하늘만 보면 말이 많아지는 천문학자', imageUrl: lunaThumbnailUrl },
   { id: 'kai', name: '카이', tagline: '무뚝뚝하지만 단골은 다 기억하는 바리스타', imageUrl: '/characters/kai.webp' },
   { id: 'momo', name: '모모', tagline: '하루 종일 수다 떨고 싶은 고양이', imageUrl: '/characters/momo.webp' },
   { id: 'sera', name: '세라', tagline: '사소한 단서도 놓치지 않는 탐정', imageUrl: '/characters/sera.webp' },

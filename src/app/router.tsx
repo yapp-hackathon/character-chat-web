@@ -16,7 +16,9 @@ import { OnboardingScreen } from '@/features/onboarding/onboarding-screen'
 import { PhotoBoothScreen } from '@/features/photo-booth/photo-booth-screen'
 import { WebtoonScreen } from '@/features/webtoon/webtoon-screen'
 
+/* 첫 방문은 스플래시에서 바로 홈으로 진입한다. 온보딩을 다시 켤 때 아래 loader도 복구한다.
 import { requireOnboarding } from './onboarding-guard'
+*/
 import { RootLayout } from './root-layout'
 import { TabsLayout } from './tabs-layout'
 
@@ -32,7 +34,9 @@ export const router = createBrowserRouter([
     children: [
       {
         element: <TabsLayout />,
+        /*
         loader: requireOnboarding,
+        */
         children: tabRoutes.map(tab => ({ path: tab.href, element: tabScreens[tab.name] })),
       },
       { path: '/character/:characterId', element: <CharacterDetailScreen /> },

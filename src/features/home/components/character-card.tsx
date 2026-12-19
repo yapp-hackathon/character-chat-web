@@ -1,3 +1,4 @@
+import { memo } from 'react'
 import { Link } from 'react-router'
 
 import { ComingSoon } from '@/components/ui'
@@ -9,7 +10,7 @@ import { getCardReaction } from '../card-reaction-data'
 import { getCardTags } from '../home-data'
 
 /** 이름과 대사는 항상 보이고, 카드에 마우스를 올리거나 누르면 사진만 움직인다. */
-export function CharacterCard({ character }: { readonly character: Character }) {
+export const CharacterCard = memo(function CharacterCard({ character, firstRow }: { readonly character: Character; readonly firstRow: boolean }) {
   const reaction = getCardReaction(character.id)
   const tags = getCardTags(character.id)
   const photo = `size-full transition-transform motion-reduce:transition-none ${reaction.motion}`
@@ -19,7 +20,7 @@ export function CharacterCard({ character }: { readonly character: Character }) 
       <Link to={characterDetailPath(character.id)} className="group flex h-full flex-col gap-2 outline-none">
         <div className="relative aspect-4/5 overflow-hidden rounded-2xl bg-raised ring-accent-ink group-focus-visible:ring-2">
           {character.imageUrl ? (
-            <img src={character.imageUrl} alt="" className={`object-cover ${photo}`} />
+            <img src={character.imageUrl} loading={firstRow ? 'eager' : 'lazy'} decoding="async" alt="" className={`object-cover ${photo}`} />
           ) : (
             <span aria-hidden className={`flex items-center justify-center pb-10 text-5xl font-bold text-accent-ink ${photo}`}>
               {character.name.slice(0, 1)}
@@ -49,4 +50,4 @@ export function CharacterCard({ character }: { readonly character: Character }) 
       </Link>
     </li>
   )
-}
+})

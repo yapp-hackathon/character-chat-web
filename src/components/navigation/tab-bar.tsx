@@ -7,6 +7,7 @@ import { Avatar } from '@/components/ui'
 import { getActiveTab, tabRoutes, type TabName } from '@/constants/tab-routes'
 import { me } from '@/data/me'
 import { useIsLoggedIn } from '@/stores/auth'
+import { useHasUnreadChat } from '@/stores/chat-inbox'
 
 import { TabButton } from './tab-button'
 
@@ -25,6 +26,7 @@ const tabIcons: Record<TabName, LucideIcon> = {
 export function TabBar() {
   const active = getActiveTab(useLocation().pathname)
   const isLoggedIn = useIsLoggedIn()
+  const hasUnread = useHasUnreadChat()
   // 누른 채 끌어 렌즈가 올라가 있는 탭. 렌즈는 손을 떼기 전까지 선택을 바꾸지 않으므로 음영만 먼저 따라간다.
   const [held, setHeld] = useState<TabName | null>(null)
   // shortcut: 탭 폭이 같아서 x 를 등분해 찾는다(렌즈의 최근접 계산과 1~2px 차이), 탭 폭이 달라지면 각 탭의 rect 로 바꾼다.
@@ -54,10 +56,11 @@ export function TabBar() {
           const selected = tab.name === active
           const lit = held ? tab.name === held : selected
           const Icon = tabIcons[tab.name]
+          const unread = tab.name === 'chat' && isLoggedIn && hasUnread
           return (
-            <TabButton key={tab.name} href={tab.href} label={tab.label} selected={selected} lit={lit}>
+            <TabButton key={tab.name} href={tab.href} label={unread ? '채팅, 읽지 않은 메시지 있음' : tab.label} selected={selected} lit={lit}>
               {tab.name === 'my' && isLoggedIn ? (
-                <Avatar name={me.nickname} size="sm" />
+                <Avatar name={me.nickname} imageUrl={me.imageUrl} size="sm" />
               ) : (
                 // 채움은 fill 속성이 아니라 클래스로 준다: 렌즈는 svg 를 class 없이 복제해 캐시하므로 렌즈 안 그림은 늘 외곽선이라
                 // 옛 채움이 남지 않고, 요소를 갈아 끼우지 않으니 음영이 옮겨 갈 때 채움도 같이 차오르고 빠진다.
@@ -66,6 +69,7 @@ export function TabBar() {
                   className={`fill-current transition-[fill-opacity] duration-200 ease-out motion-reduce:transition-none ${lit ? '' : '[fill-opacity:0]'}`}
                 />
               )}
+              {unread && <span aria-hidden className="absolute -top-0.5 -right-0.5 size-2.5 rounded-full bg-accent ring-2 ring-surface" />}
             </TabButton>
           )
         })}

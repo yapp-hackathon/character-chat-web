@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-import { getPhotoBoothFrames } from '@/features/photo-booth/photo-booth-data'
+import { getPhotoBoothFrames } from '@/data/photo-booth-frames'
 
 export function useFramePreload(characterId: string) {
   const [state, setState] = useState<{ readonly characterId: string; readonly error: boolean } | null>(null)

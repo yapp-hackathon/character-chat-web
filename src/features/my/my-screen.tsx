@@ -11,13 +11,7 @@ import { ProfileSummary } from './components/profile-summary'
 export function MyScreen() {
   const isLoggedIn = useIsLoggedIn()
 
-  if (!isLoggedIn) {
-    return (
-      <Screen title="내정보">
-        <LoginPrompt />
-      </Screen>
-    )
-  }
+  if (!isLoggedIn) return <LoginPrompt />
 
   return (
     <Screen title="내정보" action={<CreditBadge />}>

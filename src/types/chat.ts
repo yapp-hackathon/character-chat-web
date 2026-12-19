@@ -3,7 +3,6 @@ export type ChatRoom = {
   readonly characterId: string
   readonly lastMessage: string
   readonly updatedAt: string
-  readonly unreadCount: number
 }
 
 export type ChatMessage = {
@@ -32,10 +31,15 @@ export type ChatScenario = {
   readonly greetingExpression?: CharacterExpression
   readonly suggestedReplies?: readonly string[]
   readonly storageVersion?: string
+  readonly prefilled?: boolean
 }
 
 export type ChatSession = {
   readonly messages: readonly ChatMessage[]
   readonly turn: number
   readonly queue: readonly ChatMessage[]
+  readonly pendingText?: string
+  readonly strikeCount?: number
+  readonly affinity?: number
+  readonly updatedAt?: number
 }

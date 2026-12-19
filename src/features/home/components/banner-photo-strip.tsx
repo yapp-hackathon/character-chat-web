@@ -7,7 +7,7 @@ import photoStripUrl from '@/assets/banners/photo-strip.webp'
 export function BannerPhotoStrip() {
   return (
     <span aria-hidden className="relative size-full overflow-hidden rounded-2xl bg-surface/40">
-      <img src={photoStripUrl} alt="" className="absolute -top-4 left-[46%] w-[110%] max-w-none -translate-x-1/2" />
+      <img src={photoStripUrl} loading="lazy" fetchPriority="low" alt="" className="absolute -top-4 left-[46%] w-[110%] max-w-none -translate-x-1/2" />
     </span>
   )
 }

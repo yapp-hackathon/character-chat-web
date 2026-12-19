@@ -47,7 +47,7 @@ function countMatches(ids: readonly string[], pickedIds: readonly string[]) {
 
 /**
  * 온보딩 결과에 맞는 캐릭터.
- * 1) 고른 상대 성별로 거른다('any' · 건너뜀이면 전부, 성별이 없는 캐릭터는 항상 남는다).
+ * 1) 고른 상대 성별과 일치하는 캐릭터만 남긴다('any' · 건너뜀이면 전부).
  * 2) 고른 장르 · 성격과 겹치는 캐릭터만 남기고, 많이 겹치는 순으로 놓는다.
  * 키워드를 고르지 않았거나 겹치는 캐릭터가 하나도 없으면 1)의 결과를 그대로 보여 준다.
  */
@@ -55,10 +55,7 @@ function getRecommendedCharacters(profile: OnboardingProfile | null): readonly C
   if (!profile) return characters
 
   const preference = profile.preference ?? 'any'
-  const candidates = characters.filter(character => {
-    const gender = getCharacterTraits(character.id)?.gender ?? 'none'
-    return preference === 'any' || gender === 'none' || gender === preference
-  })
+  const candidates = characters.filter(character => preference === 'any' || getCharacterTraits(character.id)?.gender === preference)
   if (profile.genreIds.length + profile.tagIds.length === 0) return candidates
 
   const matched = candidates
@@ -73,18 +70,16 @@ function getRecommendedCharacters(profile: OnboardingProfile | null): readonly C
   return matched.length > 0 ? matched.map(item => item.character) : candidates
 }
 
-/**
- * 필터에 맞는 캐릭터.
- * 추천이 켜져 있으면 취향에 맞춘 목록에서, 꺼져 있으면 전체에서 시작해,
- * 카테고리를 골랐으면 그중 하나라도 가진 캐릭터만 남긴다(여러 개는 "또는"으로 묶인다).
- * 지금 대화할 수 있는 캐릭터는 취향과 맞지 않아도 추천에 넣고 맨 앞에 놓는다. 열린 캐릭터가 적은 동안 홈에서 대화할 상대가 사라지지 않게 하려는 것이다.
- */
-export function getHomeCharacters(filter: HomeFilter, profile: OnboardingProfile | null): readonly Character[] {
-  const open = characters.filter(character => isCharacterOpen(character.id))
-  const rest = (filter.recommended ? getRecommendedCharacters(profile) : characters).filter(character => !isCharacterOpen(character.id))
-  const base = [...open, ...rest]
-  if (filter.genreIds.length === 0) return base
-  return base.filter(character =>
-    getCharacterTraits(character.id)?.genreIds.some(genreId => filter.genreIds.includes(genreId)),
+/** 취향을 통과한 목록 안에서만 대화 가능한 캐릭터를 앞에 놓는다. 장르를 바꿔도 순위는 같다. */
+export function getHomeCharacters(profile: OnboardingProfile | null): readonly Character[] {
+  const base = getRecommendedCharacters(profile)
+  return [...base].sort((a, b) => Number(isCharacterOpen(b.id)) - Number(isCharacterOpen(a.id)))
+}
+
+/** 추천 순서를 유지하면서 선택한 장르 중 하나라도 해당하는 캐릭터만 남긴다. */
+export function filterByGenre(ranked: readonly Character[], genreIds: readonly string[]): readonly Character[] {
+  if (genreIds.length === 0) return ranked
+  return ranked.filter(character =>
+    getCharacterTraits(character.id)?.genreIds.some(genreId => genreIds.includes(genreId)),
   )
 }

@@ -10,9 +10,9 @@ import { StageCharacter } from './stage-character'
  */
 export function WebviewFrame({ children }: { readonly children: ReactNode }) {
   return (
-    <div className="grid h-dvh grid-rows-1 xl:grid-cols-[minmax(0,4fr)_460px_minmax(0,6fr)]">
+    <div className="webview-grid">
       <StageBrand />
-      <div className="relative isolate mx-auto h-full w-full max-w-[460px] overflow-hidden bg-surface">{children}</div>
+      <div className="webview-panel relative isolate bg-surface">{children}</div>
       <StageCharacter />
     </div>
   )

@@ -1,9 +1,22 @@
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vite'
+import { defineConfig, loadEnv, type PreviewServer, type ViteDevServer } from 'vite'
 
-// https://vite.dev/config/
+import { handleChat } from './api/chat.ts'
+
+function installChat(server: ViteDevServer | PreviewServer) {
+  const env = loadEnv(server.config.mode, server.config.envDir, 'OPENAI_')
+  server.middlewares.use((req, res, next) => {
+    if (req.url?.split('?')[0] !== '/api/chat') return next()
+    void handleChat(req, res, env)
+  })
+}
+
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [
+    react(),
+    tailwindcss(),
+    { name: 'luna-chat', configureServer: installChat, configurePreviewServer: installChat },
+  ],
   resolve: { alias: { '@': '/src' } },
 })
