@@ -8,10 +8,15 @@ const sizes = {
 type AvatarProps = {
   readonly name: string
   readonly size?: keyof typeof sizes
+  readonly imageUrl?: string
 }
 
 /** 이미지가 들어오기 전까지 쓰는 이니셜 아바타. */
-export function Avatar({ name, size = 'md' }: AvatarProps) {
+export function Avatar({ name, size = 'md', imageUrl }: AvatarProps) {
+  const [failedImage, setFailedImage] = useState<string | undefined>()
+  if (imageUrl && failedImage !== imageUrl) {
+    return <img src={imageUrl} alt="" aria-hidden onError={() => setFailedImage(imageUrl)} className={`shrink-0 rounded-full bg-raised object-cover object-top ${sizes[size]}`} />
+  }
   return (
     <span
       aria-hidden
@@ -21,3 +26,5 @@ export function Avatar({ name, size = 'md' }: AvatarProps) {
     </span>
   )
 }
+import { useState } from 'react'
+

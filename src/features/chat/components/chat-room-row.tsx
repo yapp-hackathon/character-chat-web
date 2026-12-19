@@ -9,7 +9,7 @@ export function ChatRoomRow({ room }: { readonly room: ChatRoom }) {
   return (
     <li>
       <Link to={`/chat/${room.id}`} className="flex items-center gap-3 rounded-xl py-3 focus-visible:outline-2 focus-visible:outline-accent-ink">
-      <Avatar name={character.name} />
+      <Avatar name={character.name} imageUrl={character.imageUrl} />
       <div className="min-w-0 flex-1">
         <p className="font-semibold">{character.name}</p>
         <p className="truncate text-sm text-ink-muted">{room.lastMessage}</p>

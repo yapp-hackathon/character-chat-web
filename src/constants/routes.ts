@@ -18,3 +18,11 @@ export function webtoonPath(webtoonId: string) {
 
 /** 크레딧 충전 화면. */
 export const chargePath = '/my/charge'
+
+export function chatArchivePath(roomId: string) {
+  return `/chat/${roomId}/archive`
+}
+
+export function archivedPhotoPath(roomId: string, photoId: string) {
+  return `${chatArchivePath(roomId)}/photos/${photoId}`
+}

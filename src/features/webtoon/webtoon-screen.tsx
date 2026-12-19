@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from 'react'
 import { ArrowLeft } from 'lucide-react'
-import { Link, useParams } from 'react-router'
+import { Link, useParams, useSearchParams } from 'react-router'
 
 import { Screen } from '@/components/ui'
-import { chatRoomPath } from '@/constants/routes'
+import { chatArchivePath, chatRoomPath } from '@/constants/routes'
 import { getWebtoon } from '@/data/webtoons'
 
 import { WebtoonGeneration } from './components/webtoon-generation'
@@ -11,6 +11,8 @@ import { WebtoonViewer } from './components/webtoon-viewer'
 
 export function WebtoonScreen() {
   const { webtoonId = '' } = useParams()
+  const [params] = useSearchParams()
+  const fromArchive = params.get('from') === 'archive'
   const [now, setNow] = useState(Date.now)
   const webtoon = useMemo(() => getWebtoon(webtoonId), [webtoonId])
   const generating = !!webtoon && now < webtoon.readyAt
@@ -21,10 +23,10 @@ export function WebtoonScreen() {
     return () => window.clearTimeout(timer)
   }, [webtoon, generating])
 
-  const backPath = webtoon ? chatRoomPath(webtoon.roomId) : '/chat'
+  const backPath = webtoon ? fromArchive ? `${chatArchivePath(webtoon.roomId)}?tab=webtoon` : chatRoomPath(webtoon.roomId) : '/chat'
 
   return (
-    <Screen title={generating ? '웹툰 생성 중' : '웹툰'} headerLeading={<Link to={backPath} aria-label="대화방으로 돌아가기" className="rounded-full p-2 focus-visible:outline-2 focus-visible:outline-accent-ink"><ArrowLeft aria-hidden className="size-5" /></Link>}>
+    <Screen title={generating ? '웹툰 생성 중' : '웹툰'} headerLeading={<Link to={backPath} aria-label={fromArchive ? '보관함으로 돌아가기' : '대화방으로 돌아가기'} className="rounded-full p-2 focus-visible:outline-2 focus-visible:outline-accent-ink"><ArrowLeft aria-hidden className="size-5" /></Link>}>
       {!webtoon ? (
         <section className="py-20 text-center">
           <h2 className="text-lg font-semibold">웹툰을 찾을 수 없어요</h2>

@@ -4,6 +4,8 @@ import { createBrowserRouter, Navigate } from 'react-router'
 import { chargePath } from '@/constants/routes'
 import { tabRoutes, type TabName } from '@/constants/tab-routes'
 import { CharacterDetailScreen } from '@/features/character/character-detail-screen'
+import { ArchiveScreen } from '@/features/archive/archive-screen'
+import { ArchivedPhotoScreen } from '@/features/archive/archived-photo-screen'
 import { ChatListScreen } from '@/features/chat/chat-list-screen'
 import { ChatRoomScreen } from '@/features/chat/chat-room-screen'
 import { HomeScreen } from '@/features/home/home-screen'
@@ -35,6 +37,8 @@ export const router = createBrowserRouter([
       { path: '/character/:characterId', element: <CharacterDetailScreen /> },
       // 탭 바가 없는 화면(채팅방 등)은 TabsLayout 밖, 이 자리에 추가한다.
       { path: '/chat/:roomId', element: <ChatRoomScreen /> },
+      { path: '/chat/:roomId/archive', element: <ArchiveScreen /> },
+      { path: '/chat/:roomId/archive/photos/:photoId', element: <ArchivedPhotoScreen /> },
       { path: '/chat/:roomId/photo-booth', element: <PhotoBoothScreen /> },
       { path: '/webtoon/:webtoonId', element: <WebtoonScreen /> },
       { path: '/onboarding', element: <OnboardingScreen /> },
