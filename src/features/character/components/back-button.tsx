@@ -1,7 +1,7 @@
 import { ArrowLeft } from 'lucide-react'
 import { useLocation, useNavigate } from 'react-router'
 
-/** 앞 화면으로 돌아간다. 주소로 바로 들어와 돌아갈 곳이 없으면 홈으로 간다. */
+/** 헤더 왼쪽에 놓는 뒤로 가기. 앞 화면으로 돌아가고, 주소로 바로 들어와 돌아갈 곳이 없으면 홈으로 간다. */
 export function BackButton() {
   const navigate = useNavigate()
   const location = useLocation()
@@ -18,11 +18,11 @@ export function BackButton() {
   return (
     <button
       type="button"
+      aria-label="뒤로"
       onClick={goBack}
-      className="-ml-2 flex h-10 items-center gap-1 rounded-full px-2 text-sm text-ink-muted outline-none focus-visible:ring-2 focus-visible:ring-accent-ink"
+      className="-ml-2 rounded-full p-2 outline-none focus-visible:ring-2 focus-visible:ring-accent-ink"
     >
-      <ArrowLeft aria-hidden className="size-4" />
-      뒤로
+      <ArrowLeft aria-hidden className="size-5" />
     </button>
   )
 }
