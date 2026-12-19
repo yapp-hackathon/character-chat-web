@@ -15,7 +15,7 @@ export function CloseCharacterList() {
           return (
             <li key={characterId} className="w-32 shrink-0">
               {/* 캐릭터 이미지가 생기면 이 타일을 이미지로 바꾼다 */}
-              <div aria-hidden className="flex aspect-square items-center justify-center rounded-2xl bg-raised text-4xl font-bold text-accent-ink">
+              <div aria-hidden className="flex aspect-square items-center justify-center rounded-xl bg-raised text-4xl font-bold text-accent-ink">
                 {character.name.slice(0, 1)}
               </div>
               <p className="mt-2 font-medium">{character.name}</p>
