@@ -7,7 +7,8 @@ export function ChatRoomRow({ room }: { readonly room: ChatRoom }) {
   if (!character) return null
 
   return (
-    <li className="flex items-center gap-3 py-3">
+    <li>
+      <Link to={`/chat/${room.id}`} className="flex items-center gap-3 rounded-xl py-3 focus-visible:outline-2 focus-visible:outline-accent-ink">
       <Avatar name={character.name} />
       <div className="min-w-0 flex-1">
         <p className="font-semibold">{character.name}</p>
@@ -22,6 +23,9 @@ export function ChatRoomRow({ room }: { readonly room: ChatRoom }) {
           </span>
         )}
       </div>
+      </Link>
     </li>
   )
 }
+import { Link } from 'react-router'
+
