@@ -5,19 +5,63 @@
 (`CLAUDE.md` 는 이 파일을 가리키기만 한다. 규칙은 여기에만 적는다.)
 
 스택은 고정이다: Vite 8 · React 19 · TypeScript · Tailwind CSS v4 · React Router 8 · lucide-react ·
-Liquid Glass UI(shadcn 복사본). 패키지 매니저는 **pnpm**.
+Liquid Glass UI(shadcn 복사본). 패키지 매니저는 pnpm 을 권장하지만 강제하지 않고, 도구 버전도 고정하지 않는다.
 
 ## 금지 — 먼저 읽는다
 
 1. **테스트 코드를 쓰지 않는다.** `*.test.*` · `*.spec.*` · `__tests__` · 테스트 러너(vitest·jest·playwright 등) 설치 ·
    스토리북 전부 금지. 요청받지 않은 "검증용" 스크립트도 만들지 않는다.
-2. **검증에 토큰을 쓰지 않는다.** 작업 끝에 `pnpm build` 한 번(타입체크 포함)이 검증의 전부다.
+2. **검증에 토큰을 쓰지 않는다.** 작업 끝에 `pnpm check-all` 한 번(린트 + 타입체크 + 빌드)이 검증의 전부다.
    dev 서버를 띄워 브라우저 자동화·스크린샷으로 확인하는 루프를 돌리지 않는다. 눈으로 보는 확인은 사람이 한다.
 3. **API·서버 상태 계층을 만들지 않는다.** 지금은 API 가 없다. TanStack Query · axios · fetch 래퍼 · 목 서버 ·
    전역 상태 라이브러리를 추가하지 않는다. 데이터는 전부 정적 모듈이다(아래 "정적 데이터").
 4. **의존성을 임의로 추가하지 않는다.** 필요하면 이유와 함께 사람에게 먼저 묻는다.
 5. **`src/components/liquid-glass/` 를 수정하지 않는다.** 원본 그대로 복사한 벤더 코드다(아래 "리퀴드 글래스").
 6. **요청받지 않은 리팩터링·포맷 변경·파일 이동을 하지 않는다.** 남의 작업과 충돌만 만든다.
+7. **`main` 을 건드리지 않는다.** 커밋·푸시·PR·머지 전부 금지다. 작업은 `feature/*` 에서 하고 `develop` 으로 넣는다(아래 "브랜치").
+
+## 브랜치
+
+상시 브랜치는 둘뿐이다. 그 외는 전부 잠깐 쓰고 지우는 `feature/*` 다.
+
+| 브랜치 | 역할 | 누가 넣나 |
+| --- | --- | --- |
+| `main` | 확정본 | 레포 소유자(사람)만 `develop` → `main` 으로 반영한다. 에이전트는 손대지 않는다 |
+| `develop` | 통합 브랜치(GitHub 기본 브랜치) | 각자의 `feature/*` 가 PR 로 들어온다 |
+| `feature/<kebab-case-설명>` | 작업 하나 | 작업자 본인 |
+
+```bash
+git switch develop && git pull
+git switch -c feature/chat-room
+# … 작업 · 커밋 …
+git push -u origin feature/chat-room
+gh pr create --base develop
+```
+
+- PR 의 base 는 **항상 `develop`** 이다. `--base` 를 생략하지 않는다.
+- `feature/*` 는 최신 `develop` 에서 딴다. 뒤처지면 `develop` 을 merge 해서 맞춘다.
+- `main` · `develop` 에 force-push 하지 않는다. `main` · `develop` 외의 상시 브랜치(`release` · `hotfix` 등)를 만들지 않는다.
+- 머지된 `feature/*` 는 지운다.
+
+## 명령어
+
+전부 `package.json` 의 스크립트로만 실행한다(`npx vite` 처럼 스크립트를 건너뛰지 않는다).
+아래는 pnpm 기준이고, 다른 매니저를 쓰면 같은 스크립트 이름으로 돌린다(`npm run dev` · `yarn dev` · `bun run dev`).
+커밋하는 lock 파일은 `pnpm-lock.yaml` 하나다. 다른 매니저의 lock 은 `.gitignore` 에 있고, 의존성을 추가·변경할 때는 pnpm 으로 한다.
+Node 는 Vite 8 이 도는 버전(20.19 이상 또는 22.12 이상)이면 된다.
+
+| 하려는 것 | 명령 |
+| --- | --- |
+| 의존성 설치 | `pnpm install` |
+| 개발 서버 (http://localhost:5173) | `pnpm dev` |
+| 같은 네트워크의 폰에서 접속 | `pnpm dev:host` |
+| 작업 끝 검증 — 린트 + 타입체크 + 빌드 | `pnpm check-all` |
+| 프로덕션 빌드 (`dist/`) | `pnpm build` |
+| 빌드 결과 미리보기 | `pnpm preview` |
+| 타입체크만 | `pnpm type-check` |
+| 린트 / 자동 수정 | `pnpm lint` / `pnpm lint:fix` |
+
+스크립트를 새로 추가하거나 이름을 바꾸면 이 표도 같이 고친다.
 
 ## 폴더 구조와 책임
 

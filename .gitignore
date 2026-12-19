@@ -8,6 +8,11 @@ pnpm-debug.log*
 lerna-debug.log*
 
 node_modules
+# 커밋하는 lock 은 pnpm-lock.yaml 하나다
+package-lock.json
+yarn.lock
+bun.lock
+bun.lockb
 dist
 dist-ssr
 *.local
