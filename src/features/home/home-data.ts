@@ -1,3 +1,4 @@
+import { isCharacterOpen } from '@/data/character-availability'
 import { getCharacterTraits } from '@/data/character-traits'
 import { characters } from '@/data/characters'
 import { genres, getKeywordLabels } from '@/data/keywords'
@@ -76,9 +77,12 @@ function getRecommendedCharacters(profile: OnboardingProfile | null): readonly C
  * 필터에 맞는 캐릭터.
  * 추천이 켜져 있으면 취향에 맞춘 목록에서, 꺼져 있으면 전체에서 시작해,
  * 카테고리를 골랐으면 그중 하나라도 가진 캐릭터만 남긴다(여러 개는 "또는"으로 묶인다).
+ * 지금 대화할 수 있는 캐릭터는 취향과 맞지 않아도 추천에 넣고 맨 앞에 놓는다. 열린 캐릭터가 적은 동안 홈에서 대화할 상대가 사라지지 않게 하려는 것이다.
  */
 export function getHomeCharacters(filter: HomeFilter, profile: OnboardingProfile | null): readonly Character[] {
-  const base = filter.recommended ? getRecommendedCharacters(profile) : characters
+  const open = characters.filter(character => isCharacterOpen(character.id))
+  const rest = (filter.recommended ? getRecommendedCharacters(profile) : characters).filter(character => !isCharacterOpen(character.id))
+  const base = [...open, ...rest]
   if (filter.genreIds.length === 0) return base
   return base.filter(character =>
     getCharacterTraits(character.id)?.genreIds.some(genreId => filter.genreIds.includes(genreId)),

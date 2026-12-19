@@ -1,5 +1,6 @@
 import { useId } from 'react'
 
+import appIconUrl from '@/assets/app-icon.webp'
 import appStoreBadgeUrl from '@/assets/app-store-badge.svg'
 import googlePlayBadgeUrl from '@/assets/google-play-badge.png'
 import installQrUrl from '@/assets/install-qr.svg'
@@ -40,6 +41,7 @@ export function StageBrand() {
     <aside className="hidden items-center justify-center px-10 xl:flex">
       {/* 폭은 여기(w-58) 한 곳에서만 바꾼다: 로고의 글자와 아래 설치 안내가 같은 폭을 따르고, 안의 것들은 비율로 따라온다 */}
       <div className="flex w-58 max-w-full flex-col gap-10">
+        <img src={appIconUrl} alt="" className="size-18 self-center rounded-2xl" />
         <svg role="img" aria-label="스르륵" viewBox="-14.7 32 265.7 90" className="w-full overflow-visible">
           <defs>
             <clipPath id={`${id}-shape`}>

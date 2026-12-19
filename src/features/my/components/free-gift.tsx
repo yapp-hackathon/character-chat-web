@@ -1,13 +1,12 @@
 import { useRef, useState, type RefObject } from 'react'
 
-import { Button } from '@/components/ui'
+import { Button, GiftIcon } from '@/components/ui'
 import { claimGift, resetGift, useGiftClaimed } from '@/stores/credits'
 import { toast } from '@/stores/toast'
 
 import { giftCredits } from '../charge-data'
 import { flyCredits } from '../fly-credits'
 import { CreditFlyers } from './credit-flyers'
-import { GiftIcon } from './credit-pack-art'
 
 type FreeGiftProps = {
   /** 양말이 날아가 닿는 곳(보유 크레딧 옆 아이콘). */

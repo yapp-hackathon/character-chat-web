@@ -8,6 +8,9 @@ import fullUrl from '@/assets/stage-full.webp'
 import { StageEyes } from './stage-eyes'
 import { trackStageGaze } from './stage-gaze'
 
+// 표정과 확대 버튼은 개발 중에 직접 켰을 때만 표시한다.
+const showControls = import.meta.env.DEV && import.meta.env.VITE_STAGE_CONTROLS === 'true'
+
 // 표정 시트의 왼쪽부터 한 칸씩. 버튼을 다시 누르면 같은 표정으로 동작만 한 번 더 한다.
 const expressions = [
   { label: '미소', eyes: 'smile', crop: 'object-left', blinkMs: 120 },
@@ -32,7 +35,7 @@ const poseChange = {
 // 얼굴과 두 손, 손목까지 한 번에 교체한다. 그림마다 리본과 눈이 같은 자리에 오도록 맞춘 좌표다.
 const full = {
   src: fullUrl,
-  frame: 'aspect-[1/2] w-[min(90%,45dvh,calc(50dvh-3.75rem))]',
+  frame: `aspect-[1/2] w-[min(90%,45dvh)] ${showControls ? 'max-w-[calc(50dvh-3.75rem)]' : ''}`,
   pose: 'left-[33.484%] top-[11.838%] w-[32.018%]',
 }
 const bust = {
@@ -43,7 +46,7 @@ const bust = {
 const button =
   'flex w-14 cursor-pointer flex-col items-center gap-1.5 rounded-2xl py-2 text-xs font-semibold text-ink-muted transition-colors outline-none hover:bg-ink/10 hover:text-ink active:bg-ink/15 focus-visible:ring-2 focus-visible:ring-accent-ink aria-pressed:text-accent-ink'
 
-/** 오른쪽 기본 캐릭터. 채팅방이 별도 캐릭터를 보내면 표정 버튼까지 함께 숨긴다. */
+/** 오른쪽 칸 중앙에 전신을 보여 주고, 채팅방에서는 대화 상대에게 자리를 내준다. */
 export function StageCharacter() {
   const lids = useRef<HTMLImageElement>(null)
   const heart = useRef<SVGSVGElement>(null)
@@ -114,29 +117,31 @@ export function StageCharacter() {
             </div>
           </div>
         </div>
-        <div
-          role="group"
-          aria-label="캐릭터 표정과 크기"
-          className={`flex shrink-0 items-center gap-1 rounded-3xl border border-ink/15 bg-surface/90 p-2 shadow-xl backdrop-blur-md ${closeUp ? 'absolute bottom-6' : 'mb-6'}`}
-        >
-          {expressions.map(item => (
-            <button key={item.label} type="button" aria-pressed={item === selected} onClick={() => selectExpression(item)} className={button}>
-              <img
-                src={expressionsUrl}
-                loading="lazy"
-                alt=""
-                draggable={false}
-                className={`size-9 rounded-full object-cover ${item.crop} ${item === selected ? 'ring-2 ring-accent-ink ring-offset-2 ring-offset-surface' : ''}`}
-              />
-              {item.label}
+        {showControls && (
+          <div
+            role="group"
+            aria-label="캐릭터 표정과 크기"
+            className={`flex shrink-0 items-center gap-1 rounded-3xl border border-ink/15 bg-surface/90 p-2 shadow-xl backdrop-blur-md ${closeUp ? 'absolute bottom-6' : 'mb-6'}`}
+          >
+            {expressions.map(item => (
+              <button key={item.label} type="button" aria-pressed={item === selected} onClick={() => selectExpression(item)} className={button}>
+                <img
+                  src={expressionsUrl}
+                  loading="lazy"
+                  alt=""
+                  draggable={false}
+                  className={`size-9 rounded-full object-cover ${item.crop} ${item === selected ? 'ring-2 ring-accent-ink ring-offset-2 ring-offset-surface' : ''}`}
+                />
+                {item.label}
+              </button>
+            ))}
+            <span aria-hidden className="mx-1 h-9 w-px bg-line" />
+            <button type="button" onClick={() => setCloseUp(!closeUp)} className={button}>
+              <Zoom aria-hidden className="size-9 p-1.5" />
+              {closeUp ? '전신' : '확대'}
             </button>
-          ))}
-          <span aria-hidden className="mx-1 h-9 w-px bg-line" />
-          <button type="button" onClick={() => setCloseUp(!closeUp)} className={button}>
-            <Zoom aria-hidden className="size-9 p-1.5" />
-            {closeUp ? '전신' : '확대'}
-          </button>
-        </div>
+          </div>
+        )}
       </div>
     </aside>
   )

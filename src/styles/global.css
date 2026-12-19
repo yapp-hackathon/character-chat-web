@@ -20,6 +20,9 @@
   --color-festive-leaf: #34d399; /* 시즌 그림의 밝은 초록(양말 코 · 상자 뚜껑 · 트리 윗단) */
   --color-snow: #ffffff; /* 그림 속 흰색(양말 목 · 캐릭터 눈)과 토스트 글자. accent 채움 위 글자에는 on-accent 를 쓴다 */
   --color-accent-soft: #2d8469; /* 옅은 채움 강조(토스트 바탕). accent 보다 물 빠진 톤 (snow 대비 4.55:1 — 흰 글자로는 여기가 끝, 더 밝히면 4.5:1 아래) */
+  --color-night: #111a33; /* 밤하늘 바탕(루나 배너). 화면 바탕으로 쓰지 않는다 (ink 13.8:1 · ink-muted 6.7:1 · accent-ink 9.0:1) */
+  --color-pine: #0e2a21; /* 크리스마스 트리 초록 바탕(키링 배너). 화면 바탕으로 쓰지 않는다 (ink 12.3:1 · ink-muted 5.9:1 · accent-ink 8.0:1) */
+  --color-ember: #f2a66d; /* 주황빛 별 · 랜턴 불빛 장식. 글자 · 버튼에 쓰지 않는다 (night 대비 8.6:1) */
 
   /* 서 있는 캐릭터의 숨쉬기: 바닥을 축으로 아주 조금 부풀었다 돌아온다 */
   --animate-breathe: breathe 3.6s ease-in-out infinite alternate;
@@ -39,6 +42,17 @@
     }
     72% {
       opacity: 1;
+    }
+  }
+
+  /* 고리에 매달린 키링의 흔들림: 고리(오른쪽 위)를 축으로 좌우로 조금씩 흔들린다(banner-art.tsx) */
+  --animate-sway: sway 2.8s ease-in-out infinite alternate;
+  @keyframes sway {
+    from {
+      rotate: -4deg;
+    }
+    to {
+      rotate: 5deg;
     }
   }
 

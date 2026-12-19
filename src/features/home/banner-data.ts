@@ -1,4 +1,10 @@
+import keyringUrl from '@/assets/banners/keyring.webp'
+import { freeGiftPath, photoBoothPath } from '@/constants/routes'
+import { chatRooms } from '@/data/chat-rooms'
 import type { Banner } from '@/types/banner'
+
+/** 네컷 배너가 보낼 곳: 루나와의 대화방에 딸린 포토부스. */
+const lunaRoom = chatRooms.find(room => room.characterId === 'luna')
 
 /**
  * 홈 배너. 배열 순서대로 넘어간다.
@@ -8,35 +14,38 @@ export const homeBanners: readonly Banner[] = [
   {
     id: 'solo-christmas',
     kind: 'event',
-    imageUrl: '/banners/christmas.webp',
-    label: '크리스마스 선물',
-    title: '첫 대화는\n산타가 쏠게요!',
-    description: '12.25까지 매일 1회 무료',
-  },
-  {
-    id: 'hot-kai',
-    kind: 'character',
-    imageUrl: '/banners/kai-cafe.webp',
-    label: '오늘의 캐릭터',
-    title: '“마감했는데…\n넌 들어와.”',
-    description: '골목 카페 바리스타',
-    characterId: 'kai',
-  },
-  {
-    id: 'keyring',
-    kind: 'goods',
-    imageUrl: '/banners/momo-keyring.webp',
-    label: '한정 굿즈 이벤트',
-    title: '모모랑 매일\n붙어 다닐래?',
-    description: '모모 키링 100명 추첨',
+    label: '크리스마스 이벤트',
+    title: '솔로 크리스마스, 혼자 보내지 마세요',
+    description: '크리스마스 선물로 무료 크레딧을 받아 가세요.',
+    to: freeGiftPath,
+    cta: '무료 크레딧 받기',
   },
   {
     id: 'hot-luna',
     kind: 'character',
-    imageUrl: '/banners/winter-sky.webp',
-    label: '오늘의 캐릭터',
-    title: '“저기, 별똥별!\n소원 빌어요.”',
-    description: '천문대 연구원',
+    label: '지금 핫한 캐릭터',
+    title: '오늘 밤 별자리 얘기, 끝까지 들어 줄래요?',
+    description: '루나 · 밤하늘을 보는 천문학자',
     characterId: 'luna',
+    cta: '대화하러 가기',
+    theme: 'night',
+  },
+  {
+    id: 'photo-booth',
+    kind: 'feature',
+    label: '캐릭터 네컷',
+    title: '혼자여도 크리스마스 네컷은 같이 찍어요',
+    description: '루나와 나란히 네 컷을 남겨 보세요.',
+    to: lunaRoom && photoBoothPath(lunaRoom.id),
+    cta: '네컷 찍으러 가기',
+  },
+  {
+    id: 'keyring',
+    kind: 'goods',
+    label: '키링 이벤트',
+    title: '최애 캐릭터를 키링으로 받아 보세요',
+    description: '가장 많이 대화한 캐릭터가 키링이 돼요.',
+    imageUrl: keyringUrl,
+    theme: 'holiday',
   },
 ]

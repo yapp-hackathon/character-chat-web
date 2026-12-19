@@ -2,11 +2,11 @@
 export function HomeBannerSkeleton() {
   return (
     <div aria-hidden className="animate-pulse pt-1 motion-reduce:animate-none">
-      <div className="flex aspect-[12/5] min-h-36 w-full flex-col justify-center gap-2 rounded-3xl bg-raised px-5">
-        <span className="h-3 w-20 rounded bg-surface" />
-        <span className="h-5 w-1/3 rounded bg-surface" />
-        <span className="h-5 w-2/5 rounded bg-surface" />
-        <span className="h-3 w-1/3 rounded bg-surface" />
+      <div className="flex h-94.5 flex-col rounded-3xl bg-raised p-5">
+        <span className="m-auto size-32 rounded-full bg-surface" />
+        <span className="mb-2 h-4 w-20 rounded bg-surface" />
+        <span className="h-6 w-3/4 rounded bg-surface" />
+        <span className="mt-3 h-3.5 w-1/2 rounded bg-surface" />
       </div>
       <div className="h-6" />
     </div>

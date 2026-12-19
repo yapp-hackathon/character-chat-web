@@ -1,22 +1,10 @@
 import type { ComponentType } from 'react'
 
-import { CreditIcon } from '@/components/ui'
+import { CreditIcon, GiftIcon } from '@/components/ui'
 
 type IconProps = { readonly className?: string }
 
 const bow = 'M12 7c-1.5-3.5-5.5-3-4.6-.6.5 1.3 2.9 1.1 4.6.6Zm0 0c1.5-3.5 5.5-3 4.6-.6-.5 1.3-2.9 1.1-4.6.6Z'
-
-/** 초록 상자에 빨간 리본을 맨 선물(직접 그린 것). */
-export function GiftIcon({ className = 'size-5' }: IconProps) {
-  return (
-    <svg aria-hidden viewBox="0 0 24 24" className={className}>
-      <path d={bow} className="fill-festive" />
-      <rect x="4.5" y="10" width="15" height="11.5" rx="1.5" className="fill-festive-pine" />
-      <rect x="3" y="6.8" width="18" height="4.4" rx="1.3" className="fill-festive-leaf" />
-      <rect x="10.5" y="6.8" width="3" height="14.7" className="fill-festive" />
-    </svg>
-  )
-}
 
 const bowTails = 'M18 12 9.5 26l4.2-1.4L16 28.5 21.5 13Z M22 12l8.5 14-4.2-1.4L24 28.5 18.5 13Z'
 
