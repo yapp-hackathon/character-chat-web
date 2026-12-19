@@ -32,7 +32,6 @@ export function ChatComposer({ onSend, streaming, finished }: ChatComposerProps)
 
   return (
     <form onSubmit={submit} className="shrink-0 border-t border-line bg-surface px-4 pt-3 pb-[calc(env(safe-area-inset-bottom)+12px)]">
-      <p className="mb-2 text-xs text-ink-muted">{finished ? '이 장면이 끝났어요. 처음부터 다시 시작할 수 있어요.' : streaming ? '답변을 작성하고 있어요…' : 'Enter 줄바꿈 · Ctrl/⌘+Enter 보내기 · *행동 설명*'}</p>
       <div className="flex items-center gap-2 rounded-2xl border border-line bg-raised p-2">
         <textarea
           ref={inputRef}
@@ -43,7 +42,8 @@ export function ChatComposer({ onSend, streaming, finished }: ChatComposerProps)
           disabled={finished}
           rows={2}
           onKeyDown={event => {
-            if (event.key === 'Enter' && (event.ctrlKey || event.metaKey) && !event.nativeEvent.isComposing) {
+            if (event.key !== 'Enter' || event.nativeEvent.isComposing || event.nativeEvent.keyCode === 229) return
+            if (!event.shiftKey && !window.matchMedia('(pointer: coarse)').matches) {
               event.preventDefault()
               event.currentTarget.form?.requestSubmit()
             }
