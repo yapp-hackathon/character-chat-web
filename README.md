@@ -1,6 +1,6 @@
 <div align="center">
 
-# Character Chat <sub>(가칭)</sub>
+# 스르륵
 
 **크리스마스를 혼자 보내는 사람을 위한 캐릭터 챗** <sub>(한 줄 소개 가안)</sub>
 
