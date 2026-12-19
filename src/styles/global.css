@@ -67,3 +67,35 @@
     @apply bg-canvas text-ink antialiased;
   }
 }
+
+/*
+ * engaged: 가장 가까운 .group 에 마우스를 올렸거나(hover), 누르고 있거나(active), 키보드 포커스가 왔을 때.
+ * 터치 기기에는 hover 가 없어서, 캐릭터 카드의 반응처럼 누를 때도 보여야 하는 움직임에 쓴다(engaged:scale-105).
+ */
+@custom-variant engaged (&:is(:where(.group):is(:hover, :active, :focus-visible) *));
+
+/*
+ * 스크롤바는 기본으로 숨긴다(스크롤은 그대로 된다). 웹뷰 안에서 앱처럼 보이게 하려는 것이다.
+ * 스크롤 위치를 보여 줘야 하는 곳만 scrollbar-thin 으로 되살린다(지금은 채팅방 본문 한 곳).
+ */
+@layer base {
+  * {
+    scrollbar-width: none;
+  }
+}
+
+@utility scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line) transparent;
+}
+
+/*
+ * 한글은 단어(띄어쓰기) 단위로 줄을 바꾼다. 기본값은 글자 단위라 "있어/요"처럼 단어 중간에서 끊긴다.
+ * 띄어쓰기 없이 긴 글(주소 등)은 칸을 넘치지 않게 그 자리에서 끊는다.
+ */
+@layer base {
+  body {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+}

@@ -1,0 +1,56 @@
+import { useRef } from 'react'
+import { createPortal } from 'react-dom'
+import { Camera, LoaderCircle, VideoOff } from 'lucide-react'
+
+import { Button } from '@/components/ui'
+import { useCamera } from '@/features/photo-booth/hooks/use-camera'
+import { useFourShotCapture } from '@/features/photo-booth/hooks/use-four-shot-capture'
+import { getPhotoBoothFrame } from '@/features/photo-booth/photo-booth-data'
+import type { Character } from '@/types/character'
+
+import { CameraFrame } from './camera-frame'
+import { CapturedPhotos } from './captured-photos'
+
+type CameraPreviewProps = {
+  readonly character: Character
+  readonly onComplete: (photos: readonly string[]) => void
+  readonly footerTarget: HTMLElement | null
+}
+
+export function CameraPreview({ character, onComplete, footerTarget }: CameraPreviewProps) {
+  const { videoRef, status, error, mirrored, start, stop } = useCamera()
+  const ready = status === 'ready'
+  const loading = status === 'loading'
+  const frame = getPhotoBoothFrame(character.id)
+  const previewRef = useRef<HTMLDivElement>(null)
+  const capture = useFourShotCapture(videoRef, previewRef, mirrored, onComplete)
+
+  return (
+    <section aria-label="카메라 미리보기" className="mt-5 w-full max-w-80">
+      <div ref={previewRef} className="relative aspect-[3/4] overflow-hidden rounded-2xl bg-raised ring-1 ring-line">
+        <video ref={videoRef} autoPlay playsInline muted onEmptied={capture.cancel} aria-label="실시간 카메라 미리보기" className={`absolute inset-0 h-full w-full object-cover ${mirrored ? '-scale-x-100' : ''} ${ready ? '' : 'invisible'}`} />
+        {!ready && (
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 px-6">
+            {loading ? <LoaderCircle aria-hidden className="size-10 animate-spin text-accent-ink motion-reduce:animate-none" /> : <Camera aria-hidden className="size-10 text-ink-muted" />}
+            <p role={error ? 'alert' : 'status'} className="text-sm leading-6 text-ink-muted">{error || (loading ? '카메라를 연결하고 있어요. 권한 요청을 확인해 주세요.' : '카메라를 켜고 화면 속 내 모습을 확인해 보세요.')}</p>
+          </div>
+        )}
+        {ready && <CameraFrame key={frame.imageSrc} frame={frame} characterName={character.name} />}
+        {ready && capture.capturing && <div role="status" className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-2 bg-surface/20"><span className="rounded-full bg-surface/80 px-5 py-2 text-sm text-ink">{capture.photos.length + 1}번째 사진</span><span className="rounded-full bg-surface/80 px-7 py-3 text-5xl font-bold text-ink">{capture.countdown}</span></div>}
+      </div>
+      {footerTarget && createPortal(<div className="flex gap-3 [&>button]:h-12 [&>button]:flex-1">
+        {ready || loading ? (
+          <Button onClick={() => { capture.cancel(); stop() }}><VideoOff aria-hidden className="mr-2 size-4" />{loading ? '연결 취소' : '카메라 끄기'}</Button>
+        ) : (
+          <Button variant="accent" onClick={start}><Camera aria-hidden className="mr-2 size-4" />{status === 'error' ? '다시 시도' : '카메라 켜기'}</Button>
+        )}
+        {ready && !capture.capturing && <Button variant="accent" onClick={capture.start}><Camera aria-hidden className="mr-2 size-4" />{capture.photos.length ? '다시 촬영' : '네컷 촬영'}</Button>}
+        {capture.capturing && <Button variant="accent" onClick={capture.cancel}>촬영 취소</Button>}
+      </div>, footerTarget)}
+      <p className="mt-3 text-xs leading-5 text-ink-muted">{ready ? '촬영 버튼을 누르면 3초마다 한 장씩, 총 네 장을 찍어요.' : '권한이 허용되어 있으면 카메라가 자동으로 연결돼요.'}</p>
+      {capture.error && <p role="alert" className="mt-3 text-sm text-ink-muted">{capture.error}</p>}
+      <CapturedPhotos photos={capture.photos} />
+      {ready && frame.isPlaceholder && <p className="mt-2 text-xs text-ink-muted">현재는 공통 임시 캐릭터 프레임이에요.</p>}
+    </section>
+  )
+}

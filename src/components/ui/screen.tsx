@@ -18,7 +18,8 @@ export function Screen({ title, action, children, headerLeading, footer }: Scree
         <h1 className="flex-1 text-xl font-bold">{title}</h1>
         {action}
       </header>
-      <main className={footer ? 'min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-4' : 'px-5 pb-(--tab-bar-inset)'}>{children}</main>
+      {/* scrollbar-thin: 스크롤바는 global.css 에서 기본으로 숨긴다. 하단 고정 영역(footer)이 있는 화면(채팅방)은 내용이 길어 위치를 보여 준다. */}
+      <main className={footer ? 'scrollbar-thin min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-4' : 'px-5 pb-(--tab-bar-inset)'}>{children}</main>
       {footer}
     </div>
   )

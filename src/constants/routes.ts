@@ -3,9 +3,17 @@ export function characterDetailPath(characterId: string) {
   return `/character/${characterId}`
 }
 
-/** 채팅방 경로. 채팅방 화면이 생기기 전의 임시 값이라, 정해지면 여기 한 곳만 고친다. */
-export function chatRoomPath(characterId: string) {
-  return `/chat/${characterId}`
+/** 채팅방 경로. 캐릭터 id 가 아니라 채팅방 id(data/chat-rooms.ts 의 ChatRoom.id)를 받는다. */
+export function chatRoomPath(roomId: string) {
+  return `/chat/${roomId}`
+}
+
+export function photoBoothPath(roomId: string) {
+  return `/chat/${roomId}/photo-booth`
+}
+
+export function webtoonPath(webtoonId: string) {
+  return `/webtoon/${webtoonId}`
 }
 
 /** 크레딧 충전 화면. */

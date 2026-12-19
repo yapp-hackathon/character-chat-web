@@ -11,6 +11,8 @@ import { ChatCharacter } from './chat-character'
 import { ChatComposer } from './chat-composer'
 import { ChatMessageList } from './chat-message-list'
 import { ChatWorldIntro } from './chat-world-intro'
+import { CreateWebtoonButton } from './create-webtoon-button'
+import { PhotoBoothLink } from './photo-booth-link'
 
 type ChatConversationProps = {
   readonly room: ChatRoom
@@ -33,7 +35,7 @@ export function ChatConversation({ room, character, scenario }: ChatConversation
     <Screen
       title={character.name}
       headerLeading={<Link to="/chat" aria-label="채팅 목록으로 돌아가기" className="rounded-full p-2 focus-visible:outline-2 focus-visible:outline-accent-ink"><ArrowLeft aria-hidden className="size-5" /></Link>}
-      footer={<ChatComposer key={composerKey} onSend={send} streaming={streaming} finished={finished} />}
+      footer={<ChatComposer key={composerKey} onSend={send} streaming={streaming} finished={finished} plugins={<><CreateWebtoonButton roomId={room.id} characterId={character.id} title={scenario.worldTitle} messages={session.messages} streaming={streaming} /><PhotoBoothLink roomId={room.id} /></>} />}
     >
       <div className="mb-4 flex items-center justify-between gap-3 text-xs text-ink-muted">
         <span>{saveFailed ? '대화를 저장하지 못했어요. 이 화면에서 계속 대화할 수 있어요.' : '이 브라우저에서 대화를 이어갈 수 있어요.'}</span>

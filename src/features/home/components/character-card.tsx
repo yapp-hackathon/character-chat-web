@@ -1,21 +1,40 @@
 import { Link } from 'react-router'
 
-import { Avatar } from '@/components/ui'
 import { characterDetailPath } from '@/constants/routes'
 import type { Character } from '@/types/character'
 
-/** 누르면 캐릭터 상세로 간다. */
+import { getCardReaction } from '../card-reaction-data'
+
+/**
+ * 사진이 중심인 캐릭터 카드. 누르면 상세로 간다.
+ * 마우스를 올리거나 누르면(engaged) 사진이 캐릭터 성격에 맞게 움직이고, 아래에서 한마디가 떠오른다.
+ * 사진(imageUrl)이 아직 없는 캐릭터는 같은 자리에 이니셜을 둔다.
+ */
 export function CharacterCard({ character }: { readonly character: Character }) {
+  const reaction = getCardReaction(character.id)
+  const photo = `size-full transition-transform motion-reduce:transition-none ${reaction.motion}`
+
   return (
     <li>
-      <Link
-        to={characterDetailPath(character.id)}
-        className="flex h-full flex-col gap-3 rounded-2xl border border-line p-4 outline-none focus-visible:ring-2 focus-visible:ring-accent-ink"
-      >
-        <Avatar name={character.name} />
-        <div>
+      <Link to={characterDetailPath(character.id)} className="group flex h-full flex-col gap-3 outline-none">
+        <div className="relative aspect-4/5 overflow-hidden rounded-2xl bg-raised ring-accent-ink group-focus-visible:ring-2">
+          {character.imageUrl ? (
+            <img src={character.imageUrl} alt="" className={`object-cover ${photo}`} />
+          ) : (
+            <span aria-hidden className={`flex items-center justify-center text-5xl font-bold text-accent-ink ${photo}`}>
+              {character.name.slice(0, 1)}
+            </span>
+          )}
+          <p
+            aria-hidden
+            className="absolute inset-x-2 bottom-2 translate-y-2 rounded-xl bg-surface/90 px-3 py-2 text-xs font-medium opacity-0 transition duration-300 motion-reduce:transition-none engaged:translate-y-0 engaged:opacity-100"
+          >
+            {reaction.line}
+          </p>
+        </div>
+        <div className="px-1">
           <p className="font-semibold">{character.name}</p>
-          <p className="mt-1 text-sm text-ink-muted">{character.tagline}</p>
+          <p className="mt-1 line-clamp-2 text-sm text-ink-muted">{character.tagline}</p>
         </div>
       </Link>
     </li>

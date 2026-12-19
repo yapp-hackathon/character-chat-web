@@ -2,23 +2,34 @@ import { getCharacterTraits } from '@/data/character-traits'
 import { characters } from '@/data/characters'
 import { genres } from '@/data/keywords'
 import type { Character } from '@/types/character'
-import type { Keyword } from '@/types/keyword'
 import type { OnboardingProfile } from '@/types/onboarding'
 
-/** 온보딩에서 고른 취향에 맞춘 목록. 주소에 category 가 없을 때의 기본 탭이다. */
-export const recommendedTabId = 'recommended'
-export const allTabId = 'all'
+/** 홈 목록을 거르는 조건. 주소(?recommend= · ?category=)에 두어, 상세에서 뒤로 와도 그대로 남는다. */
+export type HomeFilter = {
+  /** true 면 온보딩 취향에 맞춘 목록에서, false 면 전체 캐릭터에서 고른다. 주소에 없으면 true 다. */
+  readonly recommended: boolean
+  /** 고른 카테고리(장르) id 들. 여러 개 고를 수 있고, 비어 있으면 카테고리로 거르지 않는다. */
+  readonly genreIds: readonly string[]
+}
 
-/** 홈의 탭: 추천 · 전체 · 장르들. */
-export const homeTabs: readonly Keyword[] = [
-  { id: recommendedTabId, label: '추천' },
-  { id: allTabId, label: '전체' },
-  ...genres,
-]
+/** 필터 줄에 놓는 카테고리. 지금은 장르 목록 그대로다. */
+export const homeCategories = genres
 
-/** 주소의 category 값을 실제 탭 id 로 맞춘다. 없거나 모르는 값이면 추천이다. */
-export function resolveTabId(value: string | null) {
-  return homeTabs.find(tab => tab.id === value)?.id ?? recommendedTabId
+/** 주소를 필터로 읽는다. 모르는 카테고리 id 는 버리고, 순서는 homeCategories 순서로 맞춘다. */
+export function parseHomeFilter(params: URLSearchParams): HomeFilter {
+  const picked = (params.get('category') ?? '').split(',')
+  return {
+    recommended: params.get('recommend') !== 'off',
+    genreIds: homeCategories.filter(category => picked.includes(category.id)).map(category => category.id),
+  }
+}
+
+/** 필터를 주소에 쓸 값으로 바꾼다. 기본값(추천 켬 · 카테고리 없음)은 주소에 남기지 않는다. */
+export function toHomeSearchParams(filter: HomeFilter) {
+  const params: Record<string, string> = {}
+  if (!filter.recommended) params.recommend = 'off'
+  if (filter.genreIds.length > 0) params.category = filter.genreIds.join(',')
+  return params
 }
 
 function countMatches(ids: readonly string[], pickedIds: readonly string[]) {
@@ -53,14 +64,15 @@ function getRecommendedCharacters(profile: OnboardingProfile | null): readonly C
   return matched.length > 0 ? matched.map(item => item.character) : candidates
 }
 
-export function getHomeCharacters(tabId: string, profile: OnboardingProfile | null): readonly Character[] {
-  if (tabId === allTabId) return characters
-  if (tabId === recommendedTabId) return getRecommendedCharacters(profile)
-  return characters.filter(character => getCharacterTraits(character.id)?.genreIds.includes(tabId))
-}
-
 /**
- * 목록을 서버에서 불러오는 것처럼 보이게 하는 지연(ms). 지금은 API 가 없어 화면이 이 시간만큼 스켈레톤을 보여 준다.
- * API 가 생기면 이 값을 지우고 실제 요청의 대기 상태를 쓴다.
+ * 필터에 맞는 캐릭터.
+ * 추천이 켜져 있으면 취향에 맞춘 목록에서, 꺼져 있으면 전체에서 시작해,
+ * 카테고리를 골랐으면 그중 하나라도 가진 캐릭터만 남긴다(여러 개는 "또는"으로 묶인다).
  */
-export const homeLoadingMs = 700
+export function getHomeCharacters(filter: HomeFilter, profile: OnboardingProfile | null): readonly Character[] {
+  const base = filter.recommended ? getRecommendedCharacters(profile) : characters
+  if (filter.genreIds.length === 0) return base
+  return base.filter(character =>
+    getCharacterTraits(character.id)?.genreIds.some(genreId => filter.genreIds.includes(genreId)),
+  )
+}
