@@ -1,9 +1,15 @@
+import lunaThumbnailUrl from '@/assets/thumbnails/luna.webp'
 import { isCharacterOpen } from '@/data/character-availability'
 import { getCharacterTraits } from '@/data/character-traits'
-import { characters } from '@/data/characters'
+import { characters as profiles } from '@/data/characters'
 import { genres, getKeywordLabels } from '@/data/keywords'
 import type { Character } from '@/types/character'
 import type { OnboardingProfile } from '@/types/onboarding'
+
+// 홈 카드와 첫 화면의 이미지 미리 불러오기에만 시즌 썸네일을 쓴다.
+const characters = profiles.map(character =>
+  character.id === 'luna' ? { ...character, imageUrl: lunaThumbnailUrl } : character,
+)
 
 /** 홈 목록을 거르는 조건. 주소(?recommend= · ?category=)에 두어, 상세에서 뒤로 와도 그대로 남는다. */
 export type HomeFilter = {
@@ -70,16 +76,16 @@ function getRecommendedCharacters(profile: OnboardingProfile | null): readonly C
   return matched.length > 0 ? matched.map(item => item.character) : candidates
 }
 
-/**
- * 필터에 맞는 캐릭터.
- * 추천이 켜져 있으면 취향에 맞춘 목록에서, 꺼져 있으면 전체에서 시작해,
- * 카테고리를 골랐으면 그중 하나라도 가진 캐릭터만 남긴다(여러 개는 "또는"으로 묶인다).
- * 지금 대화할 수 있는 캐릭터는 필터를 통과한 목록 안에서만 앞에 놓는다.
- */
-export function getHomeCharacters(filter: HomeFilter, profile: OnboardingProfile | null): readonly Character[] {
-  const base = filter.recommended ? getRecommendedCharacters(profile) : characters
-  const matches = base.filter(character =>
-    filter.genreIds.length === 0 || getCharacterTraits(character.id)?.genreIds.some(genreId => filter.genreIds.includes(genreId)),
+/** 취향을 통과한 목록 안에서만 대화 가능한 캐릭터를 앞에 놓는다. 장르를 바꿔도 순위는 같다. */
+export function getHomeCharacters(profile: OnboardingProfile | null): readonly Character[] {
+  const base = getRecommendedCharacters(profile)
+  return [...base].sort((a, b) => Number(isCharacterOpen(b.id)) - Number(isCharacterOpen(a.id)))
+}
+
+/** 추천 순서를 유지하면서 선택한 장르 중 하나라도 해당하는 캐릭터만 남긴다. */
+export function filterByGenre(ranked: readonly Character[], genreIds: readonly string[]): readonly Character[] {
+  if (genreIds.length === 0) return ranked
+  return ranked.filter(character =>
+    getCharacterTraits(character.id)?.genreIds.some(genreId => genreIds.includes(genreId)),
   )
-  return matches.sort((a, b) => Number(isCharacterOpen(b.id)) - Number(isCharacterOpen(a.id)))
 }

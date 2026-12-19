@@ -2,14 +2,79 @@
 <html lang="ko">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/favicon.png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png?v=seu" />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=seu" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#121413" />
     <title>스르륵</title>
+    <link rel="stylesheet" href="/src/styles/global.css" />
   </head>
   <body>
+    <!-- 스플래시와 왼쪽 로고가 공유하는 스르륵 글자 윤곽. 스플래시가 사라져도 남겨 둔다.
+         Gasoek One (SIL OFL 1.1, https://github.com/JAMO-TYPEFACE/Gasoek), 1em = 100, 자간 -0.02em. -->
+    <svg aria-hidden="true" width="0" height="0" class="absolute overflow-hidden">
+      <defs>
+        <path id="brand-wordmark" d="M46.3 83.2 47.5 73Q40.6 80.6 29.9 84.8Q19.2 89 5.2 88.9L1.8 60.5Q10 59.2 15.9 56.8Q21.8 54.5 25 49.9Q28.2 45.3 28.2 37.4H59.7Q59.7 49.2 55.9 59.1Q66 59.4 73.8 60.5Q81.5 61.7 85.1 62.7L81.4 88.5Q79.3 88 74.4 86.9Q69.4 85.8 62.2 84.7Q55.1 83.6 46.3 83.2ZM1.8 117.5V92.3H86.4V117.5Z M90.7 86.4 90.6 59.8H125V57.1H90.6V36.9H168.6V57.7Q168.6 58.7 165.5 60.5Q162.4 62.4 155.2 64Q147.9 65.7 135.2 66.3V69Q145.2 68.5 151.7 67.5Q158.1 66.4 161.7 65.2Q165.3 64 166.9 63.1Q168.4 62.2 168.6 62.1L168.7 62.2L171.4 85.4Q171 86.3 167.6 87Q164.1 87.7 158.6 88.2Q153.1 88.6 146.3 88.8Q139.5 89 132.2 89Q124.9 89.1 118 88.9Q111.1 88.7 105.2 88.4Q99.4 88.1 95.6 87.6Q91.7 87.1 90.7 86.4ZM172.6 117.5H88V92.3H172.6Z M177.4 70.1 177.3 50H210.7V48.2H177.3V33.8H255.7V47.4Q255.7 48.6 252.8 50.2Q249.8 51.8 242.7 53Q235.5 54.2 222.7 54.3V56.1Q232.7 56 238.9 55.2Q245.2 54.5 248.7 53.5Q252.1 52.6 253.6 51.8Q255.1 51.1 255.7 50.9L255.8 51L257.6 68.7Q257.1 69.4 253 70Q248.8 70.5 242.2 70.8Q235.6 71.2 227.7 71.4Q219.7 71.6 211.6 71.6Q203.5 71.7 196.4 71.5Q189.3 71.4 184.2 71Q179.1 70.7 177.4 70.1ZM173.8 92.9V74H259.3V92.9ZM175.6 95.3H256.6V120.2H228.7V116.4H175.6Z" />
+      </defs>
+    </svg>
     <div id="root"></div>
+    <!-- 앱 번들을 받는 동안에도 먼저 그린다. 같은 도형 위로 흰색을 아래부터 채운다. -->
+    <div id="splash" data-key="character-chat:splash:v1" hidden class="webview-grid absolute inset-0 z-50">
+      <div
+        id="splash-progress"
+        role="progressbar"
+        aria-label="스르륵 홈 준비 중"
+        aria-valuemin="0"
+        aria-valuemax="5"
+        aria-valuenow="1"
+        class="webview-panel grid place-items-center bg-accent xl:col-start-2
+          aria-[valuenow=1]:[--remaining:80%] aria-[valuenow=2]:[--remaining:60%]
+          aria-[valuenow=3]:[--remaining:40%] aria-[valuenow=4]:[--remaining:20%] aria-[valuenow=5]:[--remaining:0%]"
+      >
+        <svg aria-hidden="true" viewBox="0 0 160 200" class="w-40 max-w-1/2 max-h-[65dvh]">
+          <defs>
+            <g id="splash-logo">
+              <g transform="translate(16 0) scale(4)">
+                <path d="M15 2h8c-.6 5.6 2.1 9.2 8.6 10.9l-3.3 5.9c-5.2-1.2-9.1-4.1-11-8.1C14.6 14.6 9.4 17.5 2 18.8l2.1-6.7C10.3 10.5 13.6 7.4 15 2Z" />
+                <path d="M2.1 20.8h26.2l-1.9 5.8H12l-8.4 4.2L5 26.6H.2Z" />
+              </g>
+              <use href="#brand-wordmark" transform="translate(14 129) scale(.56) skewX(-8)" />
+            </g>
+          </defs>
+          <use href="#splash-logo" class="fill-on-accent" />
+          <use
+            href="#splash-logo"
+            class="fill-snow transition-[clip-path] duration-500 ease-out motion-reduce:transition-none
+              [clip-path:inset(var(--remaining,100%)_0_0)] starting:[clip-path:inset(100%_0_0)]"
+          />
+        </svg>
+      </div>
+    </div>
+    <script>
+      {
+        const splash = document.getElementById('splash')
+        let visited = false
+        try {
+          visited = localStorage.getItem(splash.dataset.key) === '1'
+        } catch {
+          // 저장소를 쓸 수 없어도 앱은 시작한다.
+        }
+        if (visited || location.pathname !== '/') {
+          splash.remove()
+        } else {
+          splash.hidden = false
+          splash.dataset.started = String(performance.now())
+          document.getElementById('root').inert = true
+          // 첫 화면에서 예외가 나도 오류 안내와 다시 시도를 가리지 않는다.
+          setTimeout(() => {
+            if (!splash.isConnected) return
+            splash.remove()
+            document.getElementById('root').inert = false
+          }, 8000)
+        }
+      }
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

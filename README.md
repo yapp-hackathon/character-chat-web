@@ -79,7 +79,7 @@ flowchart LR
 | --- | --- |
 | 이름 | **스르륵** |
 | 워드마크 | [Gasoek One](https://github.com/JAMO-TYPEFACE/Gasoek)(SIL OFL 1.1)의 세 글자를 외곽선으로 옮긴 것. 글자 속으로 빛이 쓰는 순서대로 지나간다 |
-| 앱 아이콘 · 파비콘 | 키링 캐릭터의 얼굴(`public/favicon.png` · `public/apple-touch-icon.png`) |
+| 앱 아이콘 · 파비콘 | 홈 헤더와 같은 민트색 ‘스’ 마크(`public/favicon.svg` · `public/favicon.png` · `public/apple-touch-icon.png`) |
 | 톤 | 다크 고정. 에메랄드 강조색에 크리스마스 빨강 · 밤하늘 남색 · 트리 초록 · 주황빛 장식을 얹는다 |
 
 색은 전부 `src/styles/global.css` 의 토큰이고, 쓰임은 [AGENTS.md](./AGENTS.md#코드-규칙) 의 표에 있다.

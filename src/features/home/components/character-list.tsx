@@ -35,8 +35,8 @@ export function CharacterList({ characters, loading }: CharacterListProps) {
 
   return (
     <ul className="grid grid-cols-2 gap-3 transition-opacity duration-300 motion-reduce:transition-none starting:opacity-0">
-      {characters.map(character => (
-        <CharacterCard key={character.id} character={character} />
+      {characters.map((character, index) => (
+        <CharacterCard key={character.id} character={character} firstRow={index < 2} />
       ))}
     </ul>
   )

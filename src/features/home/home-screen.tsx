@@ -1,9 +1,8 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router'
 
 import { CreditBadge } from '@/components/navigation/credit-badge'
 import { BrandMark, Screen } from '@/components/ui'
-import { useFakeLoading } from '@/data/fake-loading'
 import { getKeywordLabels } from '@/data/keywords'
 import { me } from '@/data/me'
 import { getOnboardingProfile, saveOnboardingProfile } from '@/data/onboarding-profile'
@@ -16,7 +15,8 @@ import { HomeBannerSkeleton } from './components/home-banner-skeleton'
 import { HomeFilterBar } from './components/home-filter-bar'
 import { PreferenceSheet } from './components/preference-sheet'
 import { RecommendNote } from './components/recommend-note'
-import { getHomeCharacters, homeCategories, parseHomeFilter, toHomeSearchParams, type HomeFilter } from './home-data'
+import { finishSplash, useHomeLoading } from './home-loading'
+import { filterByGenre, getHomeCharacters, homeCategories, parseHomeFilter, toHomeSearchParams, type HomeFilter } from './home-data'
 
 export function HomeScreen() {
   // 필터(추천 켬/끔 · 고른 카테고리들)는 주소에 둔다. 상세에서 뒤로 와도 그대로 남는다.
@@ -25,12 +25,16 @@ export function HomeScreen() {
   const [sheetOpen, setSheetOpen] = useState(false)
   const closeSheet = useCallback(() => setSheetOpen(false), [])
 
-  const filter = parseHomeFilter(searchParams)
-  const characters = getHomeCharacters(filter, profile)
+  const filter = useMemo(() => parseHomeFilter(searchParams), [searchParams])
+  const preference = filter.recommended ? profile : null
+  const ranked = useMemo(() => getHomeCharacters(preference), [preference])
+  const characters = useMemo(() => filterByGenre(ranked, filter.genreIds), [ranked, filter.genreIds])
   const setFilter = (next: HomeFilter) => setSearchParams(toHomeSearchParams(next), { replace: true })
 
-  // 가짜 로딩. 홈을 처음 열 때 한 번만 스켈레톤을 보여 준다. 필터를 바꾸거나 취향을 적용할 때는 목록이 바로 바뀐다.
-  const pageLoading = useFakeLoading('home')
+  const pageLoading = useHomeLoading(characters)
+  useEffect(() => {
+    if (!pageLoading) finishSplash()
+  }, [pageLoading])
 
   /** 카테고리를 고르거나 푼다. 여러 개를 같이 고를 수 있다. */
   function toggleCategory(categoryId: string) {
@@ -64,7 +68,6 @@ export function HomeScreen() {
         }
         action={<CreditBadge loading={pageLoading} />}
       >
-        {pageLoading ? <HomeBannerSkeleton /> : <HomeBanner banners={homeBanners} />}
         <HomeFilterBar
           recommended={filter.recommended}
           onToggleRecommended={() => setFilter({ ...filter, recommended: !filter.recommended })}
@@ -73,6 +76,9 @@ export function HomeScreen() {
           onToggleCategory={toggleCategory}
           onResetCategories={() => setFilter({ ...filter, genreIds: [] })}
         />
+        <div className="mb-2">
+          {pageLoading ? <HomeBannerSkeleton /> : <HomeBanner banners={homeBanners} />}
+        </div>
         <RecommendNote
           nickname={me.nickname} recommended={filter.recommended} loading={pageLoading}
           categoryLabels={getKeywordLabels(homeCategories, filter.genreIds)} count={pageLoading ? null : characters.length}
