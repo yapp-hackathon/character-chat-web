@@ -1,6 +1,6 @@
 import type { ComponentType } from 'react'
 
-import { CreditIcon } from './credit-icon'
+import { CreditIcon } from '@/components/ui'
 
 type IconProps = { readonly className?: string }
 
