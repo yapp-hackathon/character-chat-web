@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 
 import type { ChatRoom, ChatScenario } from '@/types/chat'
 
-import { advanceChatSession, createChatSession, readChatSession, saveChatSession } from '@/features/chat/chat-session'
+import { advanceChatSession, createChatSession, personalizeChatText, readChatSession, saveChatSession } from '@/features/chat/chat-session'
 
 export function useChatSession(room: ChatRoom, scenario: ChatScenario) {
   const [session, setSession] = useState(() => readChatSession(room, scenario))
@@ -11,13 +11,13 @@ export function useChatSession(room: ChatRoom, scenario: ChatScenario) {
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
-      setSaveFailed(!saveChatSession(room.id, session))
+      setSaveFailed(!saveChatSession(room.id, session, scenario.storageVersion))
     }, 0)
     return () => {
       window.clearTimeout(timer)
-      saveChatSession(room.id, session)
+      saveChatSession(room.id, session, scenario.storageVersion)
     }
-  }, [room.id, session])
+  }, [room.id, session, scenario.storageVersion])
 
   useEffect(() => {
     if (!streaming) return
@@ -32,7 +32,7 @@ export function useChatSession(room: ChatRoom, scenario: ChatScenario) {
       return {
         messages: [...current.messages, { id: `user-${current.turn}`, role: 'user', content: content.trim() }],
         turn: current.turn + 1,
-        queue: reply.map((line, index) => ({ ...line, id: `reply-${current.turn}-${index}` })),
+        queue: reply.map((line, index) => ({ ...line, content: personalizeChatText(line.content), id: `reply-${current.turn}-${index}` })),
       }
     })
   }

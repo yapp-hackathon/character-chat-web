@@ -13,7 +13,7 @@ export type ChatMessage = {
   readonly expression?: CharacterExpression
 }
 
-export type CharacterExpression = 'calm' | 'happy' | 'surprised'
+export type CharacterExpression = 'smile' | 'wink' | 'beaming' | 'surprised' | 'pout'
 
 export type ChatSceneLine = {
   readonly role: 'character' | 'narration'
@@ -28,6 +28,10 @@ export type ChatScenario = {
   readonly worldDescription: string
   readonly playerRole: string
   readonly replies: readonly (readonly ChatSceneLine[])[]
+  readonly greeting?: string
+  readonly greetingExpression?: CharacterExpression
+  readonly suggestedReplies?: readonly string[]
+  readonly storageVersion?: string
 }
 
 export type ChatSession = {

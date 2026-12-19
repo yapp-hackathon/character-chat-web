@@ -8,9 +8,10 @@ type ChatComposerProps = {
   readonly streaming: boolean
   readonly finished: boolean
   readonly plugins?: ReactNode
+  readonly placeholder?: string
 }
 
-export function ChatComposer({ onSend, streaming, finished, plugins }: ChatComposerProps) {
+export function ChatComposer({ onSend, streaming, finished, plugins, placeholder = '메시지를 입력하세요' }: ChatComposerProps) {
   const [draft, setDraft] = useState('')
   const inputRef = useRef<HTMLTextAreaElement>(null)
 
@@ -42,7 +43,7 @@ export function ChatComposer({ onSend, streaming, finished, plugins }: ChatCompo
           aria-label="메시지"
           value={draft}
           onChange={event => setDraft(event.target.value)}
-          placeholder="메시지를 입력하세요"
+          placeholder={placeholder}
           disabled={finished}
           rows={2}
           onKeyDown={event => {
@@ -52,7 +53,7 @@ export function ChatComposer({ onSend, streaming, finished, plugins }: ChatCompo
               event.currentTarget.form?.requestSubmit()
             }
           }}
-          className="max-h-40 min-w-0 flex-1 resize-none bg-transparent px-2 py-2 text-sm text-ink outline-none placeholder:text-ink-muted focus-visible:ring-2 focus-visible:ring-accent-ink disabled:opacity-50"
+          className="max-h-40 min-w-0 flex-1 resize-none bg-transparent px-2 py-2 text-sm text-ink outline-none placeholder:text-ink-muted disabled:opacity-50"
         />
         <button
           type="button"

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import { ArrowLeft, RotateCcw } from 'lucide-react'
 import { Link } from 'react-router'
 
@@ -7,6 +7,7 @@ import type { Character } from '@/types/character'
 import type { ChatRoom, ChatScenario } from '@/types/chat'
 
 import { useChatSession } from '@/features/chat/hooks/use-chat-session'
+import { useScrollExpression } from '@/features/chat/hooks/use-scroll-expression'
 import { ChatCharacter } from './chat-character'
 import { ChatComposer } from './chat-composer'
 import { ChatMessageList } from './chat-message-list'
@@ -24,12 +25,7 @@ export function ChatConversation({ room, character, scenario }: ChatConversation
   const { session, streaming, send, restart, finished, saveFailed } = useChatSession(room, scenario)
   const [confirmRestart, setConfirmRestart] = useState(false)
   const [composerKey, setComposerKey] = useState(0)
-  const endRef = useRef<HTMLDivElement>(null)
-  const latestCharacter = session.messages.findLast(message => message.role === 'character')
-
-  useEffect(() => {
-    if (session.turn > 0) endRef.current?.scrollIntoView({ block: 'end' })
-  }, [session])
+  const { listRef, endRef, activeMessage } = useScrollExpression(session.messages)
 
   return (
     <Screen
@@ -51,8 +47,8 @@ export function ChatConversation({ room, character, scenario }: ChatConversation
         </section>
       )}
       <ChatWorldIntro scenario={scenario} />
-      <ChatCharacter name={character.name} expression={latestCharacter?.expression ?? 'calm'} />
-      <ChatMessageList messages={session.messages} characterName={character.name} characterImageUrl={character.imageUrl} />
+      <ChatCharacter name={character.name} expression={activeMessage?.expression ?? 'smile'} activeContent={activeMessage?.content} />
+      <ChatMessageList listRef={listRef} messages={session.messages} characterName={character.name} characterImageUrl={character.imageUrl} />
       <div role="status" className="sr-only">{streaming ? '답변을 작성하고 있어요.' : finished ? '이 장면이 끝났어요.' : '메시지를 보낼 수 있어요.'}</div>
       <div ref={endRef} />
     </Screen>
